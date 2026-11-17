@@ -2,7 +2,7 @@
   "name": "septune",
   "version": "0.1.0",
   "private": true,
-  "description": "Septune — a technical-SEO agent for GitHub repos that audits your modern site and opens ready-to-merge pull requests.",
+  "description": "Septune: deterministic technical-SEO checks that fail the pull request that would drop pages from Google, then monitor production.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

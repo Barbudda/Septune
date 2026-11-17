@@ -15,12 +15,14 @@ import { faqPageSchema } from "@/lib/seo/schema";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
 import { BILLING_NOTE, PRICING_TIERS } from "@/lib/pricing";
 import { FRAMEWORK_PAGES } from "@/lib/seo/content";
+import { CHECKPOINTS, CHECKPOINT_LABELS, CHECKPOINT_SHORT, REGRESSIONS } from "@/lib/seo/regressions";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 const CHECKS = RULE_CATALOG.length;
+const PRO_PRICE = PRICING_TIERS.find((t) => t.id === "pro")?.priceMonthly;
 
 /*
  * One blue stage, one figure at a time. The hero is the first stage; below
@@ -51,42 +53,55 @@ const TEXT_LINK =
   "font-mono text-[13px] text-fg underline decoration-ultramarine/40 underline-offset-[6px] transition-colors duration-200 hover:text-ultramarine hover:decoration-ultramarine";
 
 /*
- * The impact zone (Hugo, 2026-11-11: visitors did not get what Septune does
- * for their project). Each row is an outcome a founder wants, then how the
- * product gets it. Strong, but true: nothing here promises rankings.
+ * Le problème, dit par des incidents (audit du 2026-11-17) : l'ancienne zone
+ * d'impact répétait mot pour mot les cinq étapes qui la suivent. Ici chaque
+ * ligne est une régression que le moteur détecte vraiment, posée sur le trajet
+ * d'un déploiement (éditeur, pull request, production) au point qui la voit
+ * en premier. Le visiteur comprend d'un coup d'œil le différenciateur : un
+ * moniteur de production ne voit que la dernière colonne.
  */
 const IMPACT_TITLE = [{ text: "Every deploy can cost you traffic." }, { text: "Septune catches it first.", em: true }];
 
-const IMPACTS = [
+/*
+ * Face aux alternatives (recherche concurrentielle du 2026-11-17, sources
+ * vendeurs : seoradar.com/pricing, littlewarden.com/pricing, lumar.io/platform/protect,
+ * screamingfrog.co.uk). On décrit ce que chaque famille fait, jamais un défaut
+ * qu'on ne peut pas sourcer, et chaque ligne renvoie à la comparaison détaillée.
+ */
+const ALTERNATIVES = [
   {
-    outcome: "Your pages stay in Google.",
-    how: "Noindex tags, wrong canonicals, robots.txt blocks, broken redirects, pages missing from the sitemap: 69 checks on every page, each finding with its evidence.",
-    where: "every audit",
+    kind: "Production monitors",
+    examples: "Little Warden, Ahrefs Always-on Audit",
+    when: "after the deploy",
+    gap: "They watch the live site on a schedule. The regression is already in production when the alert arrives.",
+    href: "/vs/little-warden",
   },
   {
-    outcome: "No release ships an SEO regression.",
-    how: "The GitHub Action compares the preview with production, page by page, and fails the pull request that would take pages out of search.",
-    where: "GitHub Action",
+    kind: "Desktop crawlers",
+    examples: "Screaming Frog, Sitebulb",
+    when: "when someone runs one",
+    gap: "Deep audits you start by hand. Nobody runs a full crawl on every pull request.",
+    href: "/vs/screaming-frog",
   },
   {
-    outcome: "Fixes take minutes, not an afternoon.",
-    how: "Each finding names the URL, the proof and the file to change. Claude Code, Cursor, VS Code or Windsurf read it over MCP and make the change.",
-    where: "CLI · MCP · Claude Code plugin",
+    kind: "Enterprise SEO QA",
+    examples: "Lumar Protect, SEORadar",
+    when: "before the deploy",
+    gap: "They do test staging, on top plans or through a sales call, sized for large SEO teams.",
+    href: "/vs/seo-radar",
+  },
+];
+
+const AUDIENCES = [
+  {
+    who: "Developer teams that ship daily",
+    body: "Next.js, Nuxt, Astro, SvelteKit or Vite sites with preview deploys. The pull-request check, the CLI and the editor tools are free. You pay for Septune watching production.",
+    plan: "Free, then Pro",
   },
   {
-    outcome: "You hear about it before your users do.",
-    how: "Production is read again on a schedule. A page leaving the index or a score dropping reaches you by email, Slack, Discord or webhook.",
-    where: "monitoring",
-  },
-  {
-    outcome: "ChatGPT and Perplexity can read you.",
-    how: "Septune checks which of 21 AI and search crawlers your robots.txt lets in, and flags pages they see empty because the text only exists after JavaScript.",
-    where: "AI search",
-  },
-  {
-    outcome: "Your code stays yours.",
-    how: "It reads your public pages like any crawler, never writes to your repository and never sees your source or secrets. The engine is open source.",
-    where: "security",
+    who: "Freelancers and small agencies",
+    body: "Studio watches up to 25 client sites, each with its own alert address and webhook, and the CLI writes white-label HTML reports. Not there yet: client dashboards, shared report links, team seats.",
+    plan: "Studio",
   },
 ];
 
@@ -200,14 +215,15 @@ export default function LandingPage() {
         <div className="container-rf grid gap-12 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="step-label" data-reveal>
-              What Septune does
+              The problem
             </p>
             <h2 id="impact-title" aria-label={plain(IMPACT_TITLE)} data-reveal className="step-title [--d:60]">
               <Letters parts={IMPACT_TITLE} />
             </h2>
             <p data-reveal className="step-body [--d:140]">
-              One engine reads your site the way Google and AI assistants do, at the three moments SEO breaks: before
-              the push, in the pull request, and in production.
+              SEO rarely breaks on purpose. It breaks in a template, a config file or a CDN rule, and nobody notices
+              until traffic drops. Septune reads your site the way Google does at the three moments it can break, and
+              stops each regression at the first one that sees it.
             </p>
             <ul data-reveal className="mt-7 flex flex-wrap gap-1.5 [--d:220]" aria-label="Where it runs">
               {WORKS_WITH.map((t) => (
@@ -217,15 +233,39 @@ export default function LandingPage() {
               ))}
             </ul>
           </div>
-          <ol className="impact-list">
-            {IMPACTS.map((it, i) => (
-              <li key={it.outcome} data-reveal style={{ "--d": 80 + i * 60 } as React.CSSProperties}>
-                <span className="impact-where">{it.where}</span>
-                <h3 className="impact-outcome">{it.outcome}</h3>
-                <p className="impact-how">{it.how}</p>
-              </li>
-            ))}
-          </ol>
+          <div>
+            <p aria-hidden className="caught-head">
+              <span>what happened</span>
+              <span className="caught-head-stops">
+                {CHECKPOINTS.map((c) => (
+                  <span key={c}>{CHECKPOINT_SHORT[c]}</span>
+                ))}
+              </span>
+            </p>
+            <ol className="caught-list">
+              {REGRESSIONS.map((r, i) => (
+                <li key={r.what} data-reveal style={{ "--d": 80 + i * 50 } as React.CSSProperties}>
+                  <p className="caught-what">
+                    {r.what}
+                    <span className="sr-only">: caught {CHECKPOINT_LABELS[r.caught].toLowerCase()}.</span>
+                  </p>
+                  <span aria-hidden className="caught-track">
+                    {CHECKPOINTS.map((c) => (
+                      <span key={c} className="caught-stop" data-on={c === r.caught || undefined}>
+                        <i />
+                        <span className="caught-stop-label">{CHECKPOINT_SHORT[c]}</span>
+                      </span>
+                    ))}
+                  </span>
+                  {r.note && <p className="caught-note">{r.note}</p>}
+                </li>
+              ))}
+            </ol>
+            <p data-reveal className="mt-6 max-w-xl text-sm leading-relaxed text-fg-muted">
+              A tool that only reads production sees the last column. Septune runs in all three, with the same engine
+              and the same {CHECKS} checks.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -344,6 +384,87 @@ export default function LandingPage() {
               </Link>
             </p>
           </StepBlock>
+        </div>
+      </section>
+
+      {/* ── Pourquoi Septune plutôt qu'un autre outil, et pour qui ── */}
+      <section id="why" aria-labelledby="why-title" className="relative z-10 border-t border-border py-24 md:py-32">
+        <div className="container-rf">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,30rem)_1fr] lg:items-end lg:gap-16">
+            <div>
+              <p className="step-label" data-reveal>
+                Why Septune
+              </p>
+              <h2
+                id="why-title"
+                aria-label="Most SEO tools look after the deploy. Septune looks before it."
+                data-reveal
+                className="step-title [--d:60]"
+              >
+                <Letters parts={[{ text: "Most SEO tools look after the deploy." }, { text: "Septune looks before it.", em: true }]} />
+              </h2>
+            </div>
+            <p data-reveal className="step-body lg:pb-2 [--d:140]">
+              Then it keeps watching after the merge. Here is where each kind of tool steps in, and where Septune fits.
+            </p>
+          </div>
+
+          <div className="alt-table mt-12" role="table" aria-label="How Septune compares with other kinds of SEO tools">
+            <div role="row" className="alt-row alt-row--head">
+              <span role="columnheader">Kind of tool</span>
+              <span role="columnheader">When it looks</span>
+              <span role="columnheader">What that means</span>
+            </div>
+            {ALTERNATIVES.map((a, i) => (
+              <div key={a.kind} role="row" data-reveal className="alt-row" style={{ "--d": 80 + i * 60 } as React.CSSProperties}>
+                <span role="cell">
+                  <span className="alt-kind">{a.kind}</span>
+                  <span className="alt-examples">{a.examples}</span>
+                </span>
+                <span role="cell" className="alt-when">
+                  {a.when}
+                </span>
+                <span role="cell" className="alt-gap">
+                  {a.gap}{" "}
+                  <Link href={a.href} className={TEXT_LINK}>
+                    compare
+                  </Link>
+                </span>
+              </div>
+            ))}
+            <div role="row" data-reveal className="alt-row alt-row--us [--d:280]">
+              <span role="cell">
+                <span className="alt-kind">Septune</span>
+                <span className="alt-examples">CLI, GitHub Action, MCP, hosted monitoring</span>
+              </span>
+              <span role="cell" className="alt-when">
+                before the merge, and after it
+              </span>
+              <span role="cell" className="alt-gap">
+                The pull request that would drop pages fails, then production is read on a schedule. The CLI and the
+                Action are free and open source; monitoring starts at €{PRO_PRICE}/month.
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-20 grid gap-6 md:grid-cols-2">
+            {AUDIENCES.map((a, i) => (
+              <article
+                key={a.who}
+                data-reveal
+                className="audience"
+                style={{ "--d": 80 + i * 80 } as React.CSSProperties}
+                aria-labelledby={`aud-${i}`}
+              >
+                <p className="font-mono text-[12.5px] text-ultramarine">{i === 0 ? "built for" : "also for"}</p>
+                <h3 id={`aud-${i}`} className="impact-outcome mt-2">
+                  {a.who}
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-fg-muted">{a.body}</p>
+                <p className="mt-6 font-mono text-[12.5px] text-fg-subtle">plan · {a.plan}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

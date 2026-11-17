@@ -13,6 +13,7 @@ import { CrawlerSwarm } from "./dots/crawler-swarm";
 import { CauseWeb } from "./dots/cause-web";
 import { FlowField } from "./dots/flow-field-layer";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
+import { CHECKPOINT_LABELS, REGRESSIONS, type Checkpoint } from "@/lib/seo/regressions";
 
 /** Shared dot-layer mask: fade the top (headings) and bottom (next section). */
 const DOTS_MASK =
@@ -180,27 +181,16 @@ export function FrameworksSection() {
 }
 
 // ── Comparison ───────────────────────────────────────────────────
-type Checkpoint = "editor" | "pr" | "production";
-
 const CHECKPOINT: Record<Checkpoint, { label: string; tone: string }> = {
-  editor: { label: "In your editor", tone: "border-cyan/30 text-cyan" },
-  pr: { label: "In the pull request", tone: "border-molten/40 text-molten-bright" },
-  production: { label: "In production", tone: "border-signal/30 text-signal" },
+  editor: { label: CHECKPOINT_LABELS.editor, tone: "border-cyan/30 text-cyan" },
+  pr: { label: CHECKPOINT_LABELS.pr, tone: "border-molten/40 text-molten-bright" },
+  production: { label: CHECKPOINT_LABELS.production, tone: "border-signal/30 text-signal" },
 };
 
 export function ComparisonSection() {
   // Each row is a change the engine detects, and the first checkpoint that
-  // sees it.
-  const rows: { what: string; caught: Checkpoint; note?: string }[] = [
-    { what: "A template change sets noindex on /pricing", caught: "pr", note: "the check fails before the merge" },
-    { what: "A refactor drops the canonical from 40 pages", caught: "pr" },
-    { what: "hreflang points at a page that now redirects", caught: "editor" },
-    { what: "A CDN rule sends X-Robots-Tag: noindex on every page", caught: "production", note: "at the next check" },
-    { what: "robots.txt starts answering 500, so Google pauses crawling", caught: "production" },
-    { what: "A page quietly starts returning 404", caught: "production" },
-    { what: "The HTTPS certificate expires in 9 days", caught: "production", note: "before it expires" },
-    { what: "LCP gets worse for real users after a release", caught: "production", note: "from Chrome UX Report data" },
-  ];
+  // sees it (shared with the homepage, lib/seo/regressions.ts).
+  const rows = REGRESSIONS;
 
   return (
     <SectionShell
