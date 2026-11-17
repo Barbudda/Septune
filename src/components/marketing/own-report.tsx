@@ -55,7 +55,7 @@ export function OwnReport() {
             </p>
           </div>
         </div>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4" aria-label="Score by family">
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4" aria-label="Score by family">
           {CATEGORIES.map(([name, score]) => (
             <li key={name}>
               <div className="flex items-baseline justify-between gap-2 font-mono text-[12.5px]">
