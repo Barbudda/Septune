@@ -233,3 +233,28 @@ emojis, commits crédibles. Perf / a11y : la barre ci-dessus.
 - memory — Graphe de connaissances persistant entre sessions (entités, relations, observations).
 - git — Opérations git (status, diff, log, commit, branches) sur le dépôt du projet.
 <!-- bonds:end -->
+
+## Économie de tokens (règles d'Hugo, 2026-12-09)
+
+Chaque tour relit tout le contexte : le garder court, sans baisser la qualité.
+
+- **Mémoire = vault Obsidian** `C:\Users\hugo8\OneDrive\Desktop\ObidianVault\RankForge\` (dossier au
+  nom historique). Après un `/clear`, lire **seulement** `02 - État & Roadmap.md` (passation courte),
+  puis `04 - Build, run & pièges.md` § « Pièges récents » si on touche au code. `02b` est une archive :
+  grep, jamais en entier.
+- **Fin de gros chantier** : réécrire « Où on en est » et « Prochaines tâches » dans 02 (≤ 80 lignes,
+  on remplace, on n'empile pas), ajouter ≤ 5 lignes dans `12 - Journal des sessions.md`, dire
+  « c'est fini » + la tâche suivante. Hugo fait `/clear`. Au-delà d'environ 250k de contexte : même
+  passation, nouvelle session.
+- **Agents** : Sonnet par défaut (code, tests, recherche, inventaire) ; Haiku pour la recherche de
+  fichiers simple ; Opus seulement pour la conception critique ou une relecture indépendante finale.
+  Au plus 2 agents en parallèle. Rapport d'agent ≤ 25 lignes (fait + preuve, pas fait + raison,
+  risques). Un agent n'écrit dans le vault que sa ligne de 02 et le journal.
+- **Lire peu** : Serena (`find_symbol`, `get_symbols_overview`) plutôt qu'un fichier entier ;
+  `globals.css` (~1 600 lignes) et les gros fichiers par Grep puis Read avec offset/limit ;
+  Context7 avant d'écrire contre une lib externe.
+- **Sorties filtrées** : build et tests `| tail -n 15` ou grep `ℹ tests|pass|fail|Error` ; suite
+  complète en arrière-plan. Navigateur : `get_page_text` / `read_page` ; captures seulement pour juger
+  un rendu, écrites dans `.playwright-mcp/`.
+- **Code** : skill `ponytail` (plus petite modification complète). Session principale : finir par un
+  résumé concis.
