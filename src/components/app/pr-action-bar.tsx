@@ -8,8 +8,8 @@ import { GithubIcon } from "@/components/brand/github-icon";
 import { createPullRequest } from "@/lib/data/actions";
 
 /**
- * "Create / open on GitHub" flow. When `issueId` is provided (PR preview of
- * an issue's fix), the button persists a real pull_requests row via the
+ * "Save preview" flow. When `issueId` is provided (PR preview of
+ * an issue's fix), the button persists a pull_requests row (preview only, no GitHub call) via the
  * createPullRequest server action; on an existing PR it links out to GitHub.
  */
 export function PrActionBar({
@@ -46,7 +46,7 @@ export function PrActionBar({
       router.refresh();
     } else {
       setState("idle");
-      setError(res.error ?? "Could not create the pull request.");
+      setError(res.error ?? "Could not save the preview.");
     }
   };
 
@@ -63,9 +63,9 @@ export function PrActionBar({
         {state === "creating" && <Loader2 className="size-4 animate-spin" />}
         {state === "created" && <Check className="size-4" />}
         {state === "idle" && <GithubIcon className="size-4" />}
-        {state === "idle" && "Create pull request"}
-        {state === "creating" && "Creating branch & PR…"}
-        {state === "created" && (url ? "View on GitHub" : "PR created (simulated)")}
+        {state === "idle" && "Save pull request preview"}
+        {state === "creating" && "Saving preview…"}
+        {state === "created" && (url ? "View on GitHub" : "Preview saved (not on GitHub)")}
       </button>
 
       {error && (
@@ -78,12 +78,12 @@ export function PrActionBar({
           <Check className="size-3.5" />
           {url
             ? "Pull request is open and ready for review."
-            : "Branch and PR prepared. Connect GitHub to push for real."}
+            : "Preview saved in Septune. No branch or pull request was created on GitHub."}
         </p>
       )}
       {state === "idle" && (
         <p className="text-xs text-fg-subtle">
-          Opens a branch-scoped PR. Nothing is committed to your default branch.
+          Saves this preview in Septune only. Nothing is sent to GitHub.
         </p>
       )}
     </div>

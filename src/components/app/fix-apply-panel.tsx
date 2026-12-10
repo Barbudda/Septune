@@ -185,7 +185,7 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
     try {
       const res = await openPullRequests(report.preparedIssueIds);
       if (res.ok) {
-        setPrResult(`${res.created} pull request${res.created > 1 ? "s" : ""} prepared for review.`);
+        setPrResult(`${res.created} pull request preview${res.created > 1 ? "s" : ""} saved. Nothing was opened on GitHub.`);
         router.refresh();
       } else {
         setError(res.error ?? "Could not open the pull requests.");
@@ -309,8 +309,7 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
               </span>
             ) : (
               <span className="text-xs text-fg-subtle">
-                Reviewed the changes? Bundle them into pull requests to review.
-                (Connect GitHub to open them for real.)
+                Reviewed the changes? Save them as pull request previews. Nothing is sent to GitHub.
               </span>
             )}
             {prResult ? (
@@ -319,7 +318,7 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
                 className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-molten/50"
               >
                 <GitPullRequest className="size-4" />
-                View pull requests
+                View previews
               </Link>
             ) : (
               <button
@@ -330,8 +329,8 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
               >
                 {opening ? <Loader2 className="size-4 animate-spin" /> : <GitPullRequest className="size-4" />}
                 {opening
-                  ? "Opening…"
-                  : `Open pull request${report.preparedIssueIds.length > 1 ? "s" : ""}`}
+                  ? "Saving…"
+                  : `Save pull request preview${report.preparedIssueIds.length > 1 ? "s" : ""}`}
               </button>
             )}
           </div>

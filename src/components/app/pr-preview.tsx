@@ -5,6 +5,7 @@ import { DiffView } from "@/components/ui/diff-view";
 import { RiskBadge } from "@/components/ui/badge";
 import { PrStatusBadge } from "./issue-status-badge";
 import { PR_ICON_COLOR } from "./pr-row";
+import { PrPreviewNotice } from "./pr-preview-notice";
 import { PrActionBar } from "./pr-action-bar";
 import { MetaItem } from "@/components/ui/misc";
 
@@ -20,6 +21,8 @@ export function PrPreview({
   issueId?: string;
 }) {
   return (
+    <>
+    <PrPreviewNotice />
     <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
       {/* Main */}
       <div className="space-y-5">
@@ -119,10 +122,10 @@ export function PrPreview({
 
         <div className="flex items-start gap-2 rounded-lg border border-border bg-surface/40 p-4 text-xs text-fg-subtle">
           <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber" />
-          Septune never commits to your default branch. Every change is a PR
-          you review and merge.
+          Septune never commits to your default branch.
         </div>
       </div>
     </div>
+    </>
   );
 }

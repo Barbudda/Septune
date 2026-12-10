@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/app/page-header";
+import { PrPreviewNotice } from "@/components/app/pr-preview-notice";
 import { PrRow } from "@/components/app/pr-row";
 import { StatCard } from "@/components/app/stat-card";
 import { EmptyState } from "@/components/ui/misc";
@@ -25,20 +26,21 @@ export default async function PullRequestsPage() {
     <>
       <PageHeader
         title="Pull requests"
-        description="Every fix Septune has generated across your workspace."
+        description="Fix previews Septune has generated across your workspace. None is open on GitHub."
       />
+      <PrPreviewNotice />
 
       {prs.length === 0 ? (
         <EmptyState
           icon={<GitPullRequest className="size-7" />}
-          title="No pull requests yet"
-          description="Run an audit and open a fix to generate your first pull request."
+          title="No pull request previews yet"
+          description="Run an audit and preview a fix to see what its pull request would contain."
         />
       ) : (
         <>
           <div className="mb-6 grid grid-cols-3 gap-4">
-            <StatCard label="Open" value={open} icon={<GitPullRequest className="size-4" />} />
-            <StatCard label="Merged" value={merged} icon={<GitMerge className="size-4" />} />
+            <StatCard label="Open (preview)" value={open} icon={<GitPullRequest className="size-4" />} />
+            <StatCard label="Merged (preview)" value={merged} icon={<GitMerge className="size-4" />} />
             <StatCard label="Simulated" value={simulated} icon={<FileEdit className="size-4" />} />
           </div>
 
