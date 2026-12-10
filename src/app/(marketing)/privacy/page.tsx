@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       />
       <ProsePage
         title="Privacy policy"
-        intro="Septune is an early-stage product run by a solo founder. This page says exactly what is stored, why, and who processes it, in plain language. Last updated: November 2026."
+        intro="Septune is an early-stage product run by a solo founder. This page says exactly what is stored, why, and who processes it, in plain language. Last updated: December 2026."
       >
         <ProseBlock heading="What we store">
           <p>
@@ -65,6 +65,24 @@ export default function PrivacyPage() {
             secrets.
           </p>
         </ProseBlock>
+        <ProseBlock heading="Audience measurement">
+          {/* Faits tirés de vercel.com/docs/analytics/privacy-policy, lus le 2026-12-10. */}
+          <p>
+            septune.dev counts visits with Vercel Web Analytics. It sets no
+            cookie and stores nothing in your browser. A visitor is recognised
+            by a hash of the incoming request that resets every 24 hours, so a
+            visit can&apos;t be followed from one day to the next or to another
+            website.
+          </p>
+          <p className="mt-3">
+            What is recorded: the time, the page path, the referring site, an
+            approximate location (country, region, city) derived from the
+            request, and the browser, system and device type. Before anything leaves
+            your browser, Septune strips the address down to its path and
+            campaign tags (utm_*), so the URL you type into the free audit is
+            never sent. The figures are only read as totals.
+          </p>
+        </ProseBlock>
         <ProseBlock heading="Local audits, hosted audits and AI explanations">
           {/* TODO(Hugo): confirmer la durée de conservation des audits publics (3 pages) : le code ne dit pas s'ils sont stockés. */}
           <p>
@@ -101,8 +119,8 @@ export default function PrivacyPage() {
               rows. It also handles sign-in.
             </li>
             <li>
-              <strong>Vercel</strong> hosts the app and keeps the request logs any
-              web host keeps.
+              <strong>Vercel</strong> hosts the app, keeps the request logs any
+              web host keeps, and counts visits as described above.
             </li>
             <li>
               <strong>Resend</strong> delivers the monitoring emails: the alert

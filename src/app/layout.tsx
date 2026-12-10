@@ -4,6 +4,7 @@ import "./globals.css";
 import { config } from "@/lib/config";
 import { DevButton } from "@/components/dev/dev-button";
 import { SupportChat } from "@/components/support/support-chat";
+import { SiteAnalytics } from "@/components/site-analytics";
 
 const grotesk = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -81,6 +82,7 @@ export default function RootLayout({
         {/* Dev tooling never ships to production bundles (statically eliminated). */}
         {process.env.NODE_ENV === "development" && <DevButton />}
         <SupportChat />
+        <SiteAnalytics />
       </body>
     </html>
   );
