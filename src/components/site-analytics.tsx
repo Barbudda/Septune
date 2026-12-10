@@ -17,6 +17,8 @@ function redact(event: BeforeSendEvent): BeforeSendEvent {
     if (!key.startsWith("utm_")) url.searchParams.delete(key);
   }
   url.hash = "";
+  // Un lien de rapport partagé est un secret : seul le motif de la route part.
+  if (url.pathname.startsWith("/r/")) url.pathname = "/r/[token]";
   return { ...event, url: url.toString() };
 }
 

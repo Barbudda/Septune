@@ -14,6 +14,9 @@ import { RunAuditButton } from "@/components/app/run-audit-button";
 import { CategoryScores } from "@/components/app/category-scores";
 import { IssuesTable } from "@/components/app/issues-table";
 import { FixApplyPanel } from "@/components/app/fix-apply-panel";
+import { ShareReportPanel } from "@/components/app/share-report-panel";
+import { isSupabaseConfigured } from "@/lib/supabase/server";
+import { getActiveShare } from "@/lib/share/data";
 import { Badge } from "@/components/ui/badge";
 import {
   getAudit,
@@ -46,9 +49,10 @@ export default async function AuditDetailPage({
   const { id } = await params;
   const audit = await getAudit(id);
   if (!audit) notFound();
-  const [repo, issues] = await Promise.all([
+  const [repo, issues, share] = await Promise.all([
     getRepository(audit.repoId),
     getIssuesForAudit(audit.id),
+    getActiveShare(audit.id),
   ]);
 
   const delta =
@@ -165,6 +169,17 @@ export default async function AuditDetailPage({
             </Row>
           </dl>
         </Card>
+      </div>
+
+      {/* Lien public en lecture seule pour le client */}
+      <div className="mt-6">
+        <ShareReportPanel
+          auditId={audit.id}
+          initialUrl={share?.url ?? null}
+          disabledReason={
+            isSupabaseConfigured ? undefined : "Sharing needs a connected database, so it is off in this preview."
+          }
+        />
       </div>
 
       {/* Apply fixes — instinctive, with a change report */}
