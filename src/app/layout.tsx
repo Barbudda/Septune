@@ -17,8 +17,8 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   axes: ["opsz", "SOFT", "WONK"],
-  // Italic: the second voice of marketing titles (docs/DESIGN.md).
-  style: ["normal", "italic"],
+  // Pas d'italique : la seconde voix des titres est la couleur (docs/DESIGN.md).
+  style: ["normal"],
   display: "swap",
 });
 

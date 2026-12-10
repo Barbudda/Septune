@@ -1076,12 +1076,15 @@
   font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
   letter-spacing: var(--title-tracking, -0.01em);
 }
-/* The second voice of a title: Fraunces italic, soft and a little wonky. */
+/* La seconde voix d'un titre : la couleur seule (2026-12-10, Hugo). L'italique
+   Fraunces « wonky » faisait partie des tics de page générée ; on garde le
+   surlignage, droit, et aucun texte du site n'est plus en italique. */
+.marketing em {
+  font-style: normal;
+}
 .marketing h1 em,
 .marketing h2 em {
-  font-style: italic;
   font-weight: 400;
-  font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 1;
   color: var(--title-em, var(--color-verdigris-soft));
 }
 /* The marketing surface paints the page itself; keep overscroll the same paper,
