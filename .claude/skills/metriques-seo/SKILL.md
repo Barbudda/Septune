@@ -149,6 +149,34 @@ Part de visibilité sur un panier de requêtes suivies, pondérée par le CTR de
 la bonne métrique de progression d'un chantier SEO : elle bouge quand les positions bougent, même
 sans changement de trafic mesurable, et elle ne dépend pas de la saison.
 
+## Où trouver des données de liens sans payer
+
+Les métriques de liens ci-dessus supposent un index. Semrush et Ahrefs en vendent un ; voici ce
+qu'on obtient sans abonnement. Table reprise et traduite de `free-backlink-sources.md` du plugin
+`claude-seo` (MIT, AgriciDaniel), évalué le 2026-10-30 et conservé dans
+`annexe/skills/claude-seo/`.
+
+| Source | Accès | N'importe quel domaine ? | Couverture face au commercial | Limite |
+|---|---|---|---|---|
+| **Moz API** | clé gratuite à l'inscription | oui | ~70 % pour l'autorité de domaine | 1 requête / 10 s, 2 500 lignes par mois |
+| **Bing Webmaster** | clé gratuite | **sites vérifiés seulement** | ~15 % (index Bing) | généreuse |
+| **Common Crawl** | aucun, public | oui | ~25-40 % des domaines | — |
+| **Vérification par crawl** | aucun | oui | sans objet (contrôle des liens connus) | 1 requête / s par domaine |
+
+**Pondérer par la confiance** quand on croise plusieurs sources : observation directe par crawl
+0,95 ; Moz 0,85 (index large, mais trois jours de retard) ; Bing 0,70 (petit index, autoritaire sur
+ce qu'il indexe) ; Common Crawl 0,50 (niveau domaine seulement, mise à jour trimestrielle, aucune
+ancre).
+
+**La règle d'honnêteté qui compte** : avec Common Crawl pour seule source, **ne produire aucun
+score de santé** — ni plafonné, ni « approximatif ». Il donne une présence et un rang au niveau du
+domaine, rien sur la qualité des domaines référents. Un score inventé à partir d'une seule source
+faible est pire que pas de score : le client le prend pour une mesure.
+
+« Vérification par crawl » est la seule à cinq étoiles du tableau, et elle est gratuite : elle ne
+découvre pas de liens, elle **vérifie** que les liens qu'on croit avoir existent encore. Pour un
+client qui a payé des liens ou fait des partenariats, c'est souvent la seule question qui compte.
+
 ## Les sources gratuites, et ce qu'elles valent
 
 | Source | Ce qu'elle donne | Fiabilité |

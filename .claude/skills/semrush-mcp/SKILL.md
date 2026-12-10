@@ -147,13 +147,36 @@ se réduisent donc à **dix utilisables**. Concrètement, pas de données de tra
 d'acquisition, de taux de rebond, ni de profil démographique d'audience. Ne pas les proposer comme
 livrable, et ne pas rebâtir l'appel « au cas où » : `retryable` vaut `false`.
 
+## Ce que la licence Semrush impose
+
+Relevé le 2026-10-27 dans `docs/adr/0002` de RankForge, où la question s'est posée pour de vrai
+(revendre les données Semrush dans un produit, ou non) :
+
+- l'**API n'existe qu'en option de la formule Business** ;
+- les unités s'achètent par **paquets de 2 millions minimum** et **expirent chaque mois** ;
+- **les données ne peuvent pas être gardées en cache plus d'un mois** sans accord écrit.
+
+Trois conséquences directes pour un projet BONDS :
+
+1. **Ne jamais construire un cache durable de données Semrush** dans un dépôt — pas de
+   `keywords.json` figé, pas de table de volumes versionnée. Un relevé se met dans un livrable
+   **daté**, et il se refait quand on en a besoin. C'est une contrainte contractuelle, pas une
+   préférence d'architecture.
+2. **Ne jamais revendre ces données à un client** au titre d'un abonnement qu'on détient. Le
+   client qui veut Semrush utilise **son** compte ; c'est ce que Septune a tranché, et c'est la
+   même logique que « le jugement tourne sur l'abonnement de l'utilisateur ».
+3. Un chiffre Semrush cité dans un rapport client porte **sa date**. Sans date, il est faux le
+   mois suivant et invérifiable.
+
 ## Avant de dépenser une unité
 
 Trois questions, dans cet ordre :
 
 1. **La réponse est-elle déjà gratuite ?** Un site qu'Hugo possède a une Search Console : elle
    donne les impressions, les positions et les requêtes **réelles**, pas estimées, pour zéro unité.
-   Semrush estime ce que Search Console mesure. Voir `recherche-mots-cles`.
+   Semrush estime ce que Search Console mesure. Voir `recherche-mots-cles`. Et tout le SEO
+   **technique** se mesure gratuitement avec le MCP Septune (`septune-audit`) : Semrush n'a rien à
+   dire sur une canonique cassée.
 2. **Est-ce que ça change une décision ?** Un chiffre qui ne change ni la page à écrire, ni la
    requête à viser, ni l'ordre des travaux, ne vaut pas son unité.
 3. **Peut-on grouper ?** Si la même question revient pour dix mots-clés, c'est un appel, pas dix.

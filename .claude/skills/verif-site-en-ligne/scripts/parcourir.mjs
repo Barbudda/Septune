@@ -27,6 +27,20 @@ const aVoir = ["/"];
 const problemes = [];
 const pages = [];
 
+/**
+ * Les frameworks échappent le texte des balises : Next sert l'apostrophe en
+ * `&#x27;`. Mesurer la chaîne brute compte six signes pour un, et a fait
+ * signaler à tort des descriptions de 154 signes comme trop longues.
+ * On mesure donc le texte que le moteur affiche, une fois les entités décodées.
+ */
+const NOMMEES = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: "\u00a0" };
+const decoder = (s) =>
+  s.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (brut, dec, hex, nom) => {
+    if (nom) return NOMMEES[nom.toLowerCase()] ?? brut;
+    const code = dec ? Number(dec) : parseInt(hex, 16);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : brut;
+  });
+
 const versChemin = (href, depuis) => {
   try {
     const u = new URL(href, BASE + depuis);
@@ -57,8 +71,10 @@ while (aVoir.length) {
   if (!r.headers.get("content-type")?.includes("text/html")) continue;
 
   const html = await r.text();
-  const titre = html.match(/<title>([^<]*)<\/title>/)?.[1];
-  const desc = html.match(/name="description" content="([^"]*)"/)?.[1];
+  const titreBrut = html.match(/<title>([^<]*)<\/title>/)?.[1];
+  const descBrute = html.match(/name="description" content="([^"]*)"/)?.[1];
+  const titre = titreBrut && decoder(titreBrut);
+  const desc = descBrute && decoder(descBrute);
   const canon = html.match(/rel="canonical" href="([^"]*)"/)?.[1];
   const h1 = [...html.matchAll(/<h1[\s>]/g)].length;
   const noindex = /name="robots" content="[^"]*noindex/.test(html);

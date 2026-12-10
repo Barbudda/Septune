@@ -52,6 +52,17 @@
         "--package=prodcheck",
         "prodcheck-mcp"
       ]
+    },
+    "septune": {
+      "type": "http",
+      "url": "https://www.septune.dev/api/mcp"
+    },
+    "maillon": {
+      "command": "node",
+      "args": [
+        "${MAILLON_HOME}/bin/maillon.mjs",
+        "mcp"
+      ]
     }
   }
 }

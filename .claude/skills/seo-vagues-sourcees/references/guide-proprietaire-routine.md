@@ -67,7 +67,7 @@ lecteurs. Une fois par mois, demande à Claude : *« Vérifie si les règles des
 mets à jour les pages et le journal des changements. »*
 
 ### c) Le contrôle technique
-Demande à Claude : *« Fais un audit RankForge et Lighthouse du site et corrige ce qui baisse. »*
+Demande à Claude : *« Fais un audit Septune et Lighthouse du site et corrige ce qui baisse. »*
 
 ### d) Les annuaires et liens restants
 Avance la liste de la section 5, au rythme de 2 ou 3 par mois.

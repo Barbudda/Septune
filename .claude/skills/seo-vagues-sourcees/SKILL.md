@@ -6,7 +6,7 @@ description: Méthode pour faire monter un site sans budget publicitaire, dans G
 # SEO par vagues de pages sourcées
 
 Éprouvé sur RushPilot (SaaS pour contributeurs de vidéo stock) du 11 au 12/10/2026 : de 0 à 125
-pages anglaises et françaises en deux jours, RankForge 97, GEO 96 (100 avec les profils).
+pages anglaises et françaises en deux jours, 97 au score Septune (alors nommé RankForge), GEO 96 (100 avec les profils).
 Modèle : la stratégie de fanclaw.ai, site d'un ami d'Hugo qui a percé sans payer.
 Complète `seo-aeo-best-practices` et `seo-technique` (balises, sitemap, données structurées) :
 ici, c'est la **production du contenu** et la **visibilité IA**. Après chaque vague mise en ligne,

@@ -1,8 +1,8 @@
 # Ce que BONDS a ajouté à ce projet
 
-> Inventaire **généré** le 2026-10-25 par `scripts/inventaire.mjs` de BONDS.
+> Inventaire **généré** le 2026-12-10 par `scripts/inventaire.mjs` de BONDS.
 > Ne pas l'éditer à la main : il est réécrit à chaque `/bonds update`.
-> Loadout : **vitrine-premium** · 91 éléments · source : `C:/Users/hugo8/OneDrive/Desktop/BONDS`
+> Loadout : **vitrine-premium** · 109 éléments · source : `C:/Users/hugo8/OneDrive/Desktop/BONDS`
 
 ## En deux phrases
 
@@ -19,7 +19,7 @@ Rien ici n'est obligatoire : c'est un réservoir dans lequel la session pioche s
 - `/bonds audit` lance la checklist « pas l'air fait par une IA » ; un constat bloquant n'est pas négociable.
 - `/bonds update` réapplique les évolutions de BONDS ; `/skill-doctor` montre les skills jamais utilisés.
 
-## Skills (61)
+## Skills (77)
 
 ### Direction artistique et design
 
@@ -45,7 +45,7 @@ Les défauts qui font dire « c'est généré ». `signaux-vibecodes` est la ré
 |---|---|---|
 | `anti-ui-slop` | Skill anti-slop qui part du produit existant (brief, composants, tokens), choisit un playbook (création, opérations, polish, audit, iOS) et impose un rendu inspecté avant handoff, sans inventer de nouveauté gratuite, pour vitrine- | uizze/gemini-extension |
 | `impeccable` | Skill /impeccable (Paul Bakaus) : direction artistique et exécution frontend en une commande (shape, audit, critique, polish, animate, colorize, harden, optimize…) avec des agents dédiés et un hook de détection d'anti-patterns des | pbakaus/impeccable |
-| `signaux-vibecodes` | Les 34 signaux qui font dire « site vibecodé » (30 du reel aj.on.ai 2026, 4 relevés sur les projets), avec sévérité, raison et alternative, plus un protocole avant / pendant / après pour designer hors défauts. | écrit pour BONDS |
+| `signaux-vibecodes` | Les 39 signaux qui font dire « site vibecodé » (30 du reel aj.on.ai 2026, 4 relevés sur les projets, 4 de deux reels d'avant/après, 1 du chantier de l'aurore), avec sévérité, raison et alternative, plus un protocole avant / pendan | écrit pour BONDS |
 | `ui-slop-audit` | Sept skills UI/UX anti-slop (audit en lecture seule avec preuves, refonte visuelle, flux et états, UX writing, porte qualité) qui diagnostiquent puis corrigent une interface au look générique en respectant la marque existante, pou | ch4570/lutriva |
 
 ### Anti-IA : le texte
@@ -139,11 +139,27 @@ Assets qui ne rentrent dans aucune famille ci-dessus.
 
 | Skill | À quoi ça sert | Provenance |
 |---|---|---|
+| `banque-design` | Mode d'emploi de la banque de BONDS : trouver une pièce (thème, motion, composant, fond, média) dans le registre, la copier dans le projet, la régler par variables et attributs, la brancher sur le DESIGN.md, et faire remonter les  | local:BONDS |
+| `banques-references` | Répertoire de banques de références visuelles gratuites rangées par décision : composition, typographie, couleur, mouvement, icônes, texture, 3D, images, primitives accessibles. Chaque entrée dit quel défaut elle aide à fuir, avec | local:BONDS |
+| `copie-de-reference` | La méthode pour copier franchement une image de référence envoyée par le client : inventaire des calques avant le code, traduction dans la matière du projet, fonction donnée au décor, extension à toute la page, composition propre  | écrit pour BONDS |
 | `ecart-concurrentiel` | Trouver ce que les concurrents captent et qu'on ne capte pas : identifier les vrais concurrents par la SERP, relever leur arborescence par sitemap et titres, regrouper par thème, croiser avec son registre, choisir l'angle d'attaqu | local:BONDS |
+| `figma-designer` | Les règles d'un designer pour travailler dans Figma par le MCP : variables réelles, styles de texte, auto layout et composants, sur un système fixe (échelle typographique et rayons Tailwind, jetons d'espacement, jetons de couleur  | elayadesign/ai-design-skills |
+| `landing-page-design` | Système complet de landing page : questions de cadrage, structure de page, choix de mise en page, rédaction de conversion, référencement, puis des règles visuelles strictes sur la typographie, l'espacement, les rayons, les fonds,  | elayadesign/ai-design-skills |
+| `maillon` | Pilote Maillon, le moteur de workflows local de Hugo : lister, valider, essayer puis lancer un workflow, suivre ses exécutions et répondre à ses validations sur instruction. | écrit pour BONDS |
 | `metriques-seo` | Ce que mesure vraiment chaque métrique SEO et comment la lire : volume, CPC, densité concurrentielle, difficulté, intention, score d'autorité, domaines référents, ancres, visibilité, CTR par position. Chaque entrée donne l'ordre d | local:BONDS |
+| `motionsites-web-builder` | Construire des sites et des heros cinématographiques, ou des prompts détaillés pour Lovable, Bolt et v0 : quarante et un exemples primés, une bibliothèque de médias réels, des fiches de technique (3D et WebGL, défilement, mise en  | Motionsites-AI/claude-skill |
+| `ponytail` | Mode « senior paresseux » : la plus petite modification qui résout tout, stdlib d’abord, pas d’abstraction non demandée, une ligne de fin sur ce qui a été sauté et les risques. | DietrichGebert/ponytail |
+| `ponytail-audit` | Audit complet d’un dépôt : bugs, failles, tenue en charge, tests manquants, lenteurs et code à supprimer, classés et expliqués simplement. | DietrichGebert/ponytail |
+| `ponytail-debt` | Registre des raccourcis assumés : collecte les commentaires shortcut: avec leur plafond et leur déclencheur de mise à niveau. | DietrichGebert/ponytail |
+| `ponytail-help` | Aide-mémoire des niveaux (lite, full, ultra) et des commandes ponytail. | DietrichGebert/ponytail |
+| `ponytail-review` | Revue d’un diff par ordre d’importance (juste, sûr, tient la charge, testé, rapide, sobre), chaque constat avec cas concret, correctif minimal et conséquence. | DietrichGebert/ponytail |
 | `recherche-mots-cles` | Construire un registre de requêtes cibles sans abonnement : sources gratuites (Search Console, autocomplétion, questions posées, Trends, Keyword Planner, forums), lecture de SERP en six questions à la place de l'indice de difficul | local:BONDS |
+| `rendu-serveur` | Garantir qu'un site rend son contenu côté serveur et le prouver : choix du mode de rendu page par page, frontière client posée le plus bas possible, pièges qui annulent le rendu serveur sans prévenir, et trois vérifications sans o | écrit pour BONDS |
+| `rideau-de-lumiere` | La recette mesurée d'un hero en aurore, en CSS pur : champ de couleur plein cadre à huit arrêts, stries verticales à deux pas, rideau d'égaliseur masqué par une silhouette SVG calculée au module, bouton rond en vitre sombre, flèch | écrit pour BONDS |
 | `semrush-mcp` | Piloter le MCP Semrush sans gaspiller d'unités : les 10 toolkits et 66 rapports, le parcours découverte / schéma / exécution, la grammaire des paramètres (bases régionales, filtres serveur, colonnes), l'algèbre d'ensembles de l'éc | local:BONDS |
+| `septune-audit` | Auditer le SEO technique par la mesure avec le MCP Septune (sans clé ni IA) : 69 règles (au 2026-11-04), audit d'un site ou d'une page sur une URL publique (le serveur hébergé refuse localhost), comparaison production / prévisuali | local:RankForge |
 | `verif-site-en-ligne` | Deux scripts Node sans dépendance : un parcours du site en ligne qui détecte liens morts, titres et descriptions hors limites, canoniques hors domaine, h1 manquants et images sans alt ; et une soumission IndexNow (Bing, Yandex, Se | écrit pour BONDS |
+| `verifier-ton` | Script Node sans dépendance qui bloque (code 1) les mots et tournures interdits par la charte dans les textes visibles d'un site React/Next : socle pas-IA (emojis, cadratin, « Découvrez », « ce n'est pas X, c'est Y ») plus les règ | écrit pour BONDS |
 
 ## Agents (5)
 
@@ -180,7 +196,7 @@ La preuve : captures réelles, mesures réelles. Pas de « ça devrait marcher �
 |---|---|---|
 | `visual-qa` | Contrôle qualité visuelle via Playwright : captures desktop/tablette/mobile, bugs visuels, cohérence design et revue d'animations. | hérité du hub de Second |
 
-## Serveurs MCP (9)
+## Serveurs MCP (11)
 
 Outils externes branchés sur la session, déclarés dans `.mcp.json`. **Chargés au démarrage de session seulement.**
 
@@ -190,10 +206,12 @@ Outils externes branchés sur la session, déclarés dans `.mcp.json`. **Chargé
 | `context7` | Documentation à jour des bibliothèques et frameworks, injectée à la demande. | npm:@upstash/context7-mcp |
 | `figma` | Lecture des maquettes Figma (fichiers, styles, composants) par le serveur officiel en HTTP, sans clé ni processus local. | core/mcp/servers.json#figma |
 | `git` | Opérations git (status, diff, log, commit, branches) sur le dépôt du projet. | npm:@cyanheads/git-mcp-server |
+| `maillon` | Pilote les workflows Maillon depuis une session : lister, valider, lancer en essai, suivre une exécution, lire une sortie, voir le quota et les validations en attente. | core/mcp/servers.json#maillon |
 | `memory` | Graphe de connaissances persistant entre sessions (entités, relations, observations). | npm:@modelcontextprotocol/server-memory |
 | `playwright` | Pilotage d'un navigateur (navigation, captures, formulaires) pour tester et vérifier visuellement. | npm:@playwright/mcp@latest |
 | `prodcheck` | Checklist de mise en production (sécurité, perf, scaling, Stripe, Supabase, Vercel, Next.js) servie en MCP et en skill de revue, à passer avant de lancer un SaaS ou une vitrine. | npm:prodcheck-mcp |
 | `semrush` | Recherche de mots-clés, positions et analyse de concurrence par le serveur officiel Semrush en HTTP. | core/mcp/servers.json#semrush |
+| `septune` | Audit SEO technique déterministe sans clé ni IA : 69 règles (au 2026-11-04) mesurées, comparaison production / préproduction pour attraper une régression avant le push, audit des robots IA et génération de llms.txt. | core/mcp/servers.json#septune |
 | `sequential-thinking` | Raisonnement pas à pas structuré pour les problèmes complexes. | npm:@modelcontextprotocol/server-sequential-thinking |
 
 ## Références de design (16)

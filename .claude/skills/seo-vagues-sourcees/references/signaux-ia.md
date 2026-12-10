@@ -279,5 +279,5 @@ export {};
 ## 7. Données structurées : `sameAs`
 
 `Organization` en JSON-LD avec `sameAs` vers les profils officiels (X, LinkedIn, YouTube) dès
-qu'ils existent : c'est ce qui manquait pour passer GEO de 96 à 100 dans RankForge. Un tableau
+qu'ils existent : c'est ce qui manquait pour passer GEO de 96 à 100 dans Septune (alors nommé RankForge). Un tableau
 vide tant que les profils n'existent pas ; ne jamais inventer d'URL.

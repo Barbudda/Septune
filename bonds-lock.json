@@ -1,10 +1,10 @@
 {
   "version": 1,
   "bondsHome": "C:\\Users\\hugo8\\OneDrive\\Desktop\\BONDS",
-  "bondsCommit": "4f5e781afbd8688a76064ee4c35127e5571fcade",
+  "bondsCommit": "e67054e8c3b1ee73894dc4d95d481fefc9e85a50",
   "loadout": "vitrine-premium",
   "equipeLe": "2026-10-25T15:04:04.097Z",
-  "misAJourLe": "2026-10-25T15:04:04.097Z",
+  "misAJourLe": "2026-12-10T12:56:04.998Z",
   "assets": {
     "skill:taste-skill": {
       "type": "skill",
@@ -23,9 +23,9 @@
     "skill:signaux-vibecodes": {
       "type": "skill",
       "source": "local",
-      "hash": "d7d267a352de973965823ec714105b44c53c406b",
+      "hash": "3f397d590e4c2af9d447ef08ede4d69a394d0fbe",
       "cible": ".claude/skills/signaux-vibecodes",
-      "installeLe": "2026-10-25T15:04:04.097Z"
+      "installeLe": "2026-12-10T12:56:04.998Z"
     },
     "skill:react-design-craft": {
       "type": "skill",
@@ -240,9 +240,9 @@
     "skill:seo-vagues-sourcees": {
       "type": "skill",
       "source": "local:RushPilot",
-      "hash": "ba61329e001bf1581ebadac0078af0317640c2d2",
+      "hash": "05cbc060a2bb4bee7e7866061e73c9a2ecdc4a32",
       "cible": ".claude/skills/seo-vagues-sourcees",
-      "installeLe": "2026-10-25T15:04:04.097Z"
+      "installeLe": "2026-12-10T12:56:04.998Z"
     },
     "skill:recherche-mots-cles": {
       "type": "skill",
@@ -261,16 +261,16 @@
     "skill:metriques-seo": {
       "type": "skill",
       "source": "local:BONDS",
-      "hash": "92e4d06f6f2ad403c6aef4250cf07d9e1162e9eb",
+      "hash": "6d4edc45773c5f38f6bd9bef7e4df097b67f22b6",
       "cible": ".claude/skills/metriques-seo",
-      "installeLe": "2026-10-25T15:04:04.097Z"
+      "installeLe": "2026-12-10T12:56:04.998Z"
     },
     "skill:semrush-mcp": {
       "type": "skill",
       "source": "local:BONDS",
-      "hash": "3a93302ba01bcae66eea884fe2599500bab6c74c",
+      "hash": "dddb2eb51c064306167b7094f08adfa7bd79d44e",
       "cible": ".claude/skills/semrush-mcp",
-      "installeLe": "2026-10-25T15:04:04.097Z"
+      "installeLe": "2026-12-10T12:56:04.998Z"
     },
     "skill:web-performance": {
       "type": "skill",
@@ -317,16 +317,16 @@
     "skill:anti-ui-slop": {
       "type": "skill",
       "source": "https://github.com/uizze/gemini-extension/tree/HEAD/skills/anti-ui-slop",
-      "hash": "a974644e887a2f08ec1b6a5e32e9905ae59b8962",
+      "hash": "8f744f079dc9f94a2bba918a171ce8dde2284e18",
       "cible": ".claude/skills/anti-ui-slop",
-      "installeLe": "2026-10-25T15:04:04.097Z"
+      "installeLe": "2026-12-10T12:56:04.998Z"
     },
     "skill:verif-site-en-ligne": {
       "type": "skill",
       "source": "local",
-      "hash": "f7d65880f3ce74641b09bcb45f22245eeb7c8b5d",
+      "hash": "3bbae73511d263db7d2e89e2eda2f27464295530",
       "cible": ".claude/skills/verif-site-en-ligne",
-      "installeLe": "2026-10-25T15:04:04.097Z"
+      "installeLe": "2026-12-10T12:56:04.998Z"
     },
     "skill:writing-plans": {
       "type": "skill",
@@ -380,9 +380,9 @@
     "skill:token-economy": {
       "type": "skill",
       "source": "local:Poliguide/.claude/skills/token-economy",
-      "hash": "36f6e93278f205018f39f06b35d39c85347f41d2",
+      "hash": "caf06beb461b7824ab863220b46d10692fb55e74",
       "cible": ".claude/skills/token-economy",
-      "installeLe": "2026-10-25T15:04:04.097Z"
+      "installeLe": "2026-12-10T12:56:04.998Z"
     },
     "skill:hermes-humanizer": {
       "type": "skill",
@@ -642,6 +642,132 @@
       "hash": "1b11123628561ae03dad9a21967354c0db84874f",
       "cible": ".claude/design-md/warp.md",
       "installeLe": "2026-10-25T15:04:04.097Z"
+    },
+    "skill:rendu-serveur": {
+      "type": "skill",
+      "source": "local",
+      "hash": "8fd1d142ac2e375c9716c4122e9a0f276d456262",
+      "cible": ".claude/skills/rendu-serveur",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:banques-references": {
+      "type": "skill",
+      "source": "local:BONDS",
+      "hash": "0975924bb2bb16fbc31f1335132600b5cecf31af",
+      "cible": ".claude/skills/banques-references",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:banque-design": {
+      "type": "skill",
+      "source": "local:BONDS",
+      "hash": "815a488584997bcac928595e00dc39166ada01db",
+      "cible": ".claude/skills/banque-design",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:copie-de-reference": {
+      "type": "skill",
+      "source": "local",
+      "hash": "3da599ff7be2aee16fa3565675305a5a89c67909",
+      "cible": ".claude/skills/copie-de-reference",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:rideau-de-lumiere": {
+      "type": "skill",
+      "source": "local",
+      "hash": "ec3fd2ca3ec5d1e6476e02147afcd1ef4ef2aeb7",
+      "cible": ".claude/skills/rideau-de-lumiere",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:septune-audit": {
+      "type": "skill",
+      "source": "local:RankForge",
+      "hash": "dac0670be056b6f407a5057be07a9e083cb4e7e1",
+      "cible": ".claude/skills/septune-audit",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:figma-designer": {
+      "type": "skill",
+      "source": "https://github.com/elayadesign/ai-design-skills/tree/HEAD/skills/figma-designer",
+      "hash": "11e8e34da903da6c3818f47d320c014c74dc4918",
+      "cible": ".claude/skills/figma-designer",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:motionsites-web-builder": {
+      "type": "skill",
+      "source": "https://github.com/Motionsites-AI/claude-skill/tree/HEAD/plugins/motionsites-web-builder/skills/motionsites-web-builder",
+      "hash": "a3401a43f501b5e1e98e474fab4416d17d5c8e6a",
+      "cible": ".claude/skills/motionsites-web-builder",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:landing-page-design": {
+      "type": "skill",
+      "source": "https://github.com/elayadesign/ai-design-skills/tree/HEAD/skills/landing-page-design",
+      "hash": "c601237b4eff35bff4b078a4e06a833c149fa0f9",
+      "cible": ".claude/skills/landing-page-design",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:verifier-ton": {
+      "type": "skill",
+      "source": "local",
+      "hash": "bc29cf088b895122c8e8c1d830c2e49ad26d0bf8",
+      "cible": ".claude/skills/verifier-ton",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:ponytail": {
+      "type": "skill",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "hash": "fd66456163cb2e5bc2004ff8f52de851e4e1c90a",
+      "cible": ".claude/skills/ponytail",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:ponytail-review": {
+      "type": "skill",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "hash": "63e37d7c85306336637c9e7e87898f1d10bad818",
+      "cible": ".claude/skills/ponytail-review",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:ponytail-audit": {
+      "type": "skill",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "hash": "580ae673a78aeff7cbe4b89c9c831a415597f535",
+      "cible": ".claude/skills/ponytail-audit",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:ponytail-debt": {
+      "type": "skill",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "hash": "d3dc6979948079e7b86f4ae58e2852d5c738f19c",
+      "cible": ".claude/skills/ponytail-debt",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "skill:ponytail-help": {
+      "type": "skill",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "hash": "7ad8a0d2a62c2548774b325099275774abf12088",
+      "cible": ".claude/skills/ponytail-help",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "cli:maillon": {
+      "type": "skill",
+      "source": "local",
+      "hash": "8055b954eeca3befbd95369572c5703211f6ad9f",
+      "cible": ".claude/skills/maillon",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "mcp:septune": {
+      "type": "mcp",
+      "source": "core/mcp/servers.json#septune",
+      "hash": "c89b91f61fdc45af86f4576419b0bda0dacef5dc",
+      "cible": ".mcp.json#septune",
+      "installeLe": "2026-12-10T12:56:04.998Z"
+    },
+    "mcp:maillon": {
+      "type": "mcp",
+      "source": "core/mcp/servers.json#maillon",
+      "hash": "c146abf75e0e7fa7999958ac92bb09ac75e689db",
+      "cible": ".mcp.json#maillon",
+      "installeLe": "2026-12-10T12:56:04.998Z"
     }
   },
   "derogations": [
