@@ -41,7 +41,7 @@ export async function savePreorder(db: SupabaseClient, input: PreorderInput): Pr
   // reports an unreachable project with an empty code): "try again in a
   // minute" won't help, the caller offers a way in by hand instead.
   if (error.code === "42P01" || error.code === "PGRST205" || !error.code) {
-    return { ok: false, unavailable: true, error: "Pre-orders can't be saved right now." };
+    return { ok: false, unavailable: true, error: "Reservations can't be saved right now." };
   }
-  return { ok: false, error: "Couldn't save your pre-order. Please try again in a minute." };
+  return { ok: false, error: "Couldn't save your reservation. Please try again in a minute." };
 }

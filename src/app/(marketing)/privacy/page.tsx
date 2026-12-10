@@ -47,7 +47,7 @@ export default function PrivacyPage() {
             automatically. Removing a site deletes its monitor and every check.
           </p>
           <p className="mt-3">
-            When you pre-order a plan: your email address and the plan, used
+            When you reserve a plan: your email address and the plan, used
             only to tell you when it opens, then deleted on request.
           </p>
           <p className="mt-3">

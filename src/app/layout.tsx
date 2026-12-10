@@ -32,7 +32,7 @@ const APP_URL = config.appUrl;
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "Septune: automated technical SEO checks for every deploy",
+    default: "Septune: stop the deploy that drops pages from Google",
     template: "%s · Septune",
   },
   description:

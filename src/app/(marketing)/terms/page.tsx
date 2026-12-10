@@ -56,7 +56,7 @@ export default function TermsPage() {
           {!BILLING_OPEN && (
             <p>
               Payments aren&apos;t open yet: Pro and Studio can be
-              pre-ordered, which only leaves an email address. A pre-order
+              reserved, which only leaves an email address. A reservation
               costs nothing and commits you to nothing; we write once, the day
               the plan opens, and nothing is charged without your checkout.
             </p>

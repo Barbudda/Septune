@@ -49,9 +49,9 @@ export default function PricingPage() {
             Free to audit. Paid to keep watch.
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-fg-muted">
-            Everything that runs on your machine is free. Plans pay for Septune
-            checking your live sites every day and alerting you when a deploy
-            breaks SEO.
+            Audit up to 500 pages free from your machine, and Free watches one
+            live site each week. Paid plans watch your live sites every day and
+            alert you when a deploy breaks SEO.
           </p>
         </div>
       </section>

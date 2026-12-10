@@ -225,7 +225,7 @@ export const PRICING_FAQS = [
     q: "Is billing open?",
     a: BILLING_OPEN
       ? "Yes. Pro and Studio are paid monthly by card through Stripe, and Free stays free. Invoices and receipts are in the billing portal."
-      : "Not yet. Pre-order Pro or Studio and we'll email you the day it opens; a pre-order is only an email address, and nothing is charged before you check out. The free plan works today.",
+      : "Not yet. Reserve Pro or Studio and we'll email you the day it opens; a reservation is only an email address, and nothing is charged before you check out. The free plan works today.",
   },
 ];
 

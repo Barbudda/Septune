@@ -57,7 +57,7 @@ function ctaFor(plan: Plan): { cta: string; ctaHref: string } {
   // Signed-out visitors land on /login first, which brings them back here.
   const name = plan === "pro" ? "Pro" : "Studio";
   if (BILLING_OPEN) return { cta: `Get ${name}`, ctaHref: `/billing?plan=${plan}` };
-  return { cta: `Pre-order ${name}`, ctaHref: `/preorder?plan=${plan}&source=pricing` };
+  return { cta: `Reserve ${name}`, ctaHref: `/preorder?plan=${plan}&source=pricing` };
 }
 
 export const PRICING_TIERS: PricingTier[] = [
@@ -120,7 +120,7 @@ export const ROADMAP = [
 
 export const BILLING_NOTE = BILLING_OPEN
   ? "Monthly plans in euros, paid by card through Stripe. Cancel anytime from the billing portal; your plan runs until the end of the month you paid for."
-  : "Pro and Studio open soon. Pre-order one and we'll email you the day it does; nothing is charged before you check out. Free works today.";
+  : "Pro and Studio open soon. Reserve one and we'll email you the day it does; nothing is charged before you check out. Free works today.";
 
 /**
  * Page limits by place, for the table on /pricing. Values checked in code on

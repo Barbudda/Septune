@@ -15,7 +15,7 @@ export type PreorderState =
 
 const CONTACT = "hugopoene74@gmail.com";
 // Secret key, table or database missing: nobody should be turned away, so offer the way in by hand.
-const UNAVAILABLE: PreorderState = { status: "error", error: "Pre-orders can't be saved right now.", contact: CONTACT };
+const UNAVAILABLE: PreorderState = { status: "error", error: "Reservations can't be saved right now.", contact: CONTACT };
 
 const limited = createRateLimiter(8);
 
@@ -42,8 +42,8 @@ export async function preorderAction(_prev: PreorderState, form: FormData): Prom
     await sendTransactionalEmail({
       to: res.email,
       subject: `You're on the list for Septune ${tier.name}`,
-      text: `Thanks for pre-ordering Septune ${tier.name} (€${tier.priceMonthly}/month).\n\nNothing is charged now. We'll email you once, the day ${tier.name} opens, with a link to start; you can say no then.\n\nUntil then, the free plan and the CLI work today: ${pricing}\n\nDidn't ask for this? Ignore this email and we won't write again.`,
-      html: `<p>Thanks for pre-ordering <strong>Septune ${escapeHtml(tier.name)}</strong> (€${tier.priceMonthly}/month).</p><p>Nothing is charged now. We'll email you once, the day ${escapeHtml(tier.name)} opens, with a link to start; you can say no then.</p><p>Until then, the free plan and the CLI work today: <a href="${pricing}">${pricing}</a></p><p style="color:#888">Didn't ask for this? Ignore this email and we won't write again.</p>`,
+      text: `Thanks for reserving Septune ${tier.name} (€${tier.priceMonthly}/month).\n\nNothing is charged now. We'll email you once, the day ${tier.name} opens, with a link to start; you can say no then.\n\nUntil then, the free plan and the CLI work today: ${pricing}\n\nDidn't ask for this? Ignore this email and we won't write again.`,
+      html: `<p>Thanks for reserving <strong>Septune ${escapeHtml(tier.name)}</strong> (€${tier.priceMonthly}/month).</p><p>Nothing is charged now. We'll email you once, the day ${escapeHtml(tier.name)} opens, with a link to start; you can say no then.</p><p>Until then, the free plan and the CLI work today: <a href="${pricing}">${pricing}</a></p><p style="color:#888">Didn't ask for this? Ignore this email and we won't write again.</p>`,
     });
   }
   return { status: "done", email: res.email, already: res.already };

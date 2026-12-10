@@ -66,9 +66,18 @@ const IMPACT_TITLE = [{ text: "Every deploy can cost you traffic." }, { text: "S
  * Face aux alternatives (recherche concurrentielle du 2026-11-17, sources
  * vendeurs : seoradar.com/pricing, littlewarden.com/pricing, lumar.io/platform/protect,
  * screamingfrog.co.uk). On décrit ce que chaque famille fait, jamais un défaut
- * qu'on ne peut pas sourcer, et chaque ligne renvoie à la comparaison détaillée.
+ * qu'on ne peut pas sourcer, et chaque ligne renvoie à la comparaison détaillée
+ * quand elle existe. Ligne « Pull-request checkers » ajoutée le 2026-12-10 après
+ * lecture des README de sitemend et relay-seo-check (GitHub) : ils font échouer une
+ * PR, aucun ne documente de surveillance de production. Pas de page /vs pour eux.
  */
-const ALTERNATIVES = [
+const ALTERNATIVES: { kind: string; examples: string; when: string; gap: string; href?: string }[] = [
+  {
+    kind: "Pull-request checkers",
+    examples: "sitemend, Relay",
+    when: "on the pull request",
+    gap: "Free GitHub Actions that fail a pull request on a stray noindex or a lost canonical. None of the ones we read says it watches production after the merge.",
+  },
   {
     kind: "Production monitors",
     examples: "Little Warden, Ahrefs Always-on Audit",
@@ -80,7 +89,7 @@ const ALTERNATIVES = [
     kind: "Desktop crawlers",
     examples: "Screaming Frog, Sitebulb",
     when: "when someone runs one",
-    gap: "Deep audits you start by hand. Nobody runs a full crawl on every pull request.",
+    gap: "Deep audits you start by hand. A regression that ships stays live until someone runs the next one.",
     href: "/vs/screaming-frog",
   },
   {
@@ -175,8 +184,8 @@ export default function LandingPage() {
             </div>
             <div data-forge-hole className="lg:pb-2">
               <p className="text-lg leading-relaxed text-on-blue md:text-xl">
-                The SEO guard for teams that deploy every day. It crawls like Google, blocks the pull request that would
-                drop pages, and watches production.
+                One template change can put noindex on your pricing page. Septune fails that pull request, then keeps
+                checking production after the merge.
               </p>
               <form action="/audit" method="get" className="mt-7">
                 <label htmlFor="hero-url" className="sr-only">
@@ -195,13 +204,13 @@ export default function LandingPage() {
                     className="min-w-0 flex-1 bg-transparent font-mono text-[15px] text-navy placeholder:text-navy/70 focus:outline-none"
                   />
                   <button type="submit" className="btn-lime h-11 shrink-0 px-6">
-                    Audit free
+                    Check my site
                   </button>
                 </div>
               </form>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <p className="font-mono text-[13px] text-on-blue-muted">
-                  no signup · 3 pages free
+                  3 pages, no signup
                 </p>
                 <TourVideo className="tour-on-blue" />
               </div>
@@ -425,10 +434,15 @@ export default function LandingPage() {
                   {a.when}
                 </span>
                 <span role="cell" className="alt-gap">
-                  {a.gap}{" "}
-                  <Link href={a.href} className={TEXT_LINK}>
-                    compare
-                  </Link>
+                  {a.gap}
+                  {a.href && (
+                    <>
+                      {" "}
+                      <Link href={a.href} className={TEXT_LINK}>
+                        compare
+                      </Link>
+                    </>
+                  )}
                 </span>
               </div>
             ))}

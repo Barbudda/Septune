@@ -188,7 +188,7 @@ export default async function BillingPage({
                   </form>
                 ) : !BILLING_OPEN && paid ? (
                   <Button href={`/preorder?plan=${t.id}&source=billing`} variant="secondary" size="sm" className="mt-5 w-full">
-                    Pre-order {t.name}
+                    Reserve {t.name}
                   </Button>
                 ) : (
                   <span className="mt-5 inline-flex h-9 items-center justify-center rounded-md border border-border px-4 text-sm font-medium text-fg-subtle">

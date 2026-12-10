@@ -14,7 +14,7 @@ export function PreorderView({ plan, source }: { plan: PreorderPlan; source: str
   <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
     <div>
       <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl">
-        Pre-order Septune {tier.name}
+        Reserve Septune {tier.name}
       </h1>
       <p className="mt-5 max-w-xl text-lg text-fg-muted">
         Payments open soon. Leave your email and we&apos;ll write once, the day {tier.name} opens, with a link to
@@ -60,7 +60,7 @@ export function PreorderView({ plan, source }: { plan: PreorderPlan; source: str
       <p className="mt-5 border-t border-border pt-4 text-xs text-fg-subtle">
         Looking for {other.name.toLowerCase() === "studio" ? "more sites" : "fewer sites"}?{" "}
         <Link href={`/preorder?plan=${other.id}&source=${encodeURIComponent(source)}`} className={link}>
-          Pre-order {other.name} (€{other.priceMonthly}/mo)
+          Reserve {other.name} (€{other.priceMonthly}/mo)
         </Link>
       </p>
     </div>

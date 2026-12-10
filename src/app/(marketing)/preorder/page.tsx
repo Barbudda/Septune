@@ -5,8 +5,8 @@ import { PreorderFromQuery } from "@/components/marketing/preorder-from-query";
 import { PreorderView } from "@/components/marketing/preorder-view";
 
 export const metadata: Metadata = {
-  title: "Pre-order Pro or Studio",
-  description: "Pre-order Septune Pro or Studio: leave your email and we'll write once, the day the plan opens. Nothing is charged now.",
+  title: "Reserve Pro or Studio",
+  description: "Reserve Septune Pro or Studio: leave your email and we'll write once, the day the plan opens. Nothing is charged now.",
   alternates: { canonical: "/preorder" },
   // A form page that only matters to someone who chose a plan.
   robots: { index: false, follow: true },

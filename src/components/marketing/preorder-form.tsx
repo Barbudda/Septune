@@ -51,7 +51,7 @@ export function PreorderForm({ plan, planName, source }: { plan: "pro" | "studio
           className="lg lg-molten inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-medium transition-[filter] hover:brightness-110 disabled:opacity-60"
         >
           {pending ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
-          Pre-order {planName}
+          Reserve {planName}
         </button>
       </div>
       {state.status === "error" && (
