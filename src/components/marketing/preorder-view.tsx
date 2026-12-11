@@ -16,7 +16,6 @@ export function PreorderView({ plan, source }: { plan: PreorderPlan; source: str
     <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-16">
       <div>
         {/* Tête : le repère, le h1 en deux voix, un paragraphe */}
-        <p className="sec-label">/ Reserve</p>
         <h1 className="sec-title">
           Reserve Septune<span className="soft"> {tier.name}</span>
         </h1>

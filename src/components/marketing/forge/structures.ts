@@ -576,7 +576,7 @@ function gate(count: number): Structure {
         motion,
         titled: true,
       });
-      say(plane, LANE_PAGES[lane]![k]!, "200 · indexable", flow, 0, motion);
+      say(plane, LANE_PAGES[lane]![k]!, "200, indexable", flow, 0, motion);
     }
   });
 

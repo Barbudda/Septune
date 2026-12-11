@@ -114,7 +114,7 @@ export function TopicHubIndex({ hub: id, topics }: { hub: TopicPage["hub"]; topi
           { name: hub.name, path: `/${id}` },
         ])}
       />
-      <ProsePage label={hub.name} title={hub.title} intro={hub.intro}>
+      <ProsePage title={hub.title} intro={hub.intro}>
         {id === "guides" ? (
           GUIDE_GROUPS.map((g) => (
             <ProseBlock key={g.heading} heading={g.heading}>

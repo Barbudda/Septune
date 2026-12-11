@@ -33,7 +33,6 @@ export default function TermsPage() {
         ])}
       />
       <ProsePage
-        label="Legal"
         title="Terms of service"
         intro="Short version: use Septune honestly, review every change before you merge it, and understand it is an early-stage product. Last updated: October 2026."
       >

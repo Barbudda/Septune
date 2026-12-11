@@ -86,8 +86,8 @@ export default function LandingPage() {
             <span className="text-[15px] font-semibold text-navy">100</span>
           </span>
           <span>
-            <span className="block text-[14px] font-medium text-navy">septune.dev, audited by Septune</span>
-            <span className="mt-0.5 block font-mono text-[12px] text-navy/70">94 pages in 9 s · see the report</span>
+            <span className="block text-[14px] font-medium text-navy">Our own site, audited</span>
+            <span className="mt-0.5 block text-[13px] text-navy/70">See the report</span>
           </span>
         </Link>
         <div className="hero-words container-rf relative z-10 flex min-h-[100svh] flex-col justify-end pt-[76px] pb-10 lg:pb-14">
@@ -125,7 +125,7 @@ export default function LandingPage() {
               </form>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <p className="font-mono text-[13px] text-on-blue-muted">
-                  3 pages, no signup
+                  No signup
                 </p>
                 <TourVideo className="tour-on-blue" />
               </div>
@@ -137,7 +137,6 @@ export default function LandingPage() {
       {/* ── Ce que fait Septune, en une phrase lue comme un manifeste ── */}
       <section id="what-it-does" aria-labelledby="statement-title" className="sec">
         <div className="container-rf">
-          <p className="sec-label">/ What Septune does</p>
           <h2 id="statement-title" className="sec-statement mt-6">
             You ship.<span className="soft"> Septune reads every page the way Google does, before the merge and after it.</span>
           </h2>
@@ -174,7 +173,7 @@ export default function LandingPage() {
       {/* ── Ce qu'il attrape : la bande navy, seul moment sombre sous le hero ── */}
       <section id="what-it-catches" aria-labelledby="catch-title" className="sec band-navy">
         <div className="container-rf">
-          <SectionHead id="catch-title" label="What it catches" title="Eight ways a deploy drops pages." soft="Each caught where it starts.">
+          <SectionHead id="catch-title" title="Eight ways a deploy drops pages." soft="Each caught where it starts.">
             Monitors only see production. Pull-request checkers only see the pull request. Septune runs the same checks
             in your editor, your pull requests and production.
           </SectionHead>
@@ -199,7 +198,7 @@ export default function LandingPage() {
       {/* ── La preuve : le rapport de Septune sur ce site, tel qu'il est sorti ── */}
       <section id="report" aria-labelledby="report-title" className="sec">
         <div className="container-rf">
-          <SectionHead id="report-title" label="A real run" title="We ran Septune on this site." soft="Here is what came out.">
+          <SectionHead id="report-title" title="We ran Septune on this site." soft="Here is what came out.">
             On 2 November 2026 it read the 94 pages of septune.dev in 9 seconds. The report is shown as it came out,
             including its one note.
           </SectionHead>
@@ -213,7 +212,7 @@ export default function LandingPage() {
       <section id="faq" aria-labelledby="faq-title" className="sec pt-0 md:pt-0">
         <div className="container-rf grid gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHead id="faq-title" label="Before you start" title="Questions," soft="answered.">
+            <SectionHead id="faq-title" title="Questions," soft="answered.">
               Something missing? Write to{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className={TEXT_LINK}>
                 {CONTACT_EMAIL}
@@ -277,7 +276,7 @@ export default function LandingPage() {
                   </button>
                 </div>
                 <p className="mt-4 text-[15px] text-on-blue">
-                  3 pages, no signup.
+                  No signup.
                   {FREE_TIER && (
                     <>
                       {" "}

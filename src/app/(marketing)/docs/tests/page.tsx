@@ -54,7 +54,6 @@ export default function TestsDocsPage() {
         })}
       />
       <ProsePage
-        label="Docs"
         title="SEO tests in septune.yml"
         intro="The built-in checks know what a healthy site looks like in general. A contract says what your product pages, your articles or your landing pages must have, and fails the deploy when they stop having it, the way a unit test does."
         meta={

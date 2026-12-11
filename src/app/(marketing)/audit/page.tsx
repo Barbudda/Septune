@@ -70,7 +70,6 @@ export default function FreeAuditPage() {
       <section aria-labelledby="audit-title" className="sec pb-0 pt-36 md:pb-0 md:pt-44">
         <div className="container-rf">
           <div className="max-w-3xl">
-            <p className="sec-label">/ Free audit</p>
             <h1 id="audit-title" className="sec-title">
               Free technical SEO audit.<span className="soft"> Measured, not guessed.</span>
             </h1>
@@ -91,7 +90,7 @@ export default function FreeAuditPage() {
       {/* Ce qu'il mesure : huit familles dans un panneau */}
       <section aria-labelledby="measures-title" className="sec">
         <div className="container-rf">
-          <SectionHead id="measures-title" label="Coverage" title="What it" soft="measures.">
+          <SectionHead id="measures-title" title="What it" soft="measures.">
             Eight categories, {RULE_CATALOG.length} checks, all deterministic. Green in a Septune report always means
             measured. A finding is never reported without evidence from the page.
           </SectionHead>
@@ -108,7 +107,7 @@ export default function FreeAuditPage() {
 
       <section aria-labelledby="how-title" className="sec pt-0 md:pt-0">
         <div className="container-rf">
-          <SectionHead id="how-title" label="Method" title="How it" soft="works." />
+          <SectionHead id="how-title" title="How it" soft="works." />
           <ol className="panel mt-14 grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
             {STEPS.map(([t, d], i) => (
               <li key={t} className="p-7 md:p-10">
@@ -126,7 +125,7 @@ export default function FreeAuditPage() {
       {/* La bande navy de la page : les limites, dites sans détour */}
       <section aria-labelledby="limits-title" className="sec band-navy">
         <div className="container-rf">
-          <SectionHead id="limits-title" label="Limits" title="The honest" soft="limits." />
+          <SectionHead id="limits-title" title="The honest" soft="limits." />
           <div className="band-panel mt-14 grid gap-8 p-7 text-[15px] leading-relaxed text-fg-muted md:grid-cols-[1.3fr_1fr_1fr] md:gap-12 md:p-10">
             <p>
               The free audit crawls <strong className="font-semibold text-fg">3 pages</strong> so it stays instant and

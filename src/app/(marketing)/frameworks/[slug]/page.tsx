@@ -101,7 +101,6 @@ export default async function FrameworkPage({
       />
       <JsonLd data={faqPageSchema(faqs)} />
       <ProsePage
-        label="Frameworks"
         title={fw.heading ?? title}
         intro={fw.blurb}
         meta={

@@ -22,7 +22,7 @@ export function PricingSection({ standalone = false, children }: { standalone?: 
     >
       <div className="container-rf">
         {!standalone && (
-          <SectionHead id="pricing-title" label="Pricing" title="Free on your machine." soft="Paid when Septune keeps watch.">
+          <SectionHead id="pricing-title" title="Free on your machine." soft="Paid when Septune keeps watch.">
             Audits, the editor agent and the CI gate cost nothing. You pay for Septune checking your production sites
             every day and telling you when a deploy breaks something.
           </SectionHead>

@@ -37,7 +37,6 @@ export default function AgentDocsPage() {
         })}
       />
       <ProsePage
-        label="Docs"
         title="The Septune agent, inside your editor"
         intro="Septune ships as an MCP server. Connect it to Claude Code, Cursor, VS Code, Windsurf or any MCP-capable assistant: the assistant measures your site with Septune's deterministic engine, then fixes the code right in the repository it already has open."
         meta={

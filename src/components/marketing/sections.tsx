@@ -193,7 +193,6 @@ export function ComparisonSection() {
       <div className="container-rf">
         <SectionHead
           id="where-caught-title"
-          label="Coverage"
           title="How SEO breaks,"
           soft="and where it's caught."
         >

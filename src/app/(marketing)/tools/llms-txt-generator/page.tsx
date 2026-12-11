@@ -49,7 +49,6 @@ export default function LlmsTxtGeneratorPage() {
       <section aria-labelledby="llms-title" className="sec pb-0 pt-36 md:pb-0 md:pt-44">
         <div className="container-rf">
           <div className="max-w-3xl">
-            <p className="sec-label">/ Free tool</p>
             <h1 id="llms-title" className="sec-title">
               llms.txt<span className="soft"> generator</span>
             </h1>
@@ -69,7 +68,7 @@ export default function LlmsTxtGeneratorPage() {
 
       <section aria-labelledby="about-title" className="sec">
         <div className="container-rf">
-          <SectionHead id="about-title" label="About" title="What llms.txt" soft="is." />
+          <SectionHead id="about-title" title="What llms.txt" soft="is." />
           <div className="panel mt-14 p-7 md:p-12">
             <p className="max-w-3xl text-[17px] leading-relaxed text-fg-muted">
               A Markdown file at <span className="font-mono text-[15px] text-fg">/llms.txt</span>, proposed at{" "}

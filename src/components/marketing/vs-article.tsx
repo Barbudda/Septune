@@ -126,7 +126,6 @@ export function VsIndex() {
         ])}
       />
       <ProsePage
-        label="Compare"
         title="Septune compared with other SEO tools"
         intro="Three tools developers ask about next to Septune. Each page says who the other tool is for, puts the features side by side, keeps Septune's gaps as gaps, and dates every source."
       >

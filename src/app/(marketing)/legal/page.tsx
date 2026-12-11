@@ -24,7 +24,7 @@ export default function LegalNoticePage() {
           { name: "Legal notice", path: "/legal" },
         ])}
       />
-      <ProsePage label="Legal" title="Legal notice" intro="Mentions légales: who publishes this site and who hosts it.">
+      <ProsePage title="Legal notice" intro="Mentions légales: who publishes this site and who hosts it.">
         <ProseBlock heading="Publisher" panel>
           <p>
             {LEGAL.name}, {LEGAL.status}

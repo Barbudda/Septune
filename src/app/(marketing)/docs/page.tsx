@@ -54,7 +54,6 @@ export default function DocsPage() {
         })}
       />
       <ProsePage
-        label="Docs"
         title="Every check Septune runs"
         intro={`Septune runs ${RULE_PAGES.length} checks in ${groups.length} categories on the rendered pages of a site. Each page below shows the markup that fails, what the crawler measures, the fix, and how to confirm it's gone.`}
         meta={

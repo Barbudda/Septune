@@ -25,7 +25,6 @@ export default function PrivacyPage() {
         ])}
       />
       <ProsePage
-        label="Legal"
         title="Privacy policy"
         intro="Septune is an early-stage product run by a solo founder. This page says exactly what is stored, why, and who processes it, in plain language. Last updated: December 2026."
       >

@@ -2,20 +2,19 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /*
- * L'en-tête de toute section sous le hero (ADR 0012). Trois niveaux, pas un de
- * plus : le repère « / … », le titre en deux voix, un paragraphe. Écrit ici une
- * fois pour qu'aucune section ne rajoute un sur-titre ou un sous-titre de plus.
+ * L'en-tête de toute section sous le hero (ADR 0012). Deux niveaux : le titre,
+ * un paragraphe. Pas de sur-titre : le repère « / … » au-dessus de chaque
+ * section se lisait comme un gabarit (retour d'Hugo du 2026-12-11), et le titre
+ * dit déjà de quoi parle la section.
  */
 export function SectionHead({
   id,
-  label,
   title,
   soft,
   children,
   className,
 }: {
   id: string;
-  label: string;
   title: string;
   soft?: string;
   children?: ReactNode;
@@ -23,7 +22,6 @@ export function SectionHead({
 }) {
   return (
     <div className={cn("max-w-3xl", className)}>
-      <p className="sec-label">/ {label}</p>
       <h2 id={id} className="sec-title">
         {title}
         {soft && <span className="soft"> {soft}</span>}

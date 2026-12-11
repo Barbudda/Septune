@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /*
  * Le gabarit des pages de lecture (ADR 0012) : la tête de l'accueil et de
- * /pricing (repère « / … », titre en deux voix, un paragraphe), puis un corps
+ * /pricing (titre en deux voix, un paragraphe ; au-dessus, le lien vers la page parente quand il y en a une), puis un corps
  * en colonne où les objets (tableaux, code, listes de liens) sont délimités
  * par des panneaux. Les styles vivent dans le bloc « Articles » de globals.css.
  */
@@ -23,7 +23,7 @@ export function ProsePage({
   meta,
   children,
 }: {
-  /** Le repère « / … » au-dessus du titre ; un lien quand la page a un parent. */
+  /** Le lien vers la page parente, au-dessus du titre. Jamais un simple mot : un repère qui ne mène nulle part n'apprend rien au lecteur. */
   label?: ReactNode;
   title: string;
   intro?: string;
@@ -36,8 +36,8 @@ export function ProsePage({
     <section className="sec pb-16 pt-36 md:pb-20 md:pt-44">
       <div className="container-rf">
         <header className="article-head">
-          {label && <p className="sec-label">/ {label}</p>}
-          <h1 className={cn("sec-title article-title", !label && "mt-0")}>
+          {label && <p className="sec-label">{label}</p>}
+          <h1 className="sec-title article-title">
             {statement}
             {soft && <span className="soft">{soft}</span>}
           </h1>

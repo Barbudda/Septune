@@ -55,7 +55,7 @@ export function FinalCta() {
                 </button>
               </div>
               <p className="mt-4 text-[15px] text-on-blue">
-                3 pages, no signup. Or{" "}
+                No signup. Or{" "}
                 <Link href="/signup" className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
                   start free
                 </Link>

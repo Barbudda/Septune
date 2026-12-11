@@ -25,7 +25,7 @@ export function FaqSection({
     <section id="faq" aria-labelledby="faq-title" className="sec">
       <div className="container-rf grid gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHead id="faq-title" label="FAQ" title={title} soft={soft}>
+          <SectionHead id="faq-title" title={title} soft={soft}>
             Something missing? Write to{" "}
             <a
               href={`mailto:${CONTACT_EMAIL}`}

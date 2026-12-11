@@ -22,7 +22,6 @@ export default function StatusPage() {
         ])}
       />
       <ProsePage
-        label="Service"
         title="Status"
         intro="Septune is in early access, built and run by one founder. Support and incident response are best effort: no uptime figure is published and no service level is promised."
       >

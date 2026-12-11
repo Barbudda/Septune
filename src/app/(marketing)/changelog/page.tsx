@@ -31,7 +31,6 @@ export default function ChangelogPage() {
         })}
       />
       <ProsePage
-        label="Releases"
         title="Changelog"
         intro="What shipped, newest first. Septune is built in public by a solo founder."
       >

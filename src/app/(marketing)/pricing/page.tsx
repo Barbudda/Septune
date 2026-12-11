@@ -50,7 +50,6 @@ export default function PricingPage() {
       <section aria-labelledby="pricing-title" className="sec pb-0 pt-36 md:pb-0 md:pt-44">
         <div className="container-rf">
           <div className="max-w-3xl">
-            <p className="sec-label">/ Pricing</p>
             <h1 id="pricing-title" className="sec-title">
               Free to audit.<span className="soft"> Paid to keep watch.</span>
             </h1>
@@ -75,7 +74,7 @@ export default function PricingPage() {
       {/* ── Pour qui : deux colonnes dans un panneau ── */}
       <section aria-labelledby="audiences-title" className="sec pt-0 md:pt-0">
         <div className="container-rf">
-          <SectionHead id="audiences-title" label="Audience" title="Who the plans" soft="are for." />
+          <SectionHead id="audiences-title" title="Who the plans" soft="are for." />
           <ul className="panel mt-14 grid divide-y divide-border md:grid-cols-2 md:divide-x md:divide-y-0">
             {AUDIENCES.map((a) => (
               <li key={a.who} className="p-7 md:p-10">
@@ -90,7 +89,7 @@ export default function PricingPage() {
       {/* ── Limites : le tableau dans un panneau, empilé sur mobile ── */}
       <section id="limits" aria-labelledby="limits-title" className="sec scroll-mt-24 pt-0 md:pt-0">
         <div className="container-rf">
-          <SectionHead id="limits-title" label="Limits" title="Where each limit" soft="applies.">
+          <SectionHead id="limits-title" title="Where each limit" soft="applies.">
             The page limits differ because the places differ: a free audit on this site, an audit in the app, and a
             crawl that runs on your own machine.
           </SectionHead>

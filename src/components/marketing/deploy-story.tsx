@@ -13,10 +13,6 @@ import { SectionHead } from "./section-head";
  * Composant serveur, sans état : tout le texte est dans le HTML.
  */
 
-function Dot({ tone }: { tone: "ok" | "bad" }) {
-  return <span aria-hidden className={`inline-block size-2 shrink-0 rounded-full ${tone === "ok" ? "bg-signal" : "bg-danger"}`} />;
-}
-
 function Critical() {
   return <span className="shrink-0 rounded-full bg-danger/10 px-2 py-0.5 text-[12px] font-semibold text-danger">critical</span>;
 }
@@ -34,12 +30,10 @@ function PullRequest() {
       </div>
       <ul className="border-b border-border text-[14px]">
         <li className="flex items-center gap-3 border-b border-border-soft px-5 py-3">
-          <Dot tone="ok" />
           Preview deployment
           <span className="ml-auto text-fg-subtle">ready</span>
         </li>
         <li className="flex items-center gap-3 px-5 py-3">
-          <Dot tone="bad" />
           <span className="font-semibold">Septune SEO check</span>
           <span className="ml-auto font-semibold text-danger">failing</span>
         </li>
@@ -83,7 +77,6 @@ function EditorFix() {
         </code>
       </pre>
       <p className="flex items-center gap-3 border-t border-border px-5 py-3 text-[14px]">
-        <Dot tone="ok" />
         <span className="font-semibold">Septune SEO check</span>
         <span className="ml-auto font-semibold text-signal">passing</span>
       </p>
@@ -145,7 +138,7 @@ const STOPS: { id: string; title: string; body: string; artifact: ReactNode }[] 
 export function DeployStory() {
   return (
     <div className="container-rf">
-      <SectionHead id="deploy-story-title" label="How it works" title="One broken page," soft="caught three times.">
+      <SectionHead id="deploy-story-title" title="One broken page," soft="caught three times.">
         A pricing redesign ships with a noindex tag. Here is what you would see, at each step, from the same engine.
       </SectionHead>
       <ol className="panel mt-14 overflow-hidden md:mt-16" aria-labelledby="deploy-story-title">

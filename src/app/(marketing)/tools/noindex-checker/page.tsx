@@ -56,7 +56,6 @@ export default function NoindexCheckerPage() {
       <section aria-labelledby="noindex-title" className="sec pb-0 pt-36 md:pb-0 md:pt-44">
         <div className="container-rf">
           <div className="max-w-3xl">
-            <p className="sec-label">/ Free tool</p>
             <h1 id="noindex-title" className="sec-title">
               Noindex<span className="soft"> checker</span>
             </h1>
@@ -76,7 +75,7 @@ export default function NoindexCheckerPage() {
 
       <section aria-labelledby="where-title" className="sec">
         <div className="container-rf">
-          <SectionHead id="where-title" label="Sources" title="Where a" soft="noindex hides.">
+          <SectionHead id="where-title" title="Where a" soft="noindex hides.">
             Most accidental noindexes don&apos;t come from someone typing one. They come with a deploy. The{" "}
             <Link href="/docs/issues/indexing-noindex" className={TEXT_LINK}>
               noindex check page
@@ -96,7 +95,7 @@ export default function NoindexCheckerPage() {
 
       <section aria-labelledby="before-title" className="sec pt-0 md:pt-0">
         <div className="container-rf">
-          <SectionHead id="before-title" label="Prevention" title="Catch it before" soft="Google does." />
+          <SectionHead id="before-title" title="Catch it before" soft="Google does." />
           <div className="panel mt-14 p-7 md:p-12">
             <p className="max-w-3xl text-[17px] leading-relaxed text-fg-muted">
               This checker looks at one page, once. Septune checks every page of a pull request&apos;s preview against

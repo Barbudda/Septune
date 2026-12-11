@@ -793,16 +793,20 @@ html:has(.forge-ui) {
   }
   .sec-title {
     --title-tracking: -0.025em;
-    margin-top: 1.25rem;
     max-width: 20ch;
     font-size: clamp(2.4rem, 4.6vw, 4rem);
     line-height: 1.02;
     text-wrap: balance;
     color: var(--color-fg);
   }
+  /* Seul un lien vers la page parente se pose encore au-dessus d'un titre. */
+  .sec-label + .sec-title {
+    margin-top: 1.25rem;
+  }
   /* La seconde voix du titre : même police, même graisse, seule la couleur
-     change. Une couleur, jamais un dégradé. */
-  .sec-title .soft {
+     change. Réservée aux titres de page (h1) : sur chaque titre de section,
+     la moitié colorée devenait un tic et ne signalait plus rien. */
+  h1.sec-title .soft {
     color: var(--sec-soft, var(--color-ultramarine));
   }
   .sec-body {
@@ -821,9 +825,6 @@ html:has(.forge-ui) {
     line-height: 1.04;
     text-wrap: balance;
     color: var(--color-fg);
-  }
-  .sec-statement .soft {
-    color: oklch(23.2% 0.073 267 / 0.6); /* ≈ 4.4:1 sur le papier, titre large */
   }
 
   /* Le panneau : la surface des preuves. Blanc cassé, filet d'un pixel,
@@ -895,19 +896,6 @@ html:has(.forge-ui) {
     font-weight: 500;
     background: oklch(100% 0 0 / 0.1);
     color: oklch(100% 0 0);
-  }
-  .catch-where::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: var(--catch-dot, var(--color-lime));
-  }
-  .catch-where[data-at="editor"] {
-    --catch-dot: oklch(80% 0.11 268);
-  }
-  .catch-where[data-at="production"] {
-    --catch-dot: oklch(78% 0.13 40);
   }
 
   /* Le dernier appel : le ciel du hero revient, cadré, pour fermer la page. */
