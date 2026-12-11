@@ -96,7 +96,7 @@ export function OwnReport() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-5 md:px-8">
         <p className="font-mono text-[12.5px] text-fg-subtle">1 finding, on purpose, none to fix. Full crawl, 94 pages.</p>
         <Link href="/audit" className="btn-lime">
-          Audit 3 pages of yours, free
+          Check my site
         </Link>
       </div>
     </div>
