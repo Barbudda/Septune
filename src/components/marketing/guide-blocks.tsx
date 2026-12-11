@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { GuideBlock } from "@/lib/seo/guides";
+import { CodeBlock } from "@/components/marketing/prose-page";
 
 export const PROSE_LINK =
-  "text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright";
+  "text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine";
 
 // The guide text format: `code` spans and [label](href) links, nothing else.
 const TOKEN = /(`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
@@ -13,7 +14,7 @@ function Inline({ text }: { text: string }) {
       {text.split(TOKEN).map((part, i) => {
         if (part.length > 1 && part.startsWith("`") && part.endsWith("`")) {
           return (
-            <code key={i} className="rounded bg-code px-1 py-0.5 font-mono text-[0.85em] text-fg">
+            <code key={i} className="code-chip">
               {part.slice(1, -1)}
             </code>
           );
@@ -50,7 +51,7 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
         }
         if (block.kind === "list") {
           return (
-            <ul key={i} className="list-disc space-y-2 pl-5">
+            <ul key={i} className="dot-list">
               {block.items.map((item) => (
                 <li key={item}>
                   <Inline text={item} />
@@ -60,13 +61,9 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
           );
         }
         return (
-          <figure key={i} className="mt-3">
-            <figcaption className="mb-1.5 font-mono text-xs text-fg-subtle">{block.label}</figcaption>
-            {/* Wrapped, not scrolled: the end of a long warning is often the part that matters. */}
-            <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-lg border border-border bg-code p-4 font-mono text-xs leading-relaxed text-fg-muted">
-              <code>{block.code}</code>
-            </pre>
-          </figure>
+          <CodeBlock key={i} label={block.label} wrap>
+            {block.code}
+          </CodeBlock>
         );
       })}
     </>

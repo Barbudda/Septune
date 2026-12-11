@@ -31,27 +31,22 @@ export default function ChangelogPage() {
         })}
       />
       <ProsePage
+        label="Releases"
         title="Changelog"
         intro="What shipped, newest first. Septune is built in public by a solo founder."
       >
-        <ol className="space-y-8">
+        <ol className="space-y-4">
           {CHANGELOG.map((entry) => (
-            <li key={`${entry.date}-${entry.title}`} className="relative border-l border-border pl-6">
-              <span className="absolute -left-[5px] top-1.5 size-2.5 rounded-full border border-molten bg-bg" />
-              <time
-                dateTime={entry.date}
-                className="font-mono text-xs text-fg-subtle"
-              >
-                {entry.date}
-              </time>
-              <h2 className="mt-1 text-lg font-semibold text-fg">
-                {entry.title}
-              </h2>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-fg-muted">
-                {entry.notes.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
+            <li key={`${entry.date}-${entry.title}`} className="panel release">
+              <time dateTime={entry.date}>{entry.date}</time>
+              <div>
+                <h2>{entry.title}</h2>
+                <ul className="dot-list article-prose">
+                  {entry.notes.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ol>

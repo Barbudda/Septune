@@ -990,3 +990,324 @@ html:has(.forge-ui) {
     background: var(--color-ultramarine);
   }
 }
+
+@layer components {
+  /* ── Articles (ADR 0012) ────────────────────────────────────────────
+     Les pages de lecture (guides, comparatifs, docs, fiches framework,
+     mentions) reprennent le système de l'accueil : la tête « / Repère »,
+     un h1 en deux voix, un paragraphe ; puis un corps lisible, et les
+     objets (tableaux, code, listes de liens) délimités par des panneaux. */
+
+  /* Le h1 d'un article est une phrase, pas un slogan : même police et même
+     deux voix que .sec-title, mais une taille qui tient sur trois lignes. */
+  .article-title {
+    max-width: 32ch;
+    font-size: clamp(2rem, 3.8vw, 3.25rem);
+    line-height: 1.08;
+  }
+  .article-head {
+    max-width: 56rem;
+  }
+  .article-head .sec-body {
+    max-width: 60ch;
+  }
+  .sec-label a {
+    text-decoration: underline;
+    text-decoration-color: oklch(48.1% 0.247 267 / 0.35);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 200ms ease;
+  }
+  .sec-label a:hover {
+    text-decoration-color: var(--color-ultramarine);
+  }
+  /* Métadonnées de l'article : une ligne, sous le paragraphe, jamais un
+     troisième niveau de titre. */
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 1.5rem;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-fg-subtle);
+  }
+  .article-meta a {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-decoration-color: oklch(23.2% 0.073 267 / 0.3);
+    text-underline-offset: 3px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-fg-muted);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  .chip-ok {
+    color: var(--color-signal);
+    background: oklch(47% 0.12 152.9 / 0.08);
+    box-shadow: inset 0 0 0 1px oklch(47% 0.12 152.9 / 0.3);
+  }
+
+  /* Le corps : une colonne, des blocs séparés par un grand blanc. */
+  .article {
+    max-width: 52rem;
+    margin-top: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    .article {
+      margin-top: 4rem;
+    }
+  }
+  .article > * + * {
+    margin-top: 3.5rem;
+  }
+  .article h2 {
+    --title-tracking: -0.02em;
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    line-height: 1.15;
+    text-wrap: balance;
+    color: var(--color-fg);
+  }
+  .article h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-fg);
+  }
+  .article-prose {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-fg-muted);
+  }
+  .article-prose > * + * {
+    margin-top: 1.25rem;
+  }
+  .article-prose p,
+  .article-prose ul,
+  .article-prose ol {
+    max-width: 68ch;
+  }
+  .article-prose strong {
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+  .article-prose .dot-list > li + li {
+    margin-top: 0.75rem;
+  }
+  /* Un bloc posé dans un panneau (qui est pour qui, limites, mentions). */
+  .article-panel {
+    padding: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .article-panel {
+      padding: 2rem 2.5rem;
+    }
+  }
+  .article-panel > * + * {
+    margin-top: 1.25rem;
+  }
+
+  /* Le code en ligne : une pastille calme, la police mono en petit. */
+  .code-chip {
+    border-radius: 6px;
+    padding: 0.125em 0.4em;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--color-fg);
+    background: oklch(23.2% 0.073 267 / 0.06);
+    overflow-wrap: anywhere;
+  }
+  /* Un bloc de code : la surface d'un panneau, pas un terminal. */
+  .code-fig figcaption {
+    margin-bottom: 0.5rem;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-fg-subtle);
+  }
+  .code-block {
+    overflow-x: auto;
+    border-radius: 20px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    padding: 1.25rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--color-fg);
+    box-shadow: 0 24px 48px -44px oklch(23.2% 0.073 267 / 0.55);
+  }
+  .code-block[data-wrap] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Un tableau vit dans un panneau ; l'en-tête garde une seule voix. */
+  .table-panel {
+    overflow-x: auto;
+  }
+  .article-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-fg-muted);
+  }
+  .article-table th,
+  .article-table td {
+    padding: 1rem 1.25rem;
+    vertical-align: top;
+  }
+  .article-table thead th {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-fg);
+    background: oklch(23.2% 0.073 267 / 0.04);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .article-table tbody > tr + tr > * {
+    border-top: 1px solid var(--color-border);
+  }
+  .article-table tbody th {
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+  .article-table .cell-accent {
+    background: oklch(48.1% 0.247 267 / 0.05);
+  }
+  .article-table thead .cell-accent {
+    color: var(--color-ultramarine);
+    background: oklch(48.1% 0.247 267 / 0.08);
+  }
+  .article-table .cell-path {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    color: var(--color-fg);
+    overflow-wrap: anywhere;
+  }
+  .article-table p + p {
+    margin-top: 0.75rem;
+  }
+
+  /* Une liste de liens : des lignes dans un panneau, chacune cliquable. */
+  .article-rows {
+    overflow: hidden;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .article-rows > li + li {
+    border-top: 1px solid var(--color-border);
+  }
+  .article-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    transition: background-color 200ms ease;
+  }
+  .article-row:hover {
+    background: oklch(48.1% 0.247 267 / 0.04);
+  }
+  .article-row:focus-visible,
+  .article-card:focus-visible {
+    outline: 2px solid var(--color-ultramarine);
+    outline-offset: -2px;
+  }
+  .article-row-title,
+  .article-card-title {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-fg);
+    transition: color 200ms ease;
+  }
+  .article-row:hover .article-row-title,
+  .article-card:hover .article-card-title {
+    color: var(--color-ultramarine);
+  }
+  .article-row-note,
+  .article-card-note {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-fg-muted);
+  }
+  .article-row-arrow {
+    flex-shrink: 0;
+    color: var(--color-fg-subtle);
+    transition: color 200ms ease;
+  }
+  .article-row:hover .article-row-arrow {
+    color: var(--color-ultramarine);
+  }
+
+  /* Un index : des cartes-panneaux, titre et une phrase. */
+  .article-cards {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .article-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* Les index sortent de la colonne de lecture (52rem) et prennent toute la
+     largeur du conteneur, 76rem dedans, dès qu'elle tient sans débordement. */
+  @media (min-width: 1360px) {
+    :is(.article-cards, .article-prose .article-cards) {
+      width: 76rem;
+      max-width: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .article-card {
+    display: block;
+    padding: 1.5rem;
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+  .article-card:hover {
+    border-color: oklch(48.1% 0.247 267 / 0.45);
+    box-shadow: 0 30px 60px -44px oklch(48.1% 0.247 267 / 0.5);
+  }
+  .article-card-title {
+    text-wrap: balance;
+  }
+
+  /* Le journal des versions : une date, puis le panneau de la version. */
+  .release {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .release {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: 2rem;
+      padding: 2rem 2.5rem;
+    }
+  }
+  .release time {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--color-fg-subtle);
+  }
+  .article .release h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.375rem, 2vw, 1.625rem);
+  }
+}

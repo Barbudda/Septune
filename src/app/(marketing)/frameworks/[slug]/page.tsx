@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
-import { ProsePage, ProseBlock } from "@/components/marketing/prose-page";
+import { ProsePage, ProseBlock, CodeBlock, LinkRows, TablePanel } from "@/components/marketing/prose-page";
+import { FinalCta } from "@/components/marketing/final-cta";
 import { GuideBlocks, PROSE_LINK as LINK } from "@/components/marketing/guide-blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatDay } from "@/lib/utils";
@@ -100,16 +100,23 @@ export default async function FrameworkPage({
         })}
       />
       <JsonLd data={faqPageSchema(faqs)} />
-      <ProsePage title={fw.heading ?? title} intro={fw.blurb}>
-        <p className="text-xs text-fg-subtle">
-          Published <time dateTime={fw.published}>{formatDay(fw.published)}</time>
-          {fw.updated !== fw.published && (
-            <>
-              {" "}
-              · updated <time dateTime={fw.updated}>{formatDay(fw.updated)}</time>
-            </>
-          )}
-        </p>
+      <ProsePage
+        label="Frameworks"
+        title={fw.heading ?? title}
+        intro={fw.blurb}
+        meta={
+          <>
+            <span>
+              Published <time dateTime={fw.published}>{formatDay(fw.published)}</time>
+            </span>
+            {fw.updated !== fw.published && (
+              <span>
+                · updated <time dateTime={fw.updated}>{formatDay(fw.updated)}</time>
+              </span>
+            )}
+          </>
+        }
+      >
 
         {fw.sections?.map((section) => (
           <ProseBlock key={section.heading} heading={section.heading}>
@@ -119,16 +126,13 @@ export default async function FrameworkPage({
 
         {guides.length > 0 && (
           <ProseBlock heading={`${fw.name} guides`}>
-            <ul className="space-y-3">
-              {guides.map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/frameworks/${g.framework}/${g.slug}`} className={LINK}>
-                    {g.h1}
-                  </Link>
-                  <span className="text-fg-muted">: {g.description}</span>
-                </li>
-              ))}
-            </ul>
+            <LinkRows
+            items={guides.map((g) => ({
+              href: `/frameworks/${g.framework}/${g.slug}`,
+              title: g.h1,
+              note: g.description,
+            }))}
+          />
           </ProseBlock>
         )}
 
@@ -137,22 +141,22 @@ export default async function FrameworkPage({
             Septune reads the rendered site, not your repository. When a page fails a check, the finding names the{" "}
             {fw.name} file that usually produces that part of the page:
           </p>
-          <table className="mt-4 w-full text-left text-sm">
-            <thead className="text-xs text-fg-subtle">
+          <TablePanel>
+            <thead>
               <tr>
-                <th scope="col" className="pb-2 font-medium">What</th>
-                <th scope="col" className="pb-2 font-medium">File in {fw.name}</th>
+                <th scope="col">What</th>
+                <th scope="col">File in {fw.name}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {FILE_ROWS.map((row) => (
                 <tr key={row.kind}>
-                  <td className="py-2 pr-4 text-fg-muted">{row.label}</td>
-                  <td className="py-2 font-mono text-xs break-all text-fg">{files[row.kind]}</td>
+                  <td>{row.label}</td>
+                  <td className="cell-path">{files[row.kind]}</td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </TablePanel>
         </ProseBlock>
 
         <ProseBlock heading={`Metadata in ${fw.name}`}>
@@ -164,9 +168,7 @@ export default async function FrameworkPage({
             </Link>
             :
           </p>
-          <pre className="mt-3 overflow-x-auto rounded-lg border border-border bg-code p-4 font-mono text-xs leading-relaxed text-fg-muted">
-            <code>{patchBody(canonical.fix.diff)}</code>
-          </pre>
+          <CodeBlock>{patchBody(canonical.fix.diff)}</CodeBlock>
         </ProseBlock>
 
         <ProseBlock heading={`The ${patches.length} patches Septune writes for ${fw.name}`}>
@@ -175,40 +177,37 @@ export default async function FrameworkPage({
             instance, adds {robots.fix.filesChanged.join(", ")}. You apply each one on a branch, and the pull-request check
             confirms the issue is gone.
           </p>
-          <table className="mt-4 w-full text-left text-sm">
-            <thead className="text-xs text-fg-subtle">
+          <TablePanel>
+            <thead>
               <tr>
-                <th scope="col" className="pb-2 font-medium">Check</th>
-                <th scope="col" className="pb-2 font-medium">File the patch changes</th>
+                <th scope="col">Check</th>
+                <th scope="col">File the patch changes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {patches.map(({ rule, fix }) => (
                 <tr key={rule.id}>
-                  <td className="py-2 pr-4">
+                  <td>
                     <Link href={`/docs/issues/${rule.id}`} className={LINK}>
                       {rule.title}
                     </Link>
                   </td>
-                  <td className="py-2 font-mono text-xs break-all text-fg">{fix.filesChanged.join(", ")}</td>
+                  <td className="cell-path">{fix.filesChanged.join(", ")}</td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </TablePanel>
         </ProseBlock>
 
         {notes.length > 0 && (
           <ProseBlock heading={`Where the fix differs in ${fw.name}`}>
-            <ul className="space-y-3">
-              {notes.map(({ rule, note }) => (
-                <li key={rule.id}>
-                  <Link href={`/docs/issues/${rule.id}`} className={LINK}>
-                    {rule.title}
-                  </Link>
-                  <span className="text-fg-muted">: {note}</span>
-                </li>
-              ))}
-            </ul>
+            <LinkRows
+              items={notes.map(({ rule, note }) => ({
+                href: `/docs/issues/${rule.id}`,
+                title: rule.title,
+                note,
+              }))}
+            />
           </ProseBlock>
         )}
 
@@ -228,27 +227,18 @@ export default async function FrameworkPage({
         </ProseBlock>
 
         <ProseBlock heading="Frequently asked">
-          <div className="space-y-4">
+          <div className="panel divide-y divide-border">
             {faqs.map((f) => (
-              <div key={f.q}>
-                <h3 className="text-sm font-semibold text-fg">{f.q}</h3>
-                <p className="mt-1">{f.a}</p>
+              <div key={f.q} className="article-panel">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
               </div>
             ))}
           </div>
         </ProseBlock>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <Link
-            href="/audit"
-            className="lg lg-molten inline-flex h-11 items-center justify-center gap-2 px-5 text-sm font-medium rounded-full transition-[filter] hover:brightness-110"
-          >
-            Audit your {fw.name} site
-            <ArrowRight className="size-4" />
-          </Link>
-          <p className="text-sm text-fg-subtle">Free, 3 pages, no signup.</p>
-        </div>
       </ProsePage>
+      <FinalCta />
     </>
   );
 }

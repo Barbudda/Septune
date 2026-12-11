@@ -15,7 +15,7 @@ export default function LegalNoticePage() {
   // A guard kept for forks of this code: without a publisher, no page.
   if (!legalNoticeReady) notFound();
 
-  const link = "text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright";
+  const link = "text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine";
   return (
     <>
       <JsonLd
@@ -24,8 +24,8 @@ export default function LegalNoticePage() {
           { name: "Legal notice", path: "/legal" },
         ])}
       />
-      <ProsePage title="Legal notice" intro="Mentions légales: who publishes this site and who hosts it.">
-        <ProseBlock heading="Publisher">
+      <ProsePage label="Legal" title="Legal notice" intro="Mentions légales: who publishes this site and who hosts it.">
+        <ProseBlock heading="Publisher" panel>
           <p>
             {LEGAL.name}, {LEGAL.status}
             <br />
@@ -47,7 +47,7 @@ export default function LegalNoticePage() {
           </p>
           <p>Publication director: {LEGAL.director || LEGAL.name}</p>
         </ProseBlock>
-        <ProseBlock heading="Host">
+        <ProseBlock heading="Host" panel>
           <p>
             {HOST.name}, {HOST.address}.{" "}
             <a className={link} href={HOST.url}>

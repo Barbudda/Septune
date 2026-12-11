@@ -25,6 +25,7 @@ export default function PrivacyPage() {
         ])}
       />
       <ProsePage
+        label="Legal"
         title="Privacy policy"
         intro="Septune is an early-stage product run by a solo founder. This page says exactly what is stored, why, and who processes it, in plain language. Last updated: December 2026."
       >
@@ -36,7 +37,7 @@ export default function PrivacyPage() {
             provide, and the audits, issues and pull-request metadata Septune
             generates for it.
           </p>
-          <p className="mt-3">
+          <p>
             When you turn on monitoring: the alert email address and webhook URL
             you enter, and a record of each check: the score, what changed, and a
             snapshot of the public pages it read (status codes, titles,
@@ -46,11 +47,11 @@ export default function PrivacyPage() {
             {PLAN_LIMITS.studio.historyMonths} on Studio; older checks are deleted
             automatically. Removing a site deletes its monitor and every check.
           </p>
-          <p className="mt-3">
+          <p>
             When you reserve a plan: your email address and the plan, used
             only to tell you when it opens, then deleted on request.
           </p>
-          <p className="mt-3">
+          <p>
             When you subscribe to a paid plan: your Stripe customer id, the
             subscription&apos;s status, renewal and cancellation dates. Invoices
             are kept by Stripe, as accounting law requires.
@@ -74,7 +75,7 @@ export default function PrivacyPage() {
             visit can&apos;t be followed from one day to the next or to another
             website.
           </p>
-          <p className="mt-3">
+          <p>
             What is recorded: the time, the page path, the referring site, an
             approximate location (country, region, city) derived from the
             request, and the browser, system and device type. Before anything leaves
@@ -90,7 +91,7 @@ export default function PrivacyPage() {
             on your machine or in your CI. The pages they read go from your site
             to your machine; nothing is sent to Septune.
           </p>
-          <p className="mt-3">
+          <p>
             <strong>Hosted audits on septune.dev.</strong> The free public audit,
             the audits in the app and the hosted MCP server fetch the pages you
             point them at from our servers, on Vercel. Audits run in the app
@@ -98,7 +99,7 @@ export default function PrivacyPage() {
             what the audit measured and the issues found); monitoring
             checks are stored as described above.
           </p>
-          <p className="mt-3">
+          <p>
             <strong>Optional AI explanations.</strong> Some features can call
             Anthropic&apos;s API to explain findings or answer support
             questions, but only on a deployment where an Anthropic API key is
@@ -112,7 +113,7 @@ export default function PrivacyPage() {
           </p>
         </ProseBlock>
         <ProseBlock heading="Who processes it">
-          <ul className="mt-2 list-inside list-disc space-y-2">
+          <ul className="dot-list">
             <li>
               <strong>Supabase</strong> stores the data in a PostgreSQL project
               with row-level security, so each account can only ever read its own
@@ -138,7 +139,7 @@ export default function PrivacyPage() {
               read its public field data. Nothing else is sent.
             </li>
           </ul>
-          <p className="mt-3">
+          <p>
             Alerts you route to Slack, Discord or your own webhook are delivered
             to the URL you entered, and that service&apos;s own policy applies to
             them.
@@ -147,13 +148,13 @@ export default function PrivacyPage() {
         <ProseBlock heading="Deletion & contact">
           <p>
             The data controller is {LEGAL.name}, {LEGAL.status}, SIREN {LEGAL.siren}, {LEGAL.address} (see the{" "}
-            <Link className="text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright" href="/legal">
+            <Link className="text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine" href="/legal">
               legal notice
             </Link>
             ).
           </p>
-          <p className="mt-3">
-            Email <a className="text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright" href={`mailto:${CONTACT}`}>{CONTACT}</a>{" "}
+          <p>
+            Email <a className="text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine" href={`mailto:${CONTACT}`}>{CONTACT}</a>{" "}
             from your account address and your account and all associated data
             will be deleted. GDPR requests (access, rectification, erasure) go
             to the same address.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProsePage, ProseBlock } from "@/components/marketing/prose-page";
+import { ProsePage, ProseBlock, CodeBlock, TablePanel } from "@/components/marketing/prose-page";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatDay } from "@/lib/utils";
 import { breadcrumbSchema, techArticleSchema } from "@/lib/seo/schema";
@@ -17,18 +17,10 @@ const PUBLISHED = "2026-11-17";
 const UPDATED = "2026-11-17";
 
 const LINK =
-  "text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright";
-
-function CodeBlock({ children }: { children: string }) {
-  return (
-    <pre className="mt-3 overflow-x-auto rounded-lg border border-border bg-code p-4 font-mono text-xs leading-relaxed text-fg-muted">
-      <code>{children}</code>
-    </pre>
-  );
-}
+  "text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine";
 
 function Mono({ children }: { children: React.ReactNode }) {
-  return <span className="font-mono text-xs">{children}</span>;
+  return <span className="code-chip">{children}</span>;
 }
 
 const ASSERTIONS: { key: string; value: string; fails: string }[] = [
@@ -62,12 +54,15 @@ export default function TestsDocsPage() {
         })}
       />
       <ProsePage
+        label="Docs"
         title="SEO tests in septune.yml"
         intro="The built-in checks know what a healthy site looks like in general. A contract says what your product pages, your articles or your landing pages must have, and fails the deploy when they stop having it, the way a unit test does."
+        meta={
+          <span>
+            Published <time dateTime={PUBLISHED}>{formatDay(PUBLISHED)}</time>
+          </span>
+        }
       >
-        <p className="text-xs text-fg-subtle">
-          Published <time dateTime={PUBLISHED}>{formatDay(PUBLISHED)}</time>
-        </p>
 
         <ProseBlock heading="Start in a minute">
           <p>
@@ -77,7 +72,7 @@ export default function TestsDocsPage() {
           </p>
           <CodeBlock>{`npx septune test https://preview.your-site.com
 npx septune test http://localhost:3000 --pages 50`}</CodeBlock>
-          <p className="mt-3">
+          <p>
             <Mono>septune test</Mono> crawls, runs only your contracts and exits <Mono>1</Mono> when one fails at the
             level you set. It is faster than a full audit, which makes it fit for every pull request. The CLI, the{" "}
             <Link href="/docs/agent" className={LINK}>
@@ -104,17 +99,27 @@ npx septune test http://localhost:3000 --pages 50`}</CodeBlock>
 
         <ProseBlock heading="Assertions">
           <p>A contract needs a match and at least one assertion. All of them are checked on every matching page.</p>
-          <ul className="mt-3 space-y-2">
-            {ASSERTIONS.map((a) => (
-              <li key={a.key} className="text-sm text-fg-muted">
-                <span className="font-mono text-xs text-fg">
-                  {a.key}: {a.value}
-                </span>
-                . Fails when {a.fails}.
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3">
+          <TablePanel>
+            <thead>
+              <tr>
+                <th scope="col">Assertion</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ASSERTIONS.map((a) => (
+                <tr key={a.key}>
+                  <td className="whitespace-nowrap">
+                    <span className="code-chip">
+                      {a.key}: {a.value}
+                    </span>
+                  </td>
+                  <td>Fails when {a.fails}.</td>
+                </tr>
+              ))}
+            </tbody>
+          </TablePanel>
+          <p>
             Each failed assertion becomes a finding in the same shape as the built-in ones: a rule id (
             <Mono>contract-canonical</Mono>, <Mono>contract-schema</Mono>…), the pages, the value expected, the value
             found, and the evidence. For example,{" "}
@@ -127,7 +132,7 @@ npx septune test http://localhost:3000 --pages 50`}</CodeBlock>
             A check that blocks pull requests for the wrong reason ends up disabled. Two settings keep that from
             happening.
           </p>
-          <p className="mt-3">
+          <p>
             <Mono>severity</Mono> on a contract (critical, high, medium or low; high by default) says how much a
             failure counts. <Mono>fail_on</Mono> at the top of the file (critical, high or medium; high by default)
             says where the build stops. A medium finding then shows in the report without blocking. The threshold
@@ -135,14 +140,14 @@ npx septune test http://localhost:3000 --pages 50`}</CodeBlock>
             page that now errors or a new noindex always fails. Passing <Mono>--fail-on</Mono> on the command line
             overrides the file.
           </p>
-          <p className="mt-3">
+          <p>
             <Mono>ignore</Mono> silences one rule on one pattern, and must say why:
           </p>
           <CodeBlock>{`ignore:
   - match: /legal/*
     rules: [structure-thin-content]
     reason: Legal pages are short by design.`}</CodeBlock>
-          <p className="mt-3">
+          <p>
             <Mono>rules</Mono> takes any id from the{" "}
             <Link href="/docs" className={LINK}>
               check catalog

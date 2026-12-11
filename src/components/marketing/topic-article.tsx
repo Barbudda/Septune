@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { ProsePage, ProseBlock } from "@/components/marketing/prose-page";
+import { ProsePage, ProseBlock, LinkRows, CardGrid } from "@/components/marketing/prose-page";
+import { FinalCta } from "@/components/marketing/final-cta";
 import { GuideBlocks, PROSE_LINK } from "@/components/marketing/guide-blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatDay } from "@/lib/utils";
@@ -38,19 +38,23 @@ export function TopicArticle({ topic }: { topic: TopicPage }) {
           dateModified: topic.updated,
         })}
       />
-      <ProsePage title={topic.h1} intro={topic.answer.replace(/`/g, "")}>
-        <p className="text-xs text-fg-subtle">
-          <Link href={`/${topic.hub}`} className={PROSE_LINK}>
-            {hub.name}
-          </Link>{" "}
-          · Published <time dateTime={topic.published}>{formatDay(topic.published)}</time>
-          {topic.updated !== topic.published && (
-            <>
-              {" "}
-              · updated <time dateTime={topic.updated}>{formatDay(topic.updated)}</time>
-            </>
-          )}
-        </p>
+      <ProsePage
+        label={<Link href={`/${topic.hub}`}>{hub.name}</Link>}
+        title={topic.h1}
+        intro={topic.answer.replace(/`/g, "")}
+        meta={
+          <>
+            <span>
+              Published <time dateTime={topic.published}>{formatDay(topic.published)}</time>
+            </span>
+            {topic.updated !== topic.published && (
+              <span>
+                · updated <time dateTime={topic.updated}>{formatDay(topic.updated)}</time>
+              </span>
+            )}
+          </>
+        }
+      >
 
         {topic.sections.map((section) => (
           <ProseBlock key={section.heading} heading={section.heading}>
@@ -59,74 +63,44 @@ export function TopicArticle({ topic }: { topic: TopicPage }) {
         ))}
 
         <ProseBlock heading="Septune checks">
-          <ul className="space-y-3">
-            {rules.map((rule) => (
-              <li key={rule.id}>
-                <Link href={`/docs/issues/${rule.id}`} className={PROSE_LINK}>
+          <LinkRows
+            items={rules.map((rule) => ({
+              href: `/docs/issues/${rule.id}`,
+              title: (
+                <>
                   {rule.title}
-                </Link>
-                {FIXABLE_RULE_IDS.includes(rule.id) && <span className="text-fg-subtle"> (with a patch)</span>}
-                <span className="text-fg-muted">: {firstSentence(rule.summary)}</span>
-              </li>
-            ))}
-          </ul>
+                  {FIXABLE_RULE_IDS.includes(rule.id) && <span className="chip chip-ok ml-3 align-middle">with a patch</span>}
+                </>
+              ),
+              note: firstSentence(rule.summary),
+            }))}
+          />
         </ProseBlock>
 
         <ProseBlock heading="Sources">
-          <ul className="space-y-2">
-            {topic.sources.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} className={PROSE_LINK}>
-                  {s.label}
-                </a>
-                <span className="text-fg-subtle">, read {formatDay(s.read)}</span>
-              </li>
-            ))}
-          </ul>
+          <LinkRows
+            items={topic.sources.map((s) => ({
+              href: s.url,
+              title: s.label,
+              note: `Read ${formatDay(s.read)}`,
+              external: true,
+            }))}
+          />
         </ProseBlock>
 
         {related.length > 0 && (
           <ProseBlock heading="Related pages">
-            <ul className="space-y-2">
-              {related.map((r) => (
-                <li key={r.path}>
-                  <Link href={r.path} className={PROSE_LINK}>
-                    {r.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <LinkRows items={related.map((r) => ({ href: r.path, title: r.title }))} />
           </ProseBlock>
         )}
-
-        <div className="flex flex-wrap items-center gap-4">
-          <Link
-            href="/audit"
-            className="lg lg-molten inline-flex h-11 items-center justify-center gap-2 px-5 text-sm font-medium rounded-full transition-[filter] hover:brightness-110"
-          >
-            Check my site
-            <ArrowRight className="size-4" />
-          </Link>
-          <p className="text-sm text-fg-subtle">Free, 3 pages, no signup.</p>
-        </div>
       </ProsePage>
+      <FinalCta />
     </>
   );
 }
 
 function TopicList({ topics }: { topics: TopicPage[] }) {
-  return (
-    <ul className="space-y-5">
-      {topics.map((t) => (
-        <li key={t.slug}>
-          <Link href={topicPath(t)} className={`${PROSE_LINK} font-medium`}>
-            {t.h1}
-          </Link>
-          <p className="mt-1 text-sm text-fg-muted">{t.description}</p>
-        </li>
-      ))}
-    </ul>
-  );
+  return <CardGrid items={topics.map((t) => ({ href: topicPath(t), title: t.h1, note: t.description }))} />;
 }
 
 /** A section's index: what it covers and every page in it, with its one-line answer. */
@@ -140,7 +114,7 @@ export function TopicHubIndex({ hub: id, topics }: { hub: TopicPage["hub"]; topi
           { name: hub.name, path: `/${id}` },
         ])}
       />
-      <ProsePage title={hub.title} intro={hub.intro}>
+      <ProsePage label={hub.name} title={hub.title} intro={hub.intro}>
         {id === "guides" ? (
           GUIDE_GROUPS.map((g) => (
             <ProseBlock key={g.heading} heading={g.heading}>
@@ -157,13 +131,15 @@ export function TopicHubIndex({ hub: id, topics }: { hub: TopicPage["hub"]; topi
             <TopicList topics={hub.see.map((path) => TOPICS.find((t) => topicPath(t) === path)!)} />
           </ProseBlock>
         )}
-        <p className="text-sm text-fg-muted">
-          Every page names the{" "}
-          <Link href="/docs" className={PROSE_LINK}>
-            Septune checks
-          </Link>{" "}
-          that catch the problem, and the sources each fact comes from.
-        </p>
+        <div className="article-prose">
+          <p>
+            Every page names the{" "}
+            <Link href="/docs" className={PROSE_LINK}>
+              Septune checks
+            </Link>{" "}
+            that catch the problem, and the sources each fact comes from.
+          </p>
+        </div>
       </ProsePage>
     </>
   );

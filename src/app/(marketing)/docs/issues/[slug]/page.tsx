@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { ProsePage, ProseBlock } from "@/components/marketing/prose-page";
+import { ProsePage, ProseBlock, CodeBlock as Code, LinkRows } from "@/components/marketing/prose-page";
+import { FinalCta } from "@/components/marketing/final-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatDay } from "@/lib/utils";
 import { breadcrumbSchema, techArticleSchema } from "@/lib/seo/schema";
@@ -48,17 +49,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: rule.summary.length > 158 ? `${rule.summary.slice(0, 155).replace(/\s+\S*$/, "")}…` : rule.summary,
     alternates: { canonical: `/docs/issues/${rule.id}` },
   };
-}
-
-function Code({ children, label }: { children: string; label?: string }) {
-  return (
-    <figure className="mt-3">
-      {label && <figcaption className="mb-1.5 text-xs text-fg-subtle">{label}</figcaption>}
-      <pre className="overflow-x-auto rounded-lg border border-border bg-code p-4 font-mono text-xs leading-relaxed text-fg-muted">
-        <code>{children}</code>
-      </pre>
-    </figure>
-  );
 }
 
 export default async function IssueDocPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -109,24 +99,30 @@ export default async function IssueDocPage({ params }: { params: Promise<{ slug:
           dateModified: rule.updated,
         })}
       />
-      <ProsePage title={rule.title} intro={rule.summary}>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="lg lg-thin rounded-full px-3 py-1 text-fg-muted">{CATEGORY_LABEL[rule.category] ?? rule.category}</span>
-          <span className="lg lg-thin rounded-full px-3 py-1 text-fg-muted">{IMPACT_LABEL[rule.impact] ?? rule.impact}</span>
-          {patches.length > 0 && (
-            <span className="rounded-full border border-signal/30 bg-signal/[0.06] px-3 py-1 text-signal">Ready patch</span>
-          )}
-          <span className="font-mono text-fg-subtle">ruleId: {rule.id}</span>
-        </div>
-        <p className="text-xs text-fg-subtle">
-          Published <time dateTime={rule.published}>{formatDay(rule.published)}</time>
-          {rule.updated !== rule.published && (
-            <>
-              {" "}· updated <time dateTime={rule.updated}>{formatDay(rule.updated)}</time>
-            </>
-          )}
-        </p>
-
+      <ProsePage
+        label={<Link href="/docs">Docs</Link>}
+        title={rule.title}
+        intro={rule.summary}
+        meta={
+          <>
+            <span className="chip">{CATEGORY_LABEL[rule.category] ?? rule.category}</span>
+            <span className="chip">{IMPACT_LABEL[rule.impact] ?? rule.impact}</span>
+            {patches.length > 0 && <span className="chip chip-ok">Ready patch</span>}
+            <span>
+              ruleId: <span className="code-chip">{rule.id}</span>
+            </span>
+            <span>
+              · Published <time dateTime={rule.published}>{formatDay(rule.published)}</time>
+              {rule.updated !== rule.published && (
+                <>
+                  {" "}
+                  · updated <time dateTime={rule.updated}>{formatDay(rule.updated)}</time>
+                </>
+              )}
+            </span>
+          </>
+        }
+      >
         <ProseBlock heading="What fails">
           <Code label={rule.failing.label}>{rule.failing.code}</Code>
         </ProseBlock>
@@ -142,12 +138,12 @@ export default async function IssueDocPage({ params }: { params: Promise<{ slug:
         <ProseBlock heading="How to fix it">
           <p>{rule.fix}</p>
           {rule.frameworks && (
-            <ul className="mt-4 space-y-2">
+            <ul className="dot-list">
               {DOC_FRAMEWORKS.filter((fw) => rule.frameworks?.[fw.id]).map((fw) => (
                 <li key={fw.id}>
                   <Link
                     href={`/frameworks/${fw.id}`}
-                    className="font-medium text-fg underline decoration-fg/30 underline-offset-2 hover:decoration-fg"
+                    className="font-semibold text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine"
                   >
                     {fw.name}
                   </Link>
@@ -157,14 +153,14 @@ export default async function IssueDocPage({ params }: { params: Promise<{ slug:
             </ul>
           )}
           {patches.length > 0 && (
-            <div className="mt-6 space-y-3">
+            <div className="space-y-4">
               <p>
                 Septune generates this patch for you. Here is what it writes for each framework, on a site served from
                 example.com:
               </p>
               {patches.map(({ names, files, diff }) => (
-                <details key={files + names[0]} className="lg lg-thin rounded-xl px-4 py-3">
-                  <summary className="cursor-pointer text-sm font-medium text-fg">
+                <details key={files + names[0]} className="panel px-6 py-4">
+                  <summary className="cursor-pointer text-[15px] font-semibold text-fg">
                     {names.join(", ")}: {files}
                   </summary>
                   <Code>{patchBody(diff)}</Code>
@@ -180,29 +176,16 @@ export default async function IssueDocPage({ params }: { params: Promise<{ slug:
 
         {related.length > 0 && (
           <ProseBlock heading="Related checks and guides">
-            <ul className="space-y-2">
-              {related.map((r) => (
-                <li key={r.path}>
-                  <Link
-                    href={r.path}
-                    className="text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright"
-                  >
-                    {r.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <LinkRows items={related.map((r) => ({ href: r.path, title: r.title }))} />
           </ProseBlock>
         )}
 
-        <Link
-          href="/docs"
-          className="inline-flex items-center gap-2 text-sm text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright"
-        >
+        <Link href="/docs" className="inline-flex items-center gap-2 text-[15px] text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine">
           <ArrowLeft className="size-4" />
           All {RULE_PAGES.length} checks
         </Link>
       </ProsePage>
+      <FinalCta />
     </>
   );
 }

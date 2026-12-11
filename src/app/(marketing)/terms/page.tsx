@@ -33,6 +33,7 @@ export default function TermsPage() {
         ])}
       />
       <ProsePage
+        label="Legal"
         title="Terms of service"
         intro="Short version: use Septune honestly, review every change before you merge it, and understand it is an early-stage product. Last updated: October 2026."
       >
@@ -107,15 +108,15 @@ export default function TermsPage() {
           <p>
             Septune is published by {LEGAL.name}, {LEGAL.status}, SIREN {LEGAL.siren}, {LEGAL.address}. Full
             details are in the{" "}
-            <Link className="text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright" href="/legal">
+            <Link className="text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine" href="/legal">
               legal notice
             </Link>
             .
           </p>
-          <p className="mt-3">
+          <p>
             The service is provided &quot;as is&quot; without warranty of any
             kind, to the maximum extent permitted by law. Questions:{" "}
-            <a className="text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright" href={`mailto:${CONTACT}`}>{CONTACT}</a>.
+            <a className="text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine" href={`mailto:${CONTACT}`}>{CONTACT}</a>.
           </p>
         </ProseBlock>
       </ProsePage>

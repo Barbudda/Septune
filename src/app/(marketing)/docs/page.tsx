@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { ProsePage, ProseBlock } from "@/components/marketing/prose-page";
+import { ProsePage, ProseBlock, LinkRows } from "@/components/marketing/prose-page";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatDay } from "@/lib/utils";
 import { breadcrumbSchema, techArticleSchema } from "@/lib/seo/schema";
@@ -30,7 +29,7 @@ const CATEGORIES: { id: RulePage["category"]; label: string }[] = [
 const LAST_RULE_CHANGE = RULE_PAGES.map((r) => r.updated).sort().at(-1)!;
 
 const LINK =
-  "text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright";
+  "text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine";
 
 export default function DocsPage() {
   const groups = CATEGORIES.map((c) => ({ ...c, rules: RULE_PAGES.filter((r) => r.category === c.id) })).filter(
@@ -55,15 +54,18 @@ export default function DocsPage() {
         })}
       />
       <ProsePage
+        label="Docs"
         title="Every check Septune runs"
         intro={`Septune runs ${RULE_PAGES.length} checks in ${groups.length} categories on the rendered pages of a site. Each page below shows the markup that fails, what the crawler measures, the fix, and how to confirm it's gone.`}
+        meta={
+          <span>
+            Updated <time dateTime={LAST_RULE_CHANGE}>{formatDay(LAST_RULE_CHANGE)}</time>
+          </span>
+        }
       >
-        <p className="text-xs text-fg-subtle">
-          Updated <time dateTime={LAST_RULE_CHANGE}>{formatDay(LAST_RULE_CHANGE)}</time>
-        </p>
         <ProseBlock heading="Getting started">
           <p>
-            Run <span className="font-mono text-xs">npx septune audit &lt;url&gt;</span> or the{" "}
+            Run <span className="code-chip">npx septune audit &lt;url&gt;</span> or the{" "}
             <Link href="/audit" className={LINK}>
               free audit
             </Link>
@@ -88,25 +90,16 @@ export default function DocsPage() {
         </ProseBlock>
         {groups.map((g) => (
           <section key={g.id} aria-labelledby={`cat-${g.id}`}>
-            <h2 id={`cat-${g.id}`} className="text-lg font-semibold text-fg">
-              {g.label} <span className="font-normal text-fg-subtle">({g.rules.length})</span>
+            <h2 id={`cat-${g.id}`}>
+              {g.label} <span className="text-fg-subtle">({g.rules.length})</span>
             </h2>
-            <ul className="mt-3 space-y-2">
-              {g.rules.map((r) => (
-                <li key={r.id}>
-                  <Link
-                    href={`/docs/issues/${r.id}`}
-                    className="group flex items-center justify-between gap-4 lg lg-thin rounded-xl px-4 py-3 transition-colors hover:border-molten/40"
-                  >
-                    <span>
-                      <span className="text-sm font-medium text-fg">{r.title}</span>
-                      <span className="mt-0.5 block text-xs text-fg-muted">{firstSentence(r.summary)}</span>
-                    </span>
-                    <ArrowRight className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-molten-bright" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <LinkRows
+              items={g.rules.map((r) => ({
+                href: `/docs/issues/${r.id}`,
+                title: r.title,
+                note: firstSentence(r.summary),
+              }))}
+            />
           </section>
         ))}
       </ProsePage>

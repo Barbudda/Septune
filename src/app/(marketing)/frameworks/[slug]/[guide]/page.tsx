@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
-import { ProsePage, ProseBlock } from "@/components/marketing/prose-page";
+import { ProsePage, ProseBlock, LinkRows } from "@/components/marketing/prose-page";
+import { FinalCta } from "@/components/marketing/final-cta";
 import { GuideBlocks, PROSE_LINK } from "@/components/marketing/guide-blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatDay } from "@/lib/utils";
@@ -61,19 +61,23 @@ export default async function GuidePage({ params }: { params: Params }) {
           dateModified: guide.updated,
         })}
       />
-      <ProsePage title={guide.h1} intro={guide.answer.replace(/`/g, "")}>
-        <p className="text-xs text-fg-subtle">
-          <Link href={`/frameworks/${fw.slug}`} className={PROSE_LINK}>
-            Technical SEO for {fw.name}
-          </Link>{" "}
-          · Published <time dateTime={guide.published}>{formatDay(guide.published)}</time>
-          {guide.updated !== guide.published && (
-            <>
-              {" "}
-              · updated <time dateTime={guide.updated}>{formatDay(guide.updated)}</time>
-            </>
-          )}
-        </p>
+      <ProsePage
+        label={<Link href={`/frameworks/${fw.slug}`}>{fw.name}</Link>}
+        title={guide.h1}
+        intro={guide.answer.replace(/`/g, "")}
+        meta={
+          <>
+            <span>
+              Published <time dateTime={guide.published}>{formatDay(guide.published)}</time>
+            </span>
+            {guide.updated !== guide.published && (
+              <span>
+                · updated <time dateTime={guide.updated}>{formatDay(guide.updated)}</time>
+              </span>
+            )}
+          </>
+        }
+      >
 
         {guide.sections.map((section) => (
           <ProseBlock key={section.heading} heading={section.heading}>
@@ -82,71 +86,45 @@ export default async function GuidePage({ params }: { params: Params }) {
         ))}
 
         <ProseBlock heading="Septune checks">
-          <ul className="space-y-3">
-            {rules.map((rule) => (
-              <li key={rule.id}>
-                <Link href={`/docs/issues/${rule.id}`} className={PROSE_LINK}>
+          <LinkRows
+            items={rules.map((rule) => ({
+              href: `/docs/issues/${rule.id}`,
+              title: (
+                <>
                   {rule.title}
-                </Link>
-                {FIXABLE_RULE_IDS.includes(rule.id) && <span className="text-fg-subtle"> (with a patch)</span>}
-                <span className="text-fg-muted">: {firstSentence(rule.summary)}</span>
-              </li>
-            ))}
-          </ul>
+                  {FIXABLE_RULE_IDS.includes(rule.id) && <span className="chip chip-ok ml-3 align-middle">with a patch</span>}
+                </>
+              ),
+              note: firstSentence(rule.summary),
+            }))}
+          />
         </ProseBlock>
 
         <ProseBlock heading="Sources">
-          <ul className="space-y-2">
-            {guide.sources.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} className={PROSE_LINK}>
-                  {s.label}
-                </a>
-                <span className="text-fg-subtle">, read {formatDay(s.read)}</span>
-              </li>
-            ))}
-          </ul>
+          <LinkRows
+            items={guide.sources.map((s) => ({
+              href: s.url,
+              title: s.label,
+              note: `Read ${formatDay(s.read)}`,
+              external: true,
+            }))}
+          />
         </ProseBlock>
 
         {others.length > 0 && (
           <ProseBlock heading={`More ${fw.name} guides`}>
-            <ul className="space-y-2">
-              {others.map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/frameworks/${g.framework}/${g.slug}`} className={PROSE_LINK}>
-                    {g.h1}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <LinkRows items={others.map((g) => ({ href: `/frameworks/${g.framework}/${g.slug}`, title: g.h1 }))} />
           </ProseBlock>
         )}
 
         {related.length > 0 && (
           <ProseBlock heading="Related pages">
-            <ul className="space-y-2">
-              {related.map((r) => (
-                <li key={r.path}>
-                  <Link href={r.path} className={PROSE_LINK}>
-                    {r.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <LinkRows items={related.map((r) => ({ href: r.path, title: r.title }))} />
           </ProseBlock>
         )}
 
-        <div className="flex flex-wrap items-center gap-4">
-          <Link
-            href="/audit"
-            className="lg lg-molten inline-flex h-11 items-center justify-center gap-2 px-5 text-sm font-medium rounded-full transition-[filter] hover:brightness-110"
-          >
-            Check your {fw.name} site
-            <ArrowRight className="size-4" />
-          </Link>
-          <p className="text-sm text-fg-subtle">Free, 3 pages, no signup.</p>
-        </div>
       </ProsePage>
+      <FinalCta />
     </>
   );
 }
