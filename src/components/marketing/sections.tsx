@@ -13,7 +13,8 @@ import { CrawlerSwarm } from "./dots/crawler-swarm";
 import { CauseWeb } from "./dots/cause-web";
 import { FlowField } from "./dots/flow-field-layer";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
-import { CHECKPOINT_LABELS, REGRESSIONS, type Checkpoint } from "@/lib/seo/regressions";
+import { CHECKPOINT_LABELS, REGRESSIONS } from "@/lib/seo/regressions";
+import { SectionHead } from "./section-head";
 
 /** Shared dot-layer mask: fade the top (headings) and bottom (next section). */
 const DOTS_MASK =
@@ -181,47 +182,42 @@ export function FrameworksSection() {
 }
 
 // ── Comparison ───────────────────────────────────────────────────
-const CHECKPOINT: Record<Checkpoint, { label: string; tone: string }> = {
-  editor: { label: CHECKPOINT_LABELS.editor, tone: "border-cyan/30 text-cyan" },
-  pr: { label: CHECKPOINT_LABELS.pr, tone: "border-molten/40 text-molten-bright" },
-  production: { label: CHECKPOINT_LABELS.production, tone: "border-signal/30 text-signal" },
-};
-
+/*
+ * La bande navy de /pricing (ADR 0012) : la liste des régressions, chacune
+ * avec le premier point de contrôle qui la voit. Même liste et même pastille
+ * (.catch-where) que sur l'accueil ; rien n'est écrit ici.
+ */
 export function ComparisonSection() {
-  // Each row is a change the engine detects, and the first checkpoint that
-  // sees it (shared with the homepage, lib/seo/regressions.ts).
-  const rows = REGRESSIONS;
-
   return (
-    <SectionShell
-      title="How SEO breaks, and where it's caught"
-      description="Site audits find what is already broken in production, weeks later. Septune stops it in the pull request, then keeps watching after the merge."
-      dots={<CauseWeb variant="comparison" className={DOTS_MASK} />}
-    >
-      <Reveal className="mx-auto max-w-3xl overflow-hidden lg rounded-2xl">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-white/10 bg-white/[0.04] text-left">
-              <th className="p-4 font-medium text-fg-muted">What happened</th>
-              <th className="p-4 font-medium text-fg-muted">Where it&apos;s caught</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.what} className="border-b border-border last:border-0">
-                <td className="p-4 text-fg">{r.what}</td>
-                <td className="p-4">
-                  <span className={`lg-chip inline-flex rounded-full border px-2.5 py-1 text-xs font-medium ${CHECKPOINT[r.caught].tone}`}>
-                    {CHECKPOINT[r.caught].label}
-                  </span>
-                  {r.note && <span className="mt-1 block text-xs text-fg-subtle">{r.note}</span>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Reveal>
-    </SectionShell>
+    <section id="where-caught" aria-labelledby="where-caught-title" className="sec band-navy">
+      <div className="container-rf">
+        <SectionHead
+          id="where-caught-title"
+          label="Coverage"
+          title="How SEO breaks,"
+          soft="and where it's caught."
+        >
+          Site audits find what is already broken in production, weeks later. Septune stops it in the pull request,
+          then keeps watching after the merge.
+        </SectionHead>
+        <ul className="band-panel mt-14 divide-y divide-border px-6 md:px-8">
+          {REGRESSIONS.map((r) => (
+            <li
+              key={r.what}
+              className="flex flex-col gap-3 py-5 md:flex-row md:items-center md:justify-between md:gap-8 md:py-6"
+            >
+              <div>
+                <p className="text-[17px] leading-snug text-fg">{r.what}</p>
+                {r.note && <p className="mt-1 text-[15px] text-fg-muted">{r.note}</p>}
+              </div>
+              <p className="catch-where md:shrink-0" data-at={r.caught}>
+                {CHECKPOINT_LABELS[r.caught]}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

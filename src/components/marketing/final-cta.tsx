@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/animations/reveal";
-import { CrawlerSwarm } from "./dots/crawler-swarm";
 
 /**
  * Slim mid-page conversion row — catches readers right after the
@@ -12,58 +10,60 @@ export function MidCta() {
   return (
     <section className="relative py-4">
       <div className="container-rf flex flex-wrap items-center gap-4">
-        <Link
-          href="/signup"
-          className="lg lg-thin inline-flex h-12 items-center justify-center gap-2 px-6 font-medium text-fg rounded-full transition-[filter] hover:brightness-125"
-        >
+        <Link href="/signup" className="btn-lime h-12 gap-2 px-6">
           Start free
           <ArrowRight className="size-4" />
         </Link>
-        <p className="text-sm text-fg-subtle">
-          One site watched for free. No credit card.
-        </p>
+        <p className="text-sm text-fg-subtle">One site watched for free. No credit card.</p>
       </div>
     </section>
   );
 }
 
+/*
+ * Le dernier appel de /pricing : le même panneau que celui de l'accueil
+ * (.cta-panel sur le ciel du hero), même champ d'URL, même bouton lime.
+ */
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
-      <CrawlerSwarm
-        variant="finalcta"
-        className="[mask-image:linear-gradient(to_bottom,transparent,#000_12%,#000_88%,transparent)]"
-      />
-      <div className="container-rf relative z-10">
-        <Reveal className="relative overflow-hidden lg rounded-2xl p-10 text-center md:p-16">
-          <div className="absolute inset-x-0 top-0 h-64 spotlight" />
-          <div className="relative">
-            <h2 className="mx-auto max-w-2xl text-balance text-3xl font-semibold tracking-tight md:text-5xl">
-              Make your next deploy{" "}
-              <em>SEO-safe</em>
+    <section aria-labelledby="cta-title" className="relative z-10 pb-16 md:pb-24">
+      <div className="container-rf">
+        <div className="cta-panel on-blue">
+          <div aria-hidden className="sky-field" />
+          <div className="relative grid gap-10 px-6 py-14 md:px-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end lg:gap-16">
+            <h2 id="cta-title" className="cta-title">
+              Make your next deploy <span className="text-on-blue-muted">SEO-safe.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-fg-muted">
-              Run a free audit, add the pull-request check in two minutes,
-              and let Septune watch production. Free for one site, no credit
-              card.
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link
-                href="/signup"
-                className="lg lg-molten inline-flex h-12 items-center justify-center gap-2 px-6 font-medium rounded-full transition-[filter] hover:brightness-110"
-              >
-                Start free
-                <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href="/pricing"
-                className="lg lg-thin inline-flex h-12 items-center justify-center px-6 font-medium text-fg rounded-full transition-[filter] hover:brightness-125"
-              >
-                See pricing
-              </Link>
-            </div>
+            <form action="/audit" method="get">
+              <label htmlFor="cta-url" className="sr-only">
+                Your site&apos;s URL
+              </label>
+              <div className="url-field">
+                <input
+                  id="cta-url"
+                  name="url"
+                  type="text"
+                  inputMode="url"
+                  autoComplete="url"
+                  spellCheck={false}
+                  required
+                  placeholder="your-site.com"
+                  className="min-w-0 flex-1 bg-transparent font-mono text-[15px] text-navy placeholder:text-navy/70 focus:outline-none"
+                />
+                <button type="submit" className="btn-lime h-11 shrink-0 px-6">
+                  Check my site
+                </button>
+              </div>
+              <p className="mt-4 text-[15px] text-on-blue">
+                3 pages, no signup. Or{" "}
+                <Link href="/signup" className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                  start free
+                </Link>
+                : one site watched, no credit card.
+              </p>
+            </form>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

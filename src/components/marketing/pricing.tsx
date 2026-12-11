@@ -1,52 +1,46 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { BILLING_NOTE, PRICING_TIERS, ROADMAP } from "@/lib/pricing";
-import { Reveal, RevealGroup, RevealItem } from "@/components/animations/reveal";
 import { cn } from "@/lib/utils";
-import { FlowField } from "./dots/flow-field-layer";
+import { SectionHead } from "./section-head";
 
-export function PricingSection({ standalone = false }: { standalone?: boolean }) {
-  // On /pricing the page's h1 stands in for the section h2, so plan names
-  // move up a level and the outline doesn't skip one.
+/*
+ * Les trois plans, chacun dans son panneau (ADR 0012). Le plan mis en avant
+ * garde le même panneau, cerclé d'ultramarine, et lui seul porte le bouton
+ * lime : une page, une action principale. Tout le texte vient de PRICING_TIERS.
+ */
+export function PricingSection({ standalone = false, children }: { standalone?: boolean; children?: ReactNode }) {
+  // Sur /pricing le h1 de la page tient lieu de titre : les noms de plan
+  // montent d'un niveau pour que le plan du document ne saute pas de rang.
   const PlanHeading = standalone ? "h2" : "h3";
   return (
-    <section id="pricing" className={cn("relative overflow-hidden", standalone ? "py-16" : "py-24 md:py-28")}>
-      <FlowField
-        variant="pricing"
-        className="[mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_88%,transparent)]"
-      />
-      <div className="container-rf relative z-10">
+    <section
+      id="pricing"
+      aria-label={standalone ? "Plans" : undefined}
+      aria-labelledby={standalone ? undefined : "pricing-title"}
+      className={cn("sec", standalone && "pt-12 md:pt-14")}
+    >
+      <div className="container-rf">
         {!standalone && (
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-              Free on your machine. Paid when Septune keeps watch.
-            </h2>
-            <p className="mt-4 text-fg-muted">
-              Audits, the editor agent and the CI gate cost nothing. You pay for
-              Septune checking your production sites every day and telling you
-              when a deploy breaks something.
-            </p>
-          </Reveal>
+          <SectionHead id="pricing-title" label="Pricing" title="Free on your machine." soft="Paid when Septune keeps watch.">
+            Audits, the editor agent and the CI gate cost nothing. You pay for Septune checking your production sites
+            every day and telling you when a deploy breaks something.
+          </SectionHead>
         )}
 
-        <RevealGroup className={cn("grid gap-5 lg:grid-cols-3", standalone ? "mt-4" : "mt-14")}>
+        <div className={cn("grid gap-5 lg:grid-cols-3", !standalone && "mt-14")}>
           {PRICING_TIERS.map((tier) => {
             const external = /^https?:\/\//.test(tier.ctaHref);
-            const ctaClass = cn(
-              "mt-5 inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors",
-              tier.highlight ? "lg lg-molten" : "lg lg-thin text-fg",
-            );
+            const ctaClass = cn(tier.highlight ? "btn-lime" : "btn-ghost", "mt-6 w-full justify-center");
             return (
-              <RevealItem
-                key={tier.id}
-                className={cn("lg flex flex-col rounded-2xl border p-6", tier.highlight ? "border-molten/50" : "border-transparent")}
-              >
-                <PlanHeading className="text-base font-semibold text-fg">{tier.name}</PlanHeading>
-                <p className="mt-1 text-sm text-fg-muted">{tier.tagline}</p>
+              <div key={tier.id} className={cn("panel flex flex-col p-7 md:p-8", tier.highlight && "panel-accent")}>
+                <PlanHeading className="text-[17px] font-semibold text-fg">{tier.name}</PlanHeading>
+                <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{tier.tagline}</p>
 
-                <div className="mt-5 flex items-baseline gap-1">
-                  <span className="text-4xl font-semibold text-fg">€{tier.priceMonthly}</span>
-                  <span className="text-sm text-fg-subtle">/mo</span>
-                </div>
+                <p className="mt-7 flex items-baseline gap-1.5">
+                  <span className="text-5xl font-semibold tracking-tight text-fg tabular-nums">€{tier.priceMonthly}</span>
+                  <span className="text-[15px] text-fg-muted">/mo</span>
+                </p>
 
                 {external ? (
                   <a href={tier.ctaHref} className={ctaClass}>
@@ -58,20 +52,21 @@ export function PricingSection({ standalone = false }: { standalone?: boolean })
                   </Link>
                 )}
 
-                <ul className="mt-6 space-y-2 border-t border-border pt-5 text-sm text-fg-muted">
+                <ul className="dot-list mt-7 space-y-3 border-t border-border pt-7 text-[15px] leading-relaxed text-fg-muted">
                   {tier.features.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-              </RevealItem>
+              </div>
             );
           })}
-        </RevealGroup>
+        </div>
 
-        <p className="mx-auto mt-8 max-w-2xl text-center text-xs text-fg-subtle">{BILLING_NOTE}</p>
-        <p className="mx-auto mt-2 max-w-2xl text-center text-xs text-fg-subtle">
-          Not available yet, and not included in any plan until it ships: {ROADMAP.join(", ")}.
-        </p>
+        <div className="mt-10 max-w-3xl space-y-3 text-[15px] leading-relaxed text-fg-muted">
+          <p>{BILLING_NOTE}</p>
+          <p>Not available yet, and not included in any plan until it ships: {ROADMAP.join(", ")}.</p>
+          {children}
+        </div>
       </div>
     </section>
   );

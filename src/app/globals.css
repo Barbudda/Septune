@@ -960,4 +960,33 @@ html:has(.forge-ui) {
     background: oklch(23.2% 0.073 267 / 0.05);
     box-shadow: inset 0 0 0 1px oklch(23.2% 0.073 267 / 0.35);
   }
+
+  /* /pricing : le plan mis en avant garde le panneau, cerclé d'ultramarine. */
+  .panel-accent {
+    border-color: var(--color-ultramarine);
+    box-shadow:
+      0 0 0 1px var(--color-ultramarine),
+      0 30px 60px -48px oklch(23.2% 0.073 267 / 0.55);
+  }
+  /* /pricing : la liste posée sur la bande navy, cousine du .catch-card. */
+  .band-panel {
+    border-radius: 28px;
+    background: oklch(100% 0 0 / 0.06);
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.1);
+  }
+  /* Une puce de liste : un point d'ultramarine, rien de plus. */
+  .dot-list > li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .dot-list > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-ultramarine);
+  }
 }
