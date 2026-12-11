@@ -53,11 +53,13 @@
      ADR 0006 to 0008): two plain colours that go together, paper and blue,
      and one vivid, lime. The stages are a sky of blues (.sky-field), from
      this deep blue at the top to ultramarine at the horizon: lighter than
-     the night of ADR 0007, which Hugo found "un peu cheap". Contrast,
-     computed: navy on paper 14.1:1, ultramarine on paper 5.9:1, white on the
-     sky's top 12:1 and 9:1 under the horizon, lime 9.5:1, navy on lime 13.4:1. */
-  --color-paper: oklch(93.8% 0.016 268); /* #e6eaf6 */
-  --color-paper-deep: oklch(90.6% 0.022 267); /* #d9e0ef */
+     the night of ADR 0007, which Hugo found "un peu cheap". Paper lost half
+     its blue and lime keeps one job, the main action (2026-12-11, audit
+     anti-slop § 3.3). Contrast, computed: navy on paper 14.2:1, ultramarine
+     on paper 6:1, white on the sky 12:1 at the top and 7.1:1 at the foot,
+     navy on lime 13.4:1. */
+  --color-paper: oklch(94% 0.008 265);
+  --color-paper-deep: oklch(90.8% 0.012 266);
   --color-navy: oklch(23.2% 0.073 267.1); /* #0e1a3f */
   --color-night: oklch(35% 0.175 268); /* #172793, the sky's top */
   --color-ultramarine: oklch(48.1% 0.247 267); /* #2440e6 */
@@ -315,10 +317,10 @@
      Two plain colours that go together, paper and ultramarine, and one
      vivid, lime. The marketing layout redefines the colour tokens: every
      utility under .forge-ui resolves to them, while the app keeps its own.
-     Text contrast on paper, computed: fg 14.1:1, muted 7.7:1, subtle 5.6:1
-     (5.1:1 on paper-deep), links in ultramarine 5.9:1, signal 5.1:1, amber
-     5.5:1, danger 5.9:1. Lime is never text on paper: it is a fill under navy
-     text (13.5:1), or text on the blue (5.6:1). */
+     Text contrast on paper, computed: fg 14.2:1, muted 7.7:1, subtle 5.6:1
+     (5.1:1 on paper-deep), links in ultramarine 6:1, signal 5.4:1, amber
+     5.5:1, danger 5.9:1. Lime is only the fill of the main action, under
+     navy text (13.4:1). */
   /* The support chat is mounted next to the layout, not inside it: it takes
      the same tokens through the sibling selector. Not body:has(.forge-ui) …:
      that made every text change restyle the whole page (60 to 160 ms frames
@@ -336,9 +338,10 @@
     --color-fg: var(--color-navy);
     --color-fg-muted: oklch(40.2% 0.06 267.7);
     --color-fg-subtle: oklch(47.5% 0.05 267.1);
-    --color-ink: var(--color-navy);
-    /* Primary actions are lime with navy text; links and labels ultramarine. */
-    --color-molten: var(--color-lime);
+    /* The brand's utilities (logo, tints) are navy; lime is set only on the
+       main action's own classes. Links and labels are ultramarine. */
+    --color-ink: oklch(100% 0 0);
+    --color-molten: var(--color-navy);
     --color-molten-bright: var(--color-ultramarine);
     --color-molten-deep: var(--color-ultramarine-deep);
     --color-verdigris: var(--color-ultramarine);
@@ -360,8 +363,8 @@
     color: var(--color-fg);
   }
   .forge-ui ::selection {
-    background-color: var(--color-lime);
-    color: var(--color-navy);
+    background-color: var(--color-navy);
+    color: oklch(100% 0 0);
   }
   .forge-ui :focus-visible {
     outline-color: var(--color-ultramarine);
@@ -394,79 +397,32 @@
     --color-border: oklch(100% 0 0 / 0.28);
     --color-code: oklch(100% 0 0 / 0.12);
     --color-bg: var(--color-night);
-    --title-em: var(--color-lime);
+    --color-molten: oklch(100% 0 0);
+    --color-ink: var(--color-navy);
     color: var(--color-fg);
   }
   .hero :focus-visible,
   .cta-band :focus-visible,
   .on-blue :focus-visible {
-    outline-color: var(--color-lime);
+    outline-color: oklch(100% 0 0);
   }
 
-  /* ── The sky (2026-11-02, ADR 0008). One gradient field for every stage,
-     after Terouva's and the gradient sites that hold up today: the colour is
-     light, not paint. Deep blue above, ultramarine brightening to an
-     electric blue at a horizon where the hero's galaxy lies, a fine line of
-     light at the foot of each stage (--rim) with lime at its heart, like
-     dawn where the sky meets the page, and orbits round the galaxy's core,
-     like the ripples under the tree of Hugo's reference video. Words only ever
-     stand where the field is at or under oklch 50%: white keeps 6:1 there.
-     It stands still: the galaxy brings the motion. A slow drift, even on
-     transforms only, restyled the page on every frame and cost a dropped
-     frame in twenty on a 4x-throttled phone (trace of 2026-11-02). It
-     overhangs its stage by 4%, which --horizon and --rim count with. */
+  /* ── The sky (2026-12-11, audit anti-slop § 3.3). One hue, 267: night above,
+     ultramarine below, and a fine line of light where a stage meets the page
+     (--rim; none without it). White keeps 7:1 anywhere on it. It stands
+     still: the galaxy brings the motion. It overhangs its stage by 4%, which
+     --rim counts with. */
   .sky-field {
-    --band: 0.9;
     position: absolute;
     inset: -4%;
     pointer-events: none;
     background:
-      radial-gradient(44% 0.7% at 50% var(--rim, var(--horizon)), oklch(98% 0.06 118 / 0.9), oklch(91.1% 0.195 118 / 0.32) 50%, transparent 100%),
-      radial-gradient(62% 4% at 50% var(--rim, var(--horizon)), oklch(93% 0.05 245 / 0.3), transparent 100%),
-      radial-gradient(34% 13% at 50% var(--horizon), oklch(86% 0.09 240 / calc(0.6 * var(--band))), transparent 100%),
-      radial-gradient(88% 34% at 50% var(--horizon), oklch(60% 0.2 258 / var(--band)), oklch(53% 0.225 263 / calc(0.55 * var(--band))) 55%, transparent 100%),
-      radial-gradient(45% 60% at 0% 18%, oklch(42% 0.2 278 / 0.55), transparent 80%),
-      radial-gradient(45% 60% at 100% 12%, oklch(50% 0.17 245 / 0.45), transparent 80%),
-      linear-gradient(
-        to bottom in oklab,
-        oklch(35% 0.175 268) 0%,
-        oklch(43% 0.22 267) calc(var(--horizon) - 20%),
-        oklch(49% 0.24 266) var(--horizon),
-        oklch(42% 0.215 267) calc(var(--horizon) + 24%),
-        oklch(37% 0.19 268) 100%
-      );
+      radial-gradient(44% 0.7% at 50% var(--rim, -50%), oklch(96% 0.02 267 / 0.8), transparent 100%),
+      linear-gradient(to bottom in oklab, var(--color-night), var(--color-ultramarine));
   }
-  /* The orbits: rings round the galaxy's core, at the disc's own lean. */
-  .sky-field::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-radial-gradient(
-      ellipse var(--orbit-w) calc(var(--orbit-w) * 0.435) at 50% var(--horizon),
-      transparent 0 calc(var(--orbit) - 1.5px),
-      oklch(90% 0.06 245 / 0.14) calc(var(--orbit) - 1.5px) var(--orbit)
-    );
-    mask-image: radial-gradient(64% 36% at 50% var(--horizon), #000 12%, transparent 80%);
-  }
-  /* Behind the four steps: the same sky, its horizon behind the figure, a
-     softer band so the words in the figures read, and no orbits. */
-  .sky-field--panel {
-    --horizon: 48%;
-    /* No line here: it would cross the figures. */
-    --rim: -50%;
-    --band: 0.42;
-  }
-  .sky-field--panel::after {
-    display: none;
-  }
-  /* The last call: the horizon at its foot, the light rising from it. */
+  /* The last call: the line at its foot. */
   .sky-field--dawn {
-    --horizon: 96%;
     --rim: 95.5%;
-    --band: 0.8;
-  }
-  .sky-field--dawn::after {
-    display: none;
   }
 
   /* ── Hero: the first stage. The galaxy lies on the sky's horizon, the
@@ -476,15 +432,11 @@
   .hero {
     --horizon: 26%;
     --rim: 95.5%;
-    --orbit: 42px;
-    --orbit-w: 400px;
     background: var(--color-night);
   }
   @media (min-width: 1024px) {
     .hero {
       --horizon: 38%;
-      --orbit: 112px;
-      --orbit-w: 1000px;
     }
   }
   /* The galaxy's box: centred on the horizon, wider than the screen so the
@@ -653,7 +605,7 @@
       padding-block: 6.5rem 3rem;
     }
   }
-  /* The blue panel: the figure's area, then a strip with the four steps. */
+  /* The blue panel: the figure's area. */
   .stage-col {
     display: flex;
     height: 100%;
@@ -675,56 +627,6 @@
     flex: 1 1 auto;
     border-radius: 22px 22px 0 0;
   }
-  /* Where the reader is: the four steps, the current one in lime. */
-  .stage-chips {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-    padding: 0 0.75rem 0.75rem;
-    pointer-events: auto;
-  }
-  @media (min-width: 1024px) {
-    .stage-chips {
-      gap: 0.5rem;
-      padding: 0 1.5rem 1.5rem;
-    }
-  }
-  .stage-chips a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    height: 2rem;
-    border-radius: 999px;
-    border: 1px solid oklch(100% 0 0 / 0.3);
-    padding-inline: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-on-blue);
-    transition:
-      background-color 250ms ease,
-      color 250ms ease,
-      border-color 250ms ease;
-  }
-  .stage-chips a span {
-    color: var(--color-on-blue-muted);
-  }
-  .stage-chips a:hover {
-    border-color: oklch(100% 0 0 / 0.6);
-    color: oklch(100% 0 0);
-  }
-  .stage-chips a:focus-visible {
-    outline: 2px solid var(--color-lime);
-    outline-offset: 2px;
-  }
-  .stage-chips a[aria-current="step"] {
-    border-color: var(--color-lime);
-    background: var(--color-lime);
-    color: var(--color-navy);
-  }
-  .stage-chips a[aria-current="step"] span {
-    color: inherit;
-  }
   /* On phones the canvas has to sit above the pinned band (it is z 20). */
   .forge-canvas {
     z-index: 1;
@@ -735,27 +637,6 @@
     }
   }
 
-  .step-label {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.02em;
-    color: var(--color-fg);
-  }
-  .step-num {
-    display: inline-grid;
-    place-items: center;
-    height: 1.625rem;
-    min-width: 2.25rem;
-    border-radius: 999px;
-    padding-inline: 0.5rem;
-    background: var(--color-lime);
-    color: var(--color-navy);
-    font-size: 12px;
-    font-weight: 600;
-  }
   .step-title {
     --title-tracking: -0.02em;
     margin-top: 1.25rem;
@@ -790,17 +671,7 @@
     height: 0.5rem;
     flex-shrink: 0;
     border-radius: 999px;
-    background: var(--color-lime);
-    box-shadow: 0 0 0 3px oklch(91.1% 0.195 118 / 0.35);
-  }
-  .chip {
-    border-radius: 999px;
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
-    padding: 0.3125rem 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-fg-muted);
+    background: var(--color-ultramarine);
   }
   /* The product's own surfaces (a check, a patch, a plan): white on the paper. */
   .ui-card {
@@ -813,7 +684,7 @@
     display: block;
     margin-inline: -1.25rem;
     padding-inline: 1.25rem;
-    background: oklch(91.1% 0.195 118 / 0.5);
+    background: oklch(48.5% 0.18 27 / 0.12);
     color: var(--color-navy);
     font-weight: 600;
   }
@@ -880,7 +751,9 @@
   }
   .url-field:focus-within {
     outline: 2px solid transparent;
-    box-shadow: 0 0 0 3px var(--color-lime);
+    box-shadow:
+      0 0 0 3px var(--color-ultramarine),
+      0 0 0 5px oklch(100% 0 0);
   }
   .url-field :focus-visible {
     outline: 2px solid var(--color-navy);
@@ -947,7 +820,7 @@
     }
     .hero-proof:hover {
       box-shadow:
-        0 0 0 2px var(--color-lime),
+        0 0 0 3px oklch(100% 0 0 / 0.6),
         0 18px 40px -26px oklch(23.2% 0.073 267 / 0.7);
     }
   }
@@ -974,7 +847,7 @@
     font-size: clamp(2.4rem, 5vw, 4.4rem);
     line-height: 1;
     text-wrap: balance;
-    color: oklch(100% 0 0);
+    color: var(--color-fg);
   }
 
   /* The light dot fields were drawn for the dark ground; on paper they are
@@ -1005,6 +878,10 @@
     background: var(--color-lime);
     color: var(--color-navy);
     box-shadow: none;
+  }
+  .forge-ui ~ .support-chat .lg-molten {
+    background: var(--color-navy);
+    color: oklch(100% 0 0);
   }
   .forge-ui .lg-chip,
   .forge-ui ~ .support-chat .lg-chip {
@@ -1067,8 +944,8 @@
 
 /* Marketing headings: Fraunces display serif (docs/DESIGN.md "Typographie").
    Unlayered on purpose so it wins over the font-semibold / tracking-tight
-   utilities already on those headings. A heading sets its own tracking and
-   the colour of its second voice through --title-tracking and --title-em. */
+   utilities already on those headings. A heading sets its own tracking
+   through --title-tracking. */
 .marketing h1,
 .marketing h2 {
   font-family: var(--font-display);
@@ -1076,23 +953,22 @@
   font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
   letter-spacing: var(--title-tracking, -0.01em);
 }
-/* La seconde voix d'un titre : la couleur seule (2026-12-10, Hugo). L'italique
-   Fraunces « wonky » faisait partie des tics de page générée ; on garde le
-   surlignage, droit, et aucun texte du site n'est plus en italique. */
+/* Un titre n'a qu'une voix : un `em` y reste droit, de la couleur et de la
+   graisse du titre, et aucun texte du site n'est en italique. */
 .marketing em {
   font-style: normal;
 }
 .marketing h1 em,
 .marketing h2 em {
-  font-weight: 400;
-  color: var(--title-em, var(--color-verdigris-soft));
+  font-weight: inherit;
+  color: inherit;
 }
 /* The marketing surface paints the page itself; keep overscroll the same paper,
    and scroll focused elements clear of the fixed bar. (A :has() on the root
    alone is cheap; followed by a descendant selector it restyled the whole
    page on every text change, see .forge-ui ~ .support-chat.) */
 body:has(.forge-ui) {
-  background-color: #e6eaf6;
+  background-color: var(--color-paper);
 }
 html:has(.forge-ui) {
   scroll-padding-top: 6rem;
@@ -1269,7 +1145,7 @@ html:has(.forge-ui) {
     display: block;
     margin-inline: -1rem;
     padding-inline: 1rem;
-    background: oklch(91.1% 0.195 118 / 0.45);
+    background: oklch(48.5% 0.18 27 / 0.12);
     transition:
       background-color 300ms ease,
       color 300ms ease,
@@ -1518,8 +1394,7 @@ html:has(.forge-ui) {
   }
   .caught-stop[data-on] > i {
     border-color: var(--color-navy);
-    background: var(--color-lime);
-    box-shadow: 0 0 0 3px oklch(91.1% 0.195 118 / 0.35);
+    background: var(--color-navy);
   }
   @media (min-width: 768px) {
     .caught-head {
@@ -1617,8 +1492,7 @@ html:has(.forge-ui) {
     height: 8px;
     margin-right: 0.5rem;
     border-radius: 999px;
-    background: var(--color-lime);
-    box-shadow: 0 0 0 3px oklch(91.1% 0.195 118 / 0.35);
+    background: var(--color-navy);
   }
   @media (min-width: 900px) {
     .alt-row {
