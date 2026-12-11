@@ -109,6 +109,21 @@ export const PRICING_TIERS: PricingTier[] = [
 ];
 
 /**
+ * Who the plans are for, shown under them on /pricing. A shared report link
+ * is not tied to any plan in the code, so it stays out of every feature list.
+ */
+export const AUDIENCES = [
+  {
+    who: "Developer teams that ship daily",
+    body: "Next.js, Nuxt, Astro, SvelteKit or Vite sites with preview deploys. The pull-request check, the CLI and the editor tools are free. You pay for Septune watching production: start on Free, then Pro.",
+  },
+  {
+    who: "Freelancers and small agencies",
+    body: `Studio watches up to ${PLAN_LIMITS.studio.sites} client sites, each with its own alert address and webhook, and the CLI writes white-label HTML reports. You can also share an audit report by link. Not there yet: client dashboards, team seats.`,
+  },
+];
+
+/**
  * Planned, not built. Shown as such, never as a plan feature. Written in
  * mid-sentence case: both places that show it put it after a colon.
  */

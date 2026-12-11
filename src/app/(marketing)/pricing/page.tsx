@@ -7,7 +7,7 @@ import { FinalCta } from "@/components/marketing/final-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqPageSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import { PRICING_FAQS } from "@/lib/seo/content";
-import { LIMIT_TABLE } from "@/lib/pricing";
+import { AUDIENCES, LIMIT_TABLE } from "@/lib/pricing";
 
 const TITLE = "Pricing: Free, Pro and Studio plans";
 const DESCRIPTION =
@@ -66,6 +66,19 @@ export default function PricingPage() {
         </Link>
         .
       </p>
+      <section aria-labelledby="audiences-title" className="container-rf pb-12">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="audiences-title" className="text-2xl font-semibold tracking-tight">Who the plans are for</h2>
+          <div className="mt-4 grid gap-8 md:grid-cols-2">
+            {AUDIENCES.map((a) => (
+              <div key={a.who} className="border-t border-border pt-4">
+                <h3 className="text-base font-semibold text-fg">{a.who}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted">{a.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <section id="limits" className="container-rf scroll-mt-24 pb-12">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl font-semibold tracking-tight">Where each limit applies</h2>

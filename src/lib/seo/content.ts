@@ -136,40 +136,12 @@ export function getFramework(slug: string): FrameworkPage | undefined {
  */
 export const FAQS = [
   {
-    q: "What does Septune actually do?",
-    a: "It checks your site's technical SEO at the three moments it breaks: in your editor before you push (the CLI or the Claude Code plugin), on every pull request (a GitHub Action that compares the preview with production and comments the result), and in production (scheduled checks with alerts). The measurements are deterministic: no AI guesses, and every finding cites its evidence.",
-  },
-  {
-    q: "Does Septune replace SEO experts?",
-    a: "No. It catches the technical breakage that slips through code review: noindex, canonicals, robots.txt, sitemaps, structured data. Strategy, content and links stay with people.",
-  },
-  {
-    q: "Which frameworks are supported?",
-    a: "Any site that serves HTML can be audited. Ready patches are written for Next.js, Nuxt, Astro, SvelteKit, Remix, Vite + React, MDX and static sites, with the deepest support for Next.js.",
+    q: "Does Septune need access to my repository?",
+    a: "No. The CLI and the editor agent run on your machine, the GitHub Action runs in your own CI and uses the job's token only to comment on the pull request, and the hosted monitoring only fetches your public pages.",
   },
   {
     q: "Can Septune change my code or my main branch?",
     a: "No. Septune never writes to your repository. It reads your rendered pages; fixes reach your code through your own pull requests, written by you or your AI editor.",
-  },
-  {
-    q: "Does it need access to my repository?",
-    a: "No. The CLI and the editor agent run on your machine, the GitHub Action runs in your own CI and uses the job's token only to comment on the pull request, and the hosted monitoring only fetches your public pages.",
-  },
-  {
-    q: "How does the pull-request check work?",
-    a: "Add the GitHub Action with your preview URL and your production URL. On every push it audits both, matches pages by path and comments the changes on the pull request. It fails the check when pages would leave search: a new noindex, pages that start failing, robots.txt blocking Google. Differences that only come from the preview environment, like its noindex header, are listed apart and never fail it.",
-  },
-  {
-    q: "What does monitoring watch?",
-    a: "noindex, robots.txt, canonicals, pages that start failing or redirecting, the sitemap, the HTTPS certificate and the Core Web Vitals of real users. Each check is compared with the previous one, and you're alerted by email, Slack, Discord or webhook when something critical changes.",
-  },
-  {
-    q: "What kinds of SEO issues does Septune find?",
-    a: `${RULE_CATALOG.length} checks: metadata (titles, descriptions, OpenGraph), indexing (noindex, canonicals, hreflang, soft 404s, robots.txt, sitemaps, HTTPS), page structure, images, structured data against Google's required properties, internal linking, performance and Core Web Vitals, plus 12 AI-search readiness checks.`,
-  },
-  {
-    q: "How is Septune different from Screaming Frog or Ahrefs?",
-    a: "Crawlers and SEO suites audit what is already live. Septune runs its checks before a change ships, on localhost and on the preview of every pull request compared with production, then keeps watching production. It doesn't do backlinks, rankings or keyword data, which need a search index Septune doesn't have.",
   },
   {
     q: "Does it work with GitLab or Bitbucket?",
@@ -180,24 +152,20 @@ export const FAQS = [
     a: "No tool can honestly promise rankings, and Septune doesn't. It keeps the technical layer working so your pages can be crawled, rendered and indexed correctly, which is the part of SEO your code controls.",
   },
   {
-    q: "Does it support agencies?",
-    a: "Yes, on the Studio plan: 25 monitored sites, an alert address and webhook per client, and white-label HTML reports with your name and colour. Scheduled client reports are on the roadmap.",
-  },
-  {
-    q: "Does it work with monorepos?",
-    a: "Yes. Septune audits URLs, not repositories: point it at the app's preview and production URLs wherever its code lives.",
-  },
-  {
-    q: "Are the patches safe to apply?",
-    a: "Mechanical patches (robots.txt, sitemap, canonical, viewport, lang, JSON-LD, OpenGraph) are written for your framework and come with notes on what to adapt. Apply them on a branch and let the pull-request check confirm the issue cleared and nothing else broke.",
-  },
-  {
     q: "Can I try Septune without an account?",
     a: "Yes. The free audit at /audit crawls 3 pages of any public URL and shows every measured issue with evidence, no signup. For unlimited audits (including localhost) use the open-source CLI: npx septune audit <url>.",
   },
   {
-    q: "Can I use Septune from my editor?",
-    a: "Yes. Install the Claude Code plugin, or connect the MCP server to Cursor, VS Code or any MCP-capable assistant. Your coding agent audits localhost or production, pulls fix templates, patches the repository it already has open, and compares the result with production. See the guide at /docs/agent.",
+    q: "How does the pull-request check work?",
+    a: "Add the GitHub Action with your preview URL and your production URL. On every push it audits both, matches pages by path and comments the changes on the pull request. It fails the check when pages would leave search: a new noindex, pages that start failing, robots.txt blocking Google. Differences that only come from the preview environment, like its noindex header, are listed apart and never fail it.",
+  },
+  {
+    q: "What does monitoring watch?",
+    a: "noindex, robots.txt, canonicals, pages that start failing or redirecting, the sitemap, the HTTPS certificate and the Core Web Vitals of real users. Each check is compared with the previous one, and you're alerted by email, Slack, Discord or webhook when something critical changes.",
+  },
+  {
+    q: "How is Septune different from Screaming Frog or Ahrefs?",
+    a: "Crawlers and SEO suites audit what is already live. Septune runs its checks before a change ships, on localhost and on the preview of every pull request compared with production, then keeps watching production. It doesn't do backlinks, rankings or keyword data, which need a search index Septune doesn't have.",
   },
 ];
 

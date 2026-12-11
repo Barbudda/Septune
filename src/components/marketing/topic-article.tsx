@@ -104,7 +104,7 @@ export function TopicArticle({ topic }: { topic: TopicPage }) {
             href="/audit"
             className="lg lg-molten inline-flex h-11 items-center justify-center gap-2 px-5 text-sm font-medium rounded-full transition-[filter] hover:brightness-110"
           >
-            Check your site
+            Check my site
             <ArrowRight className="size-4" />
           </Link>
           <p className="text-sm text-fg-subtle">Free, 3 pages, no signup.</p>
