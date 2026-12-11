@@ -9,7 +9,7 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
-      { href: "/#features", label: "Features" },
+      { href: "/#report", label: "Example report" },
       { href: "/#how-it-works", label: "How it works" },
       { href: "/pricing", label: "Pricing" },
       { href: "/#security", label: "Security" },
@@ -53,7 +53,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-border bg-bg-soft">
+    <footer className="relative z-10 border-t border-border bg-bg-soft">
       <div className="container-rf relative py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
@@ -93,7 +93,7 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-sm text-fg-subtle md:flex-row">
+        <div className="mt-12 flex justify-center border-t border-border pt-6 text-sm text-fg-subtle md:justify-start">
           <nav className="flex items-center gap-4" aria-label="Legal">
             <p>© 2026 Septune</p>
             <Link href="/privacy" className="transition-colors hover:text-fg">
@@ -111,14 +111,7 @@ export function SiteFooter() {
               </Link>
             )}
           </nav>
-          <p>No ranking promises. Just better technical SEO, shipped as code.</p>
         </div>
-      </div>
-      {/* The name as material: set huge, cut by the bottom of the page, over the ember the hero rose from. */}
-      <div aria-hidden className="footer-ember pointer-events-none relative h-[clamp(5rem,15vw,15rem)] select-none">
-        <p className="absolute inset-x-0 top-0 text-center font-display text-[clamp(7rem,26vw,26rem)] leading-[0.8] text-verdigris/15 [font-variation-settings:'opsz'_144,'SOFT'_60,'WONK'_1]">
-          Septune
-        </p>
       </div>
     </footer>
   );

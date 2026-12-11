@@ -7,21 +7,20 @@ import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/audit", label: "audit" },
-  { href: "/docs", label: "docs" },
-  { href: "/pricing", label: "pricing" },
+  { href: "/audit", label: "Audit" },
+  { href: "/docs", label: "Docs" },
+  { href: "/pricing", label: "Pricing" },
 ];
 
 const LINK =
-  "font-mono text-[13px] text-fg-muted transition-colors duration-200 hover:text-fg aria-[current=page]:text-fg";
+  "text-sm font-medium text-fg-muted transition-colors duration-200 hover:text-fg aria-[current=page]:text-fg";
 
 /**
- * A thin monospace line over the page: the mark, three links, sign in, and
- * a pill with the number of checks (it opens the docs that list them). Over the homepage's blue hero it turns light and has no bar; on the
- * paper, a fade at the top of the page, then a solid bar once the page
+ * A thin line over the page: the mark, three links and sign in. Over the
+ * homepage's blue hero it turns light and has no bar; on the paper, a fade at the top of the page, then a solid bar once the page
  * moves, so no line of text ever runs under the links.
  */
-export function SiteNav({ checks }: { checks: number }) {
+export function SiteNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -90,33 +89,25 @@ export function SiteNav({ checks }: { checks: number }) {
             </Link>
           ))}
           <Link href="/login" className={LINK}>
-            sign in
+            Sign in
           </Link>
         </div>
-
-        <Link
-          href="/docs"
-          aria-label={`${checks} checks: see what Septune measures`}
-          className="ml-auto inline-flex h-10 shrink-0 items-center rounded-full border border-border bg-bg px-4 font-mono text-[13px] text-fg transition-colors duration-200 hover:border-molten-bright md:ml-0"
-        >
-          {checks} checks
-        </Link>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="site-menu"
-          className={cn(LINK, "rounded-full py-2 md:hidden")}
+          className={cn(LINK, "ml-auto rounded-full py-2 md:hidden")}
         >
-          {open ? "close" : "menu"}
+          {open ? "Close" : "Menu"}
         </button>
       </nav>
 
       {open && (
         <div id="site-menu" className="container-rf relative border-b border-border bg-bg pb-6 md:hidden">
           <ul className="border-t border-border">
-            {[...LINKS, { href: "/login", label: "sign in" }, { href: "/signup", label: "start free" }].map((l) => (
+            {[...LINKS, { href: "/login", label: "Sign in" }, { href: "/signup", label: "Start free" }].map((l) => (
               <li key={l.href} className="border-b border-border">
                 <Link
                   href={l.href}
