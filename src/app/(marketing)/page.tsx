@@ -11,7 +11,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { faqPageSchema } from "@/lib/seo/schema";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
 import { PRICING_TIERS } from "@/lib/pricing";
-import { CHECKPOINTS, CHECKPOINT_LABELS, CHECKPOINT_SHORT, REGRESSIONS } from "@/lib/seo/regressions";
+import { CHECKPOINT_LABELS, REGRESSIONS } from "@/lib/seo/regressions";
+import { SectionHead } from "@/components/marketing/section-head";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -34,6 +35,34 @@ const FROM_PRICE = Math.min(...PRICING_TIERS.filter((t) => t.priceMonthly > 0).m
  * entrent un par un (audit du 2026-12-10, § 2.9).
  */
 const HERO = [{ text: "Ship fast." }, { text: "Stay indexed.", em: true, br: true }];
+
+/*
+ * Les trois engagements sous la phrase d'ouverture : un fait, puis la phrase
+ * qui le prouve (pas de chiffre nu). Les limites viennent de PRICING_TIERS.
+ */
+const PROMISES = [
+  { title: "Read-only", body: "Septune never writes to your repository and never sees your source code." },
+  {
+    title: "Free to start",
+    body: FREE_TIER
+      ? `Audit 3 pages without signing up. The free plan watches ${FREE_TIER.limits.sites} site, checked ${FREE_TIER.limits.frequency}.`
+      : "Audit 3 pages without signing up.",
+  },
+  { title: "One engine everywhere", body: `The CLI, the GitHub Action, the MCP server and the monitor run the same ${CHECKS} checks.` },
+];
+
+/*
+ * « Ne nous croyez pas sur parole » : la question posée telle quelle aux
+ * assistants, qui lisent le site eux-mêmes. Aucune réponse n'est écrite ici.
+ */
+const AI_QUESTION = encodeURIComponent(
+  "What is Septune (septune.dev)? Is it a good tool to catch SEO regressions before a deploy?"
+);
+const ASK_AI = [
+  { name: "ChatGPT", href: `https://chatgpt.com/?q=${AI_QUESTION}` },
+  { name: "Claude", href: `https://claude.ai/new?q=${AI_QUESTION}` },
+  { name: "Perplexity", href: `https://www.perplexity.ai/search?q=${AI_QUESTION}` },
+];
 
 const TEXT_LINK =
   "text-[15px] text-fg underline decoration-ultramarine/40 underline-offset-[6px] transition-colors duration-200 hover:text-ultramarine hover:decoration-ultramarine";
@@ -105,162 +134,164 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── Où ça casse : chaque régression posée au premier moment qui la voit ── */}
-      <section id="what-it-does" aria-labelledby="impact-title" className="relative z-10 py-24 md:py-32">
-        <div className="container-rf grid gap-12 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="impact-title" className="step-title">
-              What breaks, and where it gets caught.
-            </h2>
-            <p className="step-body">
-              SEO breaks in a template, a config file or a CDN rule, and each regression here sits at the first moment
-              that can see it.
+      {/* ── Ce que fait Septune, en une phrase lue comme un manifeste ── */}
+      <section id="what-it-does" aria-labelledby="statement-title" className="sec">
+        <div className="container-rf">
+          <p className="sec-label">/ What Septune does</p>
+          <h2 id="statement-title" className="sec-statement mt-6">
+            You ship.<span className="soft"> Septune reads every page the way Google does, before the merge and after it.</span>
+          </h2>
+          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <p className="max-w-[54ch] text-lg leading-relaxed text-fg-muted">
+              It runs {CHECKS} checks on each page: indexing, canonicals, redirects, sitemap, structured data, speed.
+              When a change would drop pages from Google, the pull request fails and you get the line to fix.
             </p>
-          </div>
-          <div>
-            {/* Nomme les trois colonnes sur grand écran, où les arrêts ne sont plus que des points. */}
-            <p aria-hidden className="caught-head">
-              <span />
-              <span className="caught-head-stops">
-                {CHECKPOINTS.map((c) => (
-                  <span key={c}>{CHECKPOINT_SHORT[c]}</span>
-                ))}
-              </span>
-            </p>
-            <ol className="caught-list">
-              {REGRESSIONS.map((r) => (
-                <li key={r.what}>
-                  <p className="caught-what">
-                    {r.what}
-                    <span className="sr-only">: caught {CHECKPOINT_LABELS[r.caught].toLowerCase()}.</span>
-                  </p>
-                  <span aria-hidden className="caught-track">
-                    {CHECKPOINTS.map((c) => (
-                      <span key={c} className="caught-stop" data-on={c === r.caught || undefined}>
-                        <i />
-                        <span className="caught-stop-label">{CHECKPOINT_SHORT[c]}</span>
-                      </span>
-                    ))}
-                  </span>
-                  {r.note && <p className="caught-note">{r.note}</p>}
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-fg-muted">
-              A production monitor sees the last column, a pull-request checker the middle one. Septune runs in all
-              three, with the same engine and the same {CHECKS} checks.{" "}
-              <Link href="/vs" className={TEXT_LINK}>
-                compare tools
+            <div className="flex flex-wrap gap-3">
+              <Link href="/audit" className="btn-lime">
+                Check my site
               </Link>
-            </p>
+              <Link href="#how-it-works" className="btn-ghost">
+                See how it works
+              </Link>
+            </div>
           </div>
+          <ul id="security" className="panel mt-14 grid scroll-mt-32 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+            {PROMISES.map((p) => (
+              <li key={p.title} className="p-6 md:p-8">
+                <p className="text-[17px] font-semibold text-fg">{p.title}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{p.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ── Une pull request, suivie : la même que le hero, de la PR à la production ── */}
-      <section id="how-it-works" aria-labelledby="deploy-story-title" className="relative z-10 border-t border-border py-24 md:py-32">
+      {/* ── Une page cassée, vue trois fois : PR, éditeur, production ── */}
+      <section id="how-it-works" aria-labelledby="deploy-story-title" className="sec pt-0 md:pt-0">
         <DeployStory />
       </section>
 
-      {/* ── La preuve : le rapport de Septune sur ce site, tel qu'il est sorti ── */}
-      <section id="report" aria-labelledby="report-title" className="relative z-10 border-t border-border py-24 md:py-32">
+      {/* ── Ce qu'il attrape : la bande navy, seul moment sombre sous le hero ── */}
+      <section id="what-it-catches" aria-labelledby="catch-title" className="sec band-navy">
         <div className="container-rf">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,30rem)_1fr] lg:items-end lg:gap-16">
-            <h2 id="report-title" className="step-title">
-              We ran Septune on this site.
-            </h2>
-            <div className="lg:pb-2">
-              <p className="step-body">
-                Septune reads a site the way Google does: it follows your links, your sitemap and your robots.txt, then
-                runs {CHECKS} checks on every page it reaches. On 2 November 2026 it read the 94 pages of septune.dev in
-                9 seconds; the run is shown as it came out, including its one note.
-              </p>
-              <p className="mt-4">
-                <Link href="/docs" className={TEXT_LINK}>
-                  read every check
-                </Link>
-              </p>
-            </div>
-          </div>
-          <div className="mt-12">
+          <SectionHead id="catch-title" label="What it catches" title="Eight ways a deploy drops pages." soft="Each caught where it starts.">
+            Monitors only see production. Pull-request checkers only see the pull request. Septune runs the same checks
+            in your editor, your pull requests and production.
+          </SectionHead>
+          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {REGRESSIONS.map((r) => (
+              <li key={r.what} className="catch-card">
+                <p className="text-[17px] leading-snug text-fg">{r.what}</p>
+                <p className="catch-where" data-at={r.caught}>
+                  {CHECKPOINT_LABELS[r.caught]}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10">
+            <Link href="/vs" className="btn-ghost">
+              Compare with other tools
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ── La preuve : le rapport de Septune sur ce site, tel qu'il est sorti ── */}
+      <section id="report" aria-labelledby="report-title" className="sec">
+        <div className="container-rf">
+          <SectionHead id="report-title" label="A real run" title="We ran Septune on this site." soft="Here is what came out.">
+            On 2 November 2026 it read the 94 pages of septune.dev in 9 seconds. The report is shown as it came out,
+            including its one note.
+          </SectionHead>
+          <div className="mt-14">
             <OwnReport />
           </div>
         </div>
       </section>
 
-      {/* ── Questions : du texte simple, rien n'attend ── */}
-      <section id="faq" aria-labelledby="faq-title" className="relative z-10 border-t border-border py-24 md:py-32">
-        <div className="container-rf grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
+      {/* ── Questions : une liste ouverte dans un panneau ── */}
+      <section id="faq" aria-labelledby="faq-title" className="sec pt-0 md:pt-0">
+        <div className="container-rf grid gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="faq-title" className="step-title">
-              Questions
-            </h2>
-            <p className="mt-6 text-base leading-relaxed text-fg-muted">
-              Something not covered here? Write to{" "}
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="text-fg underline decoration-fg/30 underline-offset-4 transition-colors duration-200 hover:decoration-ultramarine"
-              >
+            <SectionHead id="faq-title" label="Before you start" title="Questions," soft="answered.">
+              Something missing? Write to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className={TEXT_LINK}>
                 {CONTACT_EMAIL}
               </a>
-              , or audit your own site and read what Septune reports.
-            </p>
+              .
+            </SectionHead>
+            <p className="mt-8 text-[15px] text-fg-muted">Or ask an AI what it thinks of Septune:</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {ASK_AI.map((a) => (
+                <li key={a.name}>
+                  <a href={a.href} target="_blank" rel="noopener noreferrer" className="btn-ghost h-10 px-4 text-[14px]">
+                    {a.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="border-t border-border">
+          <div className="panel divide-y divide-border px-6 md:px-8">
             {FAQS.map((item) => (
-              <details key={item.q} className="group border-b border-border">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left text-base text-fg transition-colors duration-200 hover:text-ultramarine [&::-webkit-details-marker]:hidden">
+              <details key={item.q} className="faq-item group">
+                <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 text-left text-[17px] font-medium text-fg transition-colors duration-200 hover:text-ultramarine">
                   {item.q}
-                  <span aria-hidden className="text-xl leading-none text-ultramarine transition-transform duration-200 group-open:rotate-45">
+                  <span aria-hidden className="faq-plus text-lg leading-none">
                     +
                   </span>
                 </summary>
-                <p className="max-w-2xl pb-6 text-sm leading-relaxed text-fg-muted">{item.a}</p>
+                <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-fg-muted">{item.a}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Dernier appel : la même action qu'en haut, sur papier, sous un filet navy ── */}
-      <section aria-labelledby="cta-title" className="relative z-10 border-t border-navy">
-        <div className="container-rf grid grid-cols-[minmax(0,1fr)] gap-8 py-20 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end lg:gap-16">
-          <h2 id="cta-title" className="cta-title">
-            Know what Google sees before your next deploy.
-          </h2>
-          <form action="/audit" method="get">
-            <label htmlFor="cta-url" className="sr-only">
-              Your site&apos;s URL
-            </label>
-            <div className="url-field">
-              <input
-                id="cta-url"
-                name="url"
-                type="text"
-                inputMode="url"
-                autoComplete="url"
-                spellCheck={false}
-                required
-                placeholder="your-site.com"
-                className="min-w-0 flex-1 bg-transparent font-mono text-[15px] text-navy placeholder:text-navy/70 focus:outline-none"
-              />
-              <button type="submit" className="btn-lime h-11 shrink-0 px-6">
-                Check my site
-              </button>
+      {/* ── Dernier appel : le ciel du hero, cadré, pour fermer la page ── */}
+      <section aria-labelledby="cta-title" className="relative z-10 pb-16 md:pb-24">
+        <div className="container-rf">
+          <div className="cta-panel on-blue">
+            <div aria-hidden className="sky-field" />
+            <div className="relative grid gap-10 px-6 py-14 md:px-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end lg:gap-16">
+              <h2 id="cta-title" className="cta-title">
+                Know what Google sees <span className="text-on-blue-muted">before your next deploy.</span>
+              </h2>
+              <form action="/audit" method="get">
+                <label htmlFor="cta-url" className="sr-only">
+                  Your site&apos;s URL
+                </label>
+                <div className="url-field">
+                  <input
+                    id="cta-url"
+                    name="url"
+                    type="text"
+                    inputMode="url"
+                    autoComplete="url"
+                    spellCheck={false}
+                    required
+                    placeholder="your-site.com"
+                    className="min-w-0 flex-1 bg-transparent font-mono text-[15px] text-navy placeholder:text-navy/70 focus:outline-none"
+                  />
+                  <button type="submit" className="btn-lime h-11 shrink-0 px-6">
+                    Check my site
+                  </button>
+                </div>
+                <p className="mt-4 text-[15px] text-on-blue">
+                  3 pages, no signup.
+                  {FREE_TIER && (
+                    <>
+                      {" "}
+                      Paid plans from €{FROM_PRICE}/month,{" "}
+                      <Link href="/pricing" className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                        see pricing
+                      </Link>
+                      .
+                    </>
+                  )}
+                </p>
+              </form>
             </div>
-            <p className="mt-4 font-mono text-[13px] text-fg-muted">3 pages, no signup</p>
-            <p className="mt-2 text-sm text-fg-muted">
-              {FREE_TIER && (
-                <>
-                  Free watches {FREE_TIER.limits.sites} site, checked {FREE_TIER.limits.frequency}. Paid plans start at
-                  €{FROM_PRICE}/month.{" "}
-                </>
-              )}
-              <Link href="/pricing" className={TEXT_LINK}>
-                pricing
-              </Link>
-            </p>
-          </form>
+          </div>
         </div>
       </section>
     </>

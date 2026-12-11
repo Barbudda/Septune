@@ -1,4 +1,4 @@
-import { diffSnapshots, diffToMarkdown, type PageState, type SiteSnapshot } from "@/lib/audit/snapshot";
+import { diffSnapshots, type PageState, type SiteSnapshot } from "@/lib/audit/snapshot";
 import { renderAlert } from "@/lib/monitor/alerts";
 import { config } from "@/lib/config";
 
@@ -66,18 +66,6 @@ function prDiff() {
   return diffSnapshots(snapshot(PROD, 91, PROD_PAGES), preview);
 }
 
-export type CommentMarkdown = { markdown: string; footer: string };
-
-/** Le corps du commentaire tel que pr-comment.mjs le poste (sans le marqueur HTML caché). */
-export function prComment(): CommentMarkdown {
-  return {
-    markdown: diffToMarkdown(prDiff()).trim(),
-    // pr-comment.mjs, constante `body` : ligne ajoutée sous le rapport.
-    footer:
-      "<sub>Measured by [Septune](https://github.com/Barbudda/septune): deterministic, no AI, never writes to your repository. Reproduce it locally with <code>npx septune</code>.</sub>",
-  };
-}
-
 /**
  * Une semaine après le merge, une règle CDN ajoute `X-Robots-Tag: noindex`
  * partout (REGRESSIONS, src/lib/seo/regressions.ts, arrêt « production »).
@@ -101,4 +89,24 @@ export function productionAlert(): { subject: string; text: string } {
     link: `${config.appUrl.replace(/\/$/, "")}/monitoring#your-site`,
   });
   return { subject, text };
+}
+
+/*
+ * Les mêmes diffs, en données plutôt qu'en Markdown : l'accueil (refonte du
+ * 2026-12-11) dessine le check de PR et l'alerte comme des interfaces, pas
+ * comme du texte brut. Rien n'est écrit à la main : tout sort de diffSnapshots.
+ */
+export function prSummary() {
+  const d = prDiff();
+  return { from: d.from.overall, to: d.to.overall, changes: d.changes, environment: d.environment.length };
+}
+
+export function productionSummary() {
+  const before = snapshot(PROD, 91, PROD_PAGES);
+  const after = snapshot(PROD, 91, {
+    "/": page("/", { noindexHeader: true }),
+    "/pricing": page("/pricing", { noindexHeader: true }),
+    "/docs": page("/docs", { noindexHeader: true }),
+  });
+  return diffSnapshots(before, after);
 }

@@ -2,7 +2,8 @@
 
 ## Site marketing (en vigueur depuis le 2026-12-11)
 
-Décision : [ADR 0011](adr/0011-accueil-une-histoire-galaxie-gardee.md), après
+Décisions : [ADR 0012](adr/0012-sections-en-panneaux-trois-niveaux.md) sous le hero,
+[ADR 0011](adr/0011-accueil-une-histoire-galaxie-gardee.md) pour le hero, après
 l'[audit anti-slop](audit/accueil-anti-slop-2026-12-10.md). Les directions précédentes sont dans les
 ADR 0003 à 0008. L'application garde son verre liquide, décrit plus bas.
 
@@ -32,17 +33,19 @@ Jetons de `@theme` (`globals.css`), redéfinis sous `.forge-ui`.
 
 - **Fraunces** pour les titres, **Schibsted Grotesk** pour le texte et la navigation.
 - **JetBrains Mono** pour le code et les sorties du produit. Pas pour habiller une étiquette.
-- **Une voix par titre** : ni sur-titre, ni mot en couleur, ni italique nulle part.
+- **Trois niveaux par section** (ADR 0012) : repère « / … », titre en deux voix (encre puis
+  ultramarine), un paragraphe. Composant `SectionHead`. Pas d'italique, pas de dégradé de texte.
 
 ### Composition et mouvement
 
-- Densité aérée. Hero (galaxie de septune.dev, mots dessous, preuve en haut à droite), puis cinq
-  sections sur papier : où ça casse, une pull request suivie, le rapport, les questions, le dernier
-  appel. Pas de panneau collant.
-- Un seul libellé d'action sur l'accueil : « Check my site ».
+- Densité aérée. Hero (galaxie, mots dessous, preuve en haut à droite), puis : le manifeste et
+  trois engagements en panneau, une page cassée vue trois fois (PR, éditeur, production) dans un
+  grand panneau, la bande navy « ce qu'il attrape », le rapport réel, les questions, le ciel cadré.
+- Surfaces : `.panel` (rayon 28 px, filet, ombre douce venue d'en haut) pour grouper, `.mock` pour
+  une interface montrée, `.band-navy` une fois par page pour le contraste.
+- Un libellé d'action principal : « Check my site » (lime) ; le secondaire en `.btn-ghost`.
 - Deux mouvements, tous deux au premier écran : la galaxie et l'entrée du titre. Le reste est
   immobile. Sous `prefers-reduced-motion`, la galaxie est fixe et le titre affiché d'emblée.
-- Surfaces du produit : cartes opaques à filet de 1 px, ombre douce à une seule direction.
 - Pied de page clair, sans mot géant ni formule.
 
 ### Règles anti-slop tenues
