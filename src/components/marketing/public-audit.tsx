@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Loader2, Search, Terminal, Copy, Check } from "lucide-react";
+import { Check, Copy, TriangleAlert, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ToolError, ToolLoading } from "@/components/marketing/tool-states";
 
 /**
  * The free, no-signup audit form + its report. Posts to /api/public-audit
@@ -50,21 +51,19 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 
 const IMPACT_CLASS: Record<Issue["impact"], string> = {
-  critical: "border-danger/40 bg-danger/10 text-danger",
-  high: "border-danger/30 bg-danger/[0.07] text-danger",
-  medium: "border-amber/30 bg-amber/10 text-amber",
-  low: "border-border bg-surface text-fg-subtle",
+  critical: "bg-danger/15 text-danger",
+  high: "bg-danger/10 text-danger",
+  medium: "impact-medium",
+  low: "impact-low",
 };
 
 function scoreTone(score: number) {
-  if (score >= 80) return "text-signal";
-  if (score >= 65) return "text-cyan";
+  if (score >= 80) return "text-fg";
   if (score >= 50) return "text-amber";
   return "text-danger";
 }
 function barTone(score: number) {
-  if (score >= 80) return "bg-signal";
-  if (score >= 65) return "bg-cyan";
+  if (score >= 80) return "bg-ultramarine";
   if (score >= 50) return "bg-amber";
   return "bg-danger";
 }
@@ -83,12 +82,12 @@ function CopyCmd({ cmd }: { cmd: string }) {
           /* clipboard blocked */
         }
       }}
-      className="group flex w-full items-center gap-2 rounded-lg border border-border bg-code px-3 py-2 text-left font-mono text-xs text-fg-muted transition-colors hover:border-molten/40"
+      className="flex w-full items-center gap-2 rounded-xl border border-border bg-code px-4 py-3 text-left font-mono text-[13px] text-fg transition-colors duration-200 hover:border-ultramarine"
       aria-label="Copy command"
     >
       <span className="truncate">{cmd}</span>
       <span className="ml-auto shrink-0 text-fg-subtle">
-        {ok ? <Check className="size-3.5 text-signal" /> : <Copy className="size-3.5" />}
+        {ok ? <Check className="size-4 text-signal" /> : <Copy className="size-4" />}
       </span>
     </button>
   );
@@ -144,162 +143,194 @@ export function PublicAudit() {
 
   return (
     <div>
-      {/* Form */}
-      <form onSubmit={run} className="flex flex-col gap-3 sm:flex-row">
-        <label className="lg lg-thin flex h-12 items-center gap-2.5 rounded-full px-5 sm:flex-1 focus-within:ring-2 focus-within:ring-molten-bright">
-          <Search className="size-4 shrink-0 text-fg-subtle" />
-          <span className="sr-only">Site URL</span>
-          <input
-            type="text"
-            inputMode="url"
-            autoComplete="url"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="https://your-site.com"
-            required
-            className="h-full w-full bg-transparent text-base text-fg outline-none placeholder:text-fg-subtle"
-          />
-        </label>
-        <button
-          type="submit"
-          disabled={loading}
-          className="lg lg-molten inline-flex h-12 items-center justify-center gap-2 px-6 font-medium disabled:opacity-60 rounded-full transition-[filter] hover:brightness-110"
-        >
-          {loading ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
-          {loading ? "Auditing…" : "Audit for free"}
-        </button>
-      </form>
-      <p className="mt-2.5 text-xs text-fg-subtle">
-        No signup. Crawls 3 pages, measures everything, keeps nothing. Full crawl in the free app or the CLI.
-      </p>
-
-      {loading && (
-        <p className="mt-6 text-sm text-fg-muted" role="status" aria-live="polite">
-          Crawling the rendered pages, measuring images and links, building the internal link graph…
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="mt-6 rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
-          {error}
-        </p>
-      )}
-
-      {/* Report */}
-      {report && (
-        <div className="mt-10 space-y-8">
-          <div className="flex flex-col gap-6 lg rounded-2xl p-6 md:flex-row md:items-center md:gap-10">
-            <div className="shrink-0">
-              <div className="text-xs text-fg-subtle">Technical SEO score</div>
-              <div className={cn("mt-1 font-mono text-6xl font-semibold tabular-nums leading-none", scoreTone(report.overall))}>
-                {report.overall}
-                <span className="text-2xl text-fg-subtle">/100</span>
-              </div>
-              <div className="mt-2 truncate text-xs text-fg-subtle">
-                {report.url} · {report.pagesCrawled} page{report.pagesCrawled > 1 ? "s" : ""} · {(report.elapsedMs / 1000).toFixed(1)}s
-              </div>
-            </div>
-            <div className="grid flex-1 gap-2 sm:grid-cols-2">
-              {report.categoryScores.map((c) => (
-                <div key={c.category} className="flex items-center gap-3 text-sm">
-                  <span className="w-32 shrink-0 text-fg-muted">{CATEGORY_LABEL[c.category] ?? c.category}</span>
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-border">
-                    <span className={cn("block h-full rounded-full", barTone(c.score))} style={{ width: `${c.score}%` }} />
-                  </span>
-                  <span className={cn("w-8 text-right font-mono text-xs tabular-nums", scoreTone(c.score))}>{c.score}</span>
-                </div>
-              ))}
-            </div>
+      {/* Le formulaire : l'état vide, c'est lui */}
+      <div className="panel p-5 md:p-8">
+        <form onSubmit={run}>
+          <label htmlFor="audit-url" className="sr-only">
+            Site URL
+          </label>
+          <div className="url-field max-w-2xl border border-border max-sm:h-auto max-sm:flex-col max-sm:items-stretch max-sm:gap-2 max-sm:rounded-3xl max-sm:p-2">
+            <input
+              id="audit-url"
+              type="text"
+              inputMode="url"
+              autoComplete="url"
+              spellCheck={false}
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="https://your-site.com"
+              required
+              className="min-w-0 flex-1 bg-transparent max-sm:h-11 max-sm:flex-none max-sm:px-3 font-mono text-[15px] text-navy placeholder:text-navy/70 focus:outline-none"
+            />
+            <button type="submit" disabled={loading} className="btn-lime h-11 shrink-0 px-5 disabled:opacity-60 sm:px-6 max-sm:w-full">
+              {loading ? "Auditing…" : "Audit for free"}
+            </button>
           </div>
+        </form>
+        <p className="mt-4 text-[14px] text-fg-muted">
+          No signup. Crawls 3 pages, measures everything, keeps nothing. Full crawl in the free app or the CLI.
+        </p>
+      </div>
 
-          <div>
-            <h2 className="text-lg font-semibold text-fg">
-              {report.issues.length === 0 ? "No issues detected" : `${report.issues.length} issue${report.issues.length > 1 ? "s" : ""} found`}
-              <span className="ml-2 text-sm font-normal text-fg-subtle">every one measured, with evidence</span>
-            </h2>
-            <ul className="mt-4 divide-y divide-border overflow-hidden lg rounded-2xl">
-              {report.issues.map((i) => (
-                <li key={i.ruleId} className="p-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className={cn("lg-chip rounded-full border px-1.5 py-0.5 font-mono text-[11px] font-medium uppercase", IMPACT_CLASS[i.impact])}>
-                      {i.impact}
-                    </span>
-                    <span className="font-medium text-fg">{i.title}</span>
-                    <span className="text-xs text-fg-subtle">({i.affectedCount})</span>
-                    {i.fixTemplate && (
-                      <span className="lg-chip rounded-full border border-signal/30 bg-signal/10 px-1.5 py-0.5 font-mono text-[11px] text-signal">ready patch</span>
-                    )}
+      <div className="mt-6 space-y-6 empty:hidden">
+        {loading && (
+          <ToolLoading ring>
+            Crawling the rendered pages, measuring images and links, building the internal link graph…
+          </ToolLoading>
+        )}
+        {error && <ToolError title="The audit didn't run">{error}</ToolError>}
+
+        {report && (
+          <>
+            {/* Le rapport : la note, les familles, puis chaque constat avec sa preuve */}
+            <div className="panel overflow-hidden">
+              <div className="grid gap-8 border-b border-border p-6 md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:p-8">
+                <div className="flex min-w-0 items-center gap-5">
+                  <div className="report-score" style={{ "--score": report.overall } as React.CSSProperties}>
+                    <span className="font-display text-4xl leading-none text-fg">{report.overall}</span>
                   </div>
-                  {i.evidence && <p className="mt-1.5 text-sm text-fg-muted">{i.evidence}</p>}
-                  {i.affectedUrls.length > 0 && (
-                    <p className="mt-1.5 truncate font-mono text-xs text-fg-subtle">
-                      → {i.affectedUrls.join(", ")}
-                      {i.affectedCount > i.affectedUrls.length ? ` +${i.affectedCount - i.affectedUrls.length} more` : ""}
+                  <div className="min-w-0">
+                    <p className="text-[14px] text-fg-subtle">Technical SEO score</p>
+                    <p className="mt-1 truncate text-lg font-medium text-fg">{report.url}</p>
+                    <p className="mt-1 text-[14px] text-fg-muted">
+                      {report.pagesCrawled} page{report.pagesCrawled > 1 ? "s" : ""} read in{" "}
+                      {(report.elapsedMs / 1000).toFixed(1)} s
                     </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-xs text-fg-subtle">
-              Site signals: {report.signals.orphanPages} orphan page{report.signals.orphanPages === 1 ? "" : "s"} · max click depth {report.signals.maxDepth} · {report.signals.brokenInternalLinks} broken internal links · {report.signals.linkSuggestions} internal-link suggestions
-            </p>
-          </div>
+                  </div>
+                </div>
+                <ul className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2" aria-label="Score by family">
+                  {report.categoryScores.map((c) => (
+                    <li key={c.category}>
+                      <div className="flex items-baseline justify-between gap-2 text-[14px]">
+                        <span className="text-fg-muted">{CATEGORY_LABEL[c.category] ?? c.category}</span>
+                        <span className={cn("tabular-nums", scoreTone(c.score))}>{c.score}</span>
+                      </div>
+                      <div className="mt-1.5 h-1 rounded-full bg-paper-deep" aria-hidden>
+                        <div className={cn("h-full rounded-full", barTone(c.score))} style={{ width: `${c.score}%` }} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-          {report.geo && (
-            <div>
-              <h2 className="text-lg font-semibold text-fg">
-                AI search readiness{" "}
-                <span className={cn("font-mono tabular-nums", scoreTone(report.geo.score))}>
-                  {report.geo.score}/100
-                </span>
-                <span className="ml-2 text-sm font-normal text-fg-subtle">
-                  can ChatGPT, Claude, Perplexity & Gemini reach, read and cite you?
-                </span>
-              </h2>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {report.geo.checks.map((g) => (
-                  <li key={g.id} className="lg lg-thin rounded-xl p-3">
-                    <div className="flex items-center gap-2 text-sm font-medium text-fg">
-                      <span
-                        className={cn(
-                          "font-mono text-xs",
-                          g.status === "pass" ? "text-signal" : g.status === "warn" ? "text-amber" : "text-danger",
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border px-6 py-5 md:px-8">
+                <h2 className="text-2xl leading-tight text-fg [--title-tracking:-0.015em]">
+                  {report.issues.length === 0
+                    ? "No issues detected"
+                    : `${report.issues.length} issue${report.issues.length > 1 ? "s" : ""} found`}
+                </h2>
+                <p className="text-[14px] text-fg-muted">Every one measured, with evidence.</p>
+              </div>
+              {report.issues.length > 0 && (
+                <ol className="divide-y divide-border" aria-label="Findings">
+                  {report.issues.map((i) => (
+                    <li key={i.ruleId} className="grid gap-2 px-6 py-5 md:grid-cols-[7rem_1fr] md:gap-8 md:px-8">
+                      <p className="flex flex-wrap items-start gap-2 text-[12.5px]">
+                        <span className={cn("impact", IMPACT_CLASS[i.impact])}>{i.impact}</span>
+                      </p>
+                      <div className="min-w-0">
+                        <p className="text-[15px] font-medium text-fg">
+                          {i.title}{" "}
+                          <span className="text-[13px] font-normal text-fg-subtle">
+                            {CATEGORY_LABEL[i.category] ?? i.category}, {i.affectedCount} affected
+                          </span>
+                        </p>
+                        {i.evidence && <p className="mt-1 text-sm leading-relaxed text-fg-muted">{i.evidence}</p>}
+                        {i.affectedUrls.length > 0 && (
+                          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12.5px] text-fg-subtle">
+                            {i.affectedUrls.map((u) => (
+                              <li key={u} className="max-w-full truncate">
+                                {u}
+                              </li>
+                            ))}
+                            {i.affectedCount > i.affectedUrls.length && (
+                              <li>+{i.affectedCount - i.affectedUrls.length} more</li>
+                            )}
+                          </ul>
                         )}
-                      >
-                        {g.status === "pass" ? "✓" : g.status === "warn" ? "!" : "✗"}
-                      </span>
-                      {g.title}
-                    </div>
-                    <p className="mt-1 text-xs text-fg-muted">{g.detail}</p>
-                  </li>
-                ))}
-              </ul>
+                        {i.fixTemplate && (
+                          <p className="mt-2.5">
+                            <span className="impact bg-ultramarine/10 text-[12.5px] text-ultramarine">ready patch</span>
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <p className="border-t border-border px-6 py-4 text-[14px] leading-relaxed text-fg-muted md:px-8">
+                Site signals: {report.signals.orphanPages} orphan page{report.signals.orphanPages === 1 ? "" : "s"}, max
+                click depth {report.signals.maxDepth}, {report.signals.brokenInternalLinks} broken internal links,{" "}
+                {report.signals.linkSuggestions} internal-link suggestions.
+              </p>
             </div>
-          )}
 
-          {/* Deeper paths */}
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-molten/30 bg-molten/[0.05] p-5">
-              <h3 className="font-semibold text-fg">The full audit, free</h3>
-              <p className="mt-1.5 text-sm text-fg-muted">Up to 24 pages, audit history, and every fix as a diff grouped by file.</p>
-              <Link href="/signup" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright">
-                Create a free account <ArrowRight className="size-4" />
-              </Link>
+            {report.geo && (
+              <div className="panel overflow-hidden">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border px-6 py-5 md:px-8">
+                  <h2 className="text-2xl leading-tight text-fg [--title-tracking:-0.015em]">
+                    AI search readiness{" "}
+                    <span className={cn("tabular-nums", scoreTone(report.geo.score))}>{report.geo.score}/100</span>
+                  </h2>
+                  <p className="text-[14px] text-fg-muted">
+                    Can ChatGPT, Claude, Perplexity &amp; Gemini reach, read and cite you?
+                  </p>
+                </div>
+                <ul className="divide-y divide-border">
+                  {report.geo.checks.map((g) => (
+                    <li key={g.id} className="flex gap-3 px-6 py-4 md:px-8">
+                      <span className="mt-0.5">
+                        {g.status === "pass" ? (
+                          <Check aria-label="Pass" className="size-4 text-signal" />
+                        ) : g.status === "warn" ? (
+                          <TriangleAlert aria-label="Warning" className="size-4 text-amber" />
+                        ) : (
+                          <X aria-label="Fail" className="size-4 text-danger" />
+                        )}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[15px] font-medium text-fg">{g.title}</p>
+                        <p className="mt-0.5 text-sm leading-relaxed text-fg-muted">{g.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Les trois suites : l'app (action principale), le terminal, l'éditeur */}
+            <div className="panel grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+              <div className="flex flex-col items-start p-7 md:p-8">
+                <h3 className="text-[17px] font-semibold text-fg">The full audit, free</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">
+                  Up to 24 pages, audit history, and every fix as a diff grouped by file.
+                </p>
+                <Link href="/signup" className="btn-lime mt-6">
+                  Create a free account
+                </Link>
+              </div>
+              <div className="flex flex-col items-stretch p-7 md:p-8">
+                <h3 className="text-[17px] font-semibold text-fg">Unlimited, in your terminal</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">
+                  The same engine as an open-source CLI. Audits localhost too.
+                </p>
+                <div className="mt-6">
+                  <CopyCmd cmd={cliCmd} />
+                </div>
+              </div>
+              <div className="flex flex-col items-start p-7 md:p-8">
+                <h3 className="text-[17px] font-semibold text-fg">Fixed by your editor</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">
+                  Connect the agent to Claude Code or Cursor and it audits and patches your repo.
+                </p>
+                <Link href="/docs/agent" className="btn-ghost mt-6">
+                  Set up the agent
+                </Link>
+              </div>
             </div>
-            <div className="lg rounded-2xl p-5">
-              <h3 className="font-semibold text-fg">Unlimited, in your terminal</h3>
-              <p className="mt-1.5 text-sm text-fg-muted">The same engine as an open-source CLI. Audits localhost too.</p>
-              <div className="mt-4"><CopyCmd cmd={cliCmd} /></div>
-            </div>
-            <div className="lg rounded-2xl p-5">
-              <h3 className="font-semibold text-fg">Fixed by your editor</h3>
-              <p className="mt-1.5 text-sm text-fg-muted">Connect the agent to Claude Code or Cursor and it audits and patches your repo.</p>
-              <Link href="/docs/agent" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright">
-                <Terminal className="size-4" /> Set up the agent
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { ArrowRight, Check, Loader2, Mail } from "lucide-react";
+import { Check, TriangleAlert } from "lucide-react";
 import { preorderAction, type PreorderState } from "@/lib/preorder/actions";
 
 export function PreorderForm({ plan, planName, source }: { plan: "pro" | "studio"; planName: string; source: string }) {
@@ -9,20 +9,25 @@ export function PreorderForm({ plan, planName, source }: { plan: "pro" | "studio
 
   if (state.status === "done") {
     return (
-      <div role="status" className="rounded-2xl border border-signal/30 bg-signal/[0.06] p-5">
-        <p className="flex items-center gap-2 font-semibold text-signal">
-          <Check className="size-4" /> {state.already ? "You were already on the list" : "You're on the list"}
-        </p>
-        <p className="mt-1 text-fg-muted">
-          We&apos;ll email <span className="text-fg">{state.email}</span> once, the day {planName} opens. Nothing is
-          charged before you check out.
-        </p>
+      <div role="status" className="flex items-start gap-4">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ultramarine/10 text-ultramarine">
+          <Check aria-hidden className="size-5" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-[17px] font-semibold text-fg">
+            {state.already ? "You were already on the list" : "You're on the list"}
+          </p>
+          <p className="mt-1.5 text-[15px] leading-relaxed text-fg-muted">
+            We&apos;ll email <span className="break-all text-fg">{state.email}</span> once, the day {planName} opens.
+            Nothing is charged before you check out.
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
-    <form action={action} className="space-y-3">
+    <form action={action} className="space-y-4">
       <input type="hidden" name="plan" value={plan} />
       <input type="hidden" name="source" value={source} />
       {/* Honeypot: hidden from people and screen readers, filled by bots. */}
@@ -32,40 +37,38 @@ export function PreorderForm({ plan, planName, source }: { plan: "pro" | "studio
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <label className="lg lg-thin flex h-12 items-center gap-2.5 rounded-full px-5 sm:flex-1 focus-within:ring-2 focus-within:ring-molten-bright">
-          <Mail className="size-4 shrink-0 text-fg-subtle" />
-          <span className="sr-only">Your email</span>
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            required
-            placeholder="you@company.com"
-            className="h-full w-full bg-transparent text-base text-fg outline-none placeholder:text-fg-subtle"
-          />
-        </label>
-        <button
-          type="submit"
-          disabled={pending}
-          className="lg lg-molten inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-medium transition-[filter] hover:brightness-110 disabled:opacity-60"
-        >
-          {pending ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
-          Reserve {planName}
+      <label htmlFor="preorder-email" className="sr-only">
+        Your email
+      </label>
+      <div className="url-field border border-border max-sm:h-auto max-sm:flex-col max-sm:items-stretch max-sm:gap-2 max-sm:rounded-3xl max-sm:p-2">
+        <input
+          id="preorder-email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+          placeholder="you@company.com"
+          className="min-w-0 flex-1 bg-transparent max-sm:h-11 max-sm:flex-none max-sm:px-3 text-[15px] text-navy placeholder:text-navy/70 focus:outline-none"
+        />
+        <button type="submit" disabled={pending} className="btn-lime h-11 shrink-0 px-5 disabled:opacity-60 sm:px-6 max-sm:w-full">
+          {pending ? "Sending…" : `Reserve ${planName}`}
         </button>
       </div>
       {state.status === "error" && (
-        <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
-          {state.error}
-          {state.contact && (
-            <>
-              {" "}Write to{" "}
-              <a href={`mailto:${state.contact}`} className="underline underline-offset-2">
-                {state.contact}
-              </a>{" "}
-              and we&apos;ll add you by hand.
-            </>
-          )}
+        <p role="alert" className="flex items-start gap-3 rounded-2xl bg-danger/10 px-4 py-3 text-[15px] leading-relaxed text-danger">
+          <TriangleAlert aria-hidden className="mt-1 size-4 shrink-0" />
+          <span>
+            {state.error}
+            {state.contact && (
+              <>
+                {" "}Write to{" "}
+                <a href={`mailto:${state.contact}`} className="underline underline-offset-2">
+                  {state.contact}
+                </a>{" "}
+                and we&apos;ll add you by hand.
+              </>
+            )}
+          </span>
         </p>
       )}
     </form>

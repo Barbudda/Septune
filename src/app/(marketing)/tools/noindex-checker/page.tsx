@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/og";
 import Link from "next/link";
 import { NoindexChecker } from "@/components/marketing/tools/noindex-checker";
-import { FlowField } from "@/components/marketing/dots/flow-field-layer";
+import { SectionHead } from "@/components/marketing/section-head";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { config } from "@/lib/config";
@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   },
 };
 
+const TEXT_LINK =
+  "text-fg underline decoration-ultramarine/40 underline-offset-[6px] transition-colors duration-200 hover:text-ultramarine hover:decoration-ultramarine";
+
 const WHERE = [
   ["The X-Robots-Tag header", "Sent by the server, invisible in the HTML. A CDN rule, a staging setting or a framework's preview mode can add it to every page."],
   ["The robots and googlebot meta tags", "In the page's head. One line in a shared layout noindexes every page built on it."],
@@ -29,7 +32,6 @@ const WHERE = [
 ] as const;
 
 export default function NoindexCheckerPage() {
-  const link = "text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright";
   return (
     <>
       <JsonLd
@@ -51,65 +53,68 @@ export default function NoindexCheckerPage() {
         ]}
       />
 
-      <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
-        <FlowField
-          variant="pricing"
-          className="[mask-image:linear-gradient(to_bottom,transparent_10%,#000_50%,#000_85%,transparent)]"
-        />
-        <div className="container-rf relative z-10">
-          <div className="mx-auto max-w-3xl">
-            <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl">
-              Noindex checker
+      <section aria-labelledby="noindex-title" className="sec pb-0 pt-36 md:pb-0 md:pt-44">
+        <div className="container-rf">
+          <div className="max-w-3xl">
+            <p className="sec-label">/ Free tool</p>
+            <h1 id="noindex-title" className="sec-title">
+              Noindex<span className="soft"> checker</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-lg text-fg-muted">
+            <p className="sec-body">
               Paste a URL. Septune checks every place Google reads an indexing directive and tells you which one, if
               any, keeps the page out of search.
             </p>
-            <div className="mt-8">
-              <NoindexChecker />
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="relative py-16 md:py-20">
+      <section aria-label="Check a page" className="sec pb-0 pt-12 md:pb-0 md:pt-14">
         <div className="container-rf">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Where a noindex hides</h2>
-            <p className="mt-3 text-fg-muted">
-              Most accidental noindexes don&apos;t come from someone typing one. They come with a deploy. The{" "}
-              <Link href="/docs/issues/indexing-noindex" className={link}>
-                noindex check page
-              </Link>{" "}
-              shows exactly what Septune reads and how to fix each source.
-            </p>
-            <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-              {WHERE.map(([t, d]) => (
-                <div key={t} className="lg rounded-2xl p-5">
-                  <dt className="text-sm font-semibold text-fg">{t}</dt>
-                  <dd className="mt-1.5 text-sm text-fg-muted">{d}</dd>
-                </div>
-              ))}
-            </dl>
+          <NoindexChecker />
+        </div>
+      </section>
 
-            <h2 className="mt-14 text-2xl font-semibold tracking-tight md:text-3xl">Catch it before Google does</h2>
-            <p className="mt-3 text-fg-muted">
+      <section aria-labelledby="where-title" className="sec">
+        <div className="container-rf">
+          <SectionHead id="where-title" label="Sources" title="Where a" soft="noindex hides.">
+            Most accidental noindexes don&apos;t come from someone typing one. They come with a deploy. The{" "}
+            <Link href="/docs/issues/indexing-noindex" className={TEXT_LINK}>
+              noindex check page
+            </Link>{" "}
+            shows exactly what Septune reads and how to fix each source.
+          </SectionHead>
+          <dl className="panel mt-14 grid gap-px overflow-hidden bg-border sm:grid-cols-2">
+            {WHERE.map(([t, d]) => (
+              <div key={t} className="bg-surface p-7 md:p-9">
+                <dt className="text-[17px] font-semibold text-fg">{t}</dt>
+                <dd className="mt-2.5 text-[15px] leading-relaxed text-fg-muted">{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="before-title" className="sec pt-0 md:pt-0">
+        <div className="container-rf">
+          <SectionHead id="before-title" label="Prevention" title="Catch it before" soft="Google does." />
+          <div className="panel mt-14 p-7 md:p-12">
+            <p className="max-w-3xl text-[17px] leading-relaxed text-fg-muted">
               This checker looks at one page, once. Septune checks every page of a pull request&apos;s preview against
-              production and fails the check when a page would turn noindex, then watches the live site every day.
-              To build the same gate yourself, see{" "}
-              <Link href="/guides/seo-checks-in-ci" className={link}>
+              production and fails the check when a page would turn noindex, then watches the live site every day. To
+              build the same gate yourself, see{" "}
+              <Link href="/guides/seo-checks-in-ci" className={TEXT_LINK}>
                 SEO checks in CI
               </Link>{" "}
               and{" "}
-              <Link href="/guides/seo-regression-testing" className={link}>
+              <Link href="/guides/seo-regression-testing" className={TEXT_LINK}>
                 SEO regression testing
               </Link>
               . Start with the{" "}
-              <Link href="/audit" className={link}>
+              <Link href="/audit" className={TEXT_LINK}>
                 free audit
               </Link>
-              , or run <span className="font-mono text-sm">npx septune audit your-site.com</span> on any site,
-              localhost included.
+              , or run <span className="font-mono text-[15px] text-fg">npx septune audit your-site.com</span> on any
+              site, localhost included.
             </p>
           </div>
         </div>

@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Loader2, Search, TriangleAlert, X } from "lucide-react";
+import { Check, TriangleAlert, X } from "lucide-react";
 import type { IndexabilityReport, SignalStatus } from "@/lib/audit/indexability";
 import { cn } from "@/lib/utils";
+import { ToolError, ToolLoading } from "@/components/marketing/tool-states";
 
 const VERDICT = {
-  indexable: { label: "Indexable", tone: "border-signal/30 bg-signal/[0.06]", text: "text-signal" },
-  caveats: { label: "Indexable, with caveats", tone: "border-amber/30 bg-amber/[0.06]", text: "text-amber" },
-  blocked: { label: "Not indexable", tone: "border-danger/30 bg-danger/[0.06]", text: "text-danger" },
+  indexable: { label: "Indexable", badge: "bg-signal/10 text-signal", text: "text-signal", Icon: Check },
+  caveats: { label: "Indexable, with caveats", badge: "bg-amber/10 text-amber", text: "text-amber", Icon: TriangleAlert },
+  blocked: { label: "Not indexable", badge: "bg-danger/10 text-danger", text: "text-danger", Icon: X },
 } as const;
 
 function Mark({ status }: { status: SignalStatus }) {
@@ -48,78 +49,76 @@ export function NoindexChecker() {
   const v = report ? VERDICT[report.verdict] : null;
   return (
     <div>
-      <form onSubmit={run} className="flex flex-col gap-3 sm:flex-row">
-        <label className="lg lg-thin flex h-12 items-center gap-2.5 rounded-full px-5 sm:flex-1 focus-within:ring-2 focus-within:ring-molten-bright">
-          <Search className="size-4 shrink-0 text-fg-subtle" />
-          <span className="sr-only">Page URL</span>
-          <input
-            type="text"
-            inputMode="url"
-            autoComplete="url"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="https://your-site.com/pricing"
-            required
-            className="h-full w-full bg-transparent text-base text-fg outline-none placeholder:text-fg-subtle"
-          />
-        </label>
-        <button
-          type="submit"
-          disabled={loading}
-          className="lg lg-molten inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-medium transition-[filter] hover:brightness-110 disabled:opacity-60"
-        >
-          {loading ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
-          {loading ? "Checking…" : "Check this page"}
-        </button>
-      </form>
-      <p className="mt-2.5 text-xs text-fg-subtle">Free, no signup. One page, fetched once, nothing stored.</p>
-
-      {loading && (
-        <p className="mt-6 text-sm text-fg-muted" role="status" aria-live="polite">
-          Fetching the page and its robots.txt, reading the headers and meta tags…
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="mt-6 rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
-          {error}
-        </p>
-      )}
-
-      {report && v && (
-        <div className="mt-8 space-y-4" aria-live="polite">
-          <div className={cn("rounded-2xl border p-5", v.tone)}>
-            <p className={cn("text-sm font-semibold", v.text)}>{v.label}</p>
-            <p className="mt-1 text-fg">{report.summary}</p>
-            {report.finalUrl !== report.url && (
-              <p className="mt-2 break-all font-mono text-xs text-fg-subtle">Checked: {report.finalUrl}</p>
-            )}
+      {/* Le formulaire : l'état vide, c'est lui */}
+      <div className="panel p-5 md:p-8">
+        <form onSubmit={run}>
+          <label htmlFor="noindex-url" className="sr-only">
+            Page URL
+          </label>
+          <div className="url-field max-w-2xl border border-border max-sm:h-auto max-sm:flex-col max-sm:items-stretch max-sm:gap-2 max-sm:rounded-3xl max-sm:p-2">
+            <input
+              id="noindex-url"
+              type="text"
+              inputMode="url"
+              autoComplete="url"
+              spellCheck={false}
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="https://your-site.com/pricing"
+              required
+              className="min-w-0 flex-1 bg-transparent max-sm:h-11 max-sm:flex-none max-sm:px-3 font-mono text-[15px] text-navy placeholder:text-navy/70 focus:outline-none"
+            />
+            <button type="submit" disabled={loading} className="btn-lime h-11 shrink-0 px-5 disabled:opacity-60 sm:px-6 max-sm:w-full">
+              {loading ? "Checking…" : "Check this page"}
+            </button>
           </div>
-          <ul className="lg divide-y divide-border rounded-2xl">
-            {report.signals.map((s) => (
-              <li key={s.id} className="flex gap-3 p-4">
-                <span className="mt-0.5">
-                  <Mark status={s.status} />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-fg">{s.label}</p>
-                  <p className="mt-0.5 break-words text-sm text-fg-muted">{s.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="lg flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-fg-muted">
-              A noindex usually arrives with a deploy. Septune can check this site every day and alert you the morning it happens.
-            </p>
-            <Link
-              href="/signup"
-              className="lg lg-molten inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[filter] hover:brightness-110"
-            >
-              Watch this site free
-            </Link>
+        </form>
+        <p className="mt-4 text-[14px] text-fg-muted">Free, no signup. One page, fetched once, nothing stored.</p>
+      </div>
+
+      <div className="mt-6 space-y-6 empty:hidden">
+        {loading && <ToolLoading>Fetching the page and its robots.txt, reading the headers and meta tags…</ToolLoading>}
+        {error && <ToolError title="The check didn't run">{error}</ToolError>}
+
+        {report && v && (
+          <div className="panel overflow-hidden" aria-live="polite">
+            <div className="flex items-start gap-5 border-b border-border p-6 md:p-8">
+              <span className={cn("grid size-14 shrink-0 place-items-center rounded-full", v.badge)}>
+                <v.Icon aria-hidden className="size-6" />
+              </span>
+              <div className="min-w-0">
+                <p className={cn("text-[22px] font-medium leading-snug tracking-tight", v.text)}>{v.label}</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-fg">{report.summary}</p>
+                {report.finalUrl !== report.url && (
+                  <p className="mt-2 break-all font-mono text-[12.5px] text-fg-subtle">Checked: {report.finalUrl}</p>
+                )}
+              </div>
+            </div>
+            <ul className="divide-y divide-border" aria-label="What was read">
+              {report.signals.map((s) => (
+                <li key={s.id} className="flex gap-3 px-6 py-4 md:px-8">
+                  <span className="mt-0.5">
+                    <Mark status={s.status} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[15px] font-medium text-fg">{s.label}</p>
+                    <p className="mt-0.5 break-words text-sm leading-relaxed text-fg-muted">{s.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-col gap-4 border-t border-border px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
+              <p className="max-w-xl text-[14px] leading-relaxed text-fg-muted">
+                A noindex usually arrives with a deploy. Septune can check this site every day and alert you the morning
+                it happens.
+              </p>
+              <Link href="/signup" className="btn-lime shrink-0 self-start sm:self-auto">
+                Watch this site free
+              </Link>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

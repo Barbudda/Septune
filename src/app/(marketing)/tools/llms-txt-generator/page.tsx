@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/og";
 import Link from "next/link";
 import { LlmsTxtGenerator } from "@/components/marketing/tools/llms-txt-generator";
-import { FlowField } from "@/components/marketing/dots/flow-field-layer";
+import { SectionHead } from "@/components/marketing/section-head";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { config } from "@/lib/config";
@@ -21,8 +21,10 @@ export const metadata: Metadata = {
   },
 };
 
+const TEXT_LINK =
+  "text-fg underline decoration-ultramarine/40 underline-offset-[6px] transition-colors duration-200 hover:text-ultramarine hover:decoration-ultramarine";
+
 export default function LlmsTxtGeneratorPage() {
-  const link = "text-molten-bright underline decoration-molten-bright/40 underline-offset-2 hover:decoration-molten-bright";
   return (
     <>
       <JsonLd
@@ -44,63 +46,70 @@ export default function LlmsTxtGeneratorPage() {
         ]}
       />
 
-      <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
-        <FlowField
-          variant="pricing"
-          className="[mask-image:linear-gradient(to_bottom,transparent_10%,#000_50%,#000_85%,transparent)]"
-        />
-        <div className="container-rf relative z-10">
-          <div className="mx-auto max-w-3xl">
-            <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl">
-              llms.txt generator
+      <section aria-labelledby="llms-title" className="sec pb-0 pt-36 md:pb-0 md:pt-44">
+        <div className="container-rf">
+          <div className="max-w-3xl">
+            <p className="sec-label">/ Free tool</p>
+            <h1 id="llms-title" className="sec-title">
+              llms.txt<span className="soft"> generator</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-lg text-fg-muted">
+            <p className="sec-body">
               Paste your site&apos;s URL. Septune crawls up to 15 pages, writes an llms.txt from their real titles and
               descriptions, and checks the one you already have.
             </p>
-            <div className="mt-8">
-              <LlmsTxtGenerator />
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="relative py-16 md:py-20">
+      <section aria-label="Generate an llms.txt" className="sec pb-0 pt-12 md:pb-0 md:pt-14">
         <div className="container-rf">
-          <div className="mx-auto max-w-3xl space-y-10">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">What llms.txt is</h2>
-              <p className="mt-3 text-fg-muted">
-                A Markdown file at <span className="font-mono text-sm">/llms.txt</span>, proposed at{" "}
-                <a className={link} href="https://llmstxt.org">
-                  llmstxt.org
-                </a>
-                : the site&apos;s name as a heading, a one-line summary, then links to the pages that matter, each with
-                a short description. It gives AI tools a clean map of the site instead of navigation and markup. Real
-                files from Svelte, Cloudflare and Stripe are in the{" "}
-                <Link href="/guides/llms-txt-examples" className={link}>
-                  llms.txt examples guide
-                </Link>
-                .
-              </p>
-            </div>
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Does it help?</h2>
-              <p className="mt-3 text-fg-muted">
+          <LlmsTxtGenerator />
+        </div>
+      </section>
+
+      <section aria-labelledby="about-title" className="sec">
+        <div className="container-rf">
+          <SectionHead id="about-title" label="About" title="What llms.txt" soft="is." />
+          <div className="panel mt-14 p-7 md:p-12">
+            <p className="max-w-3xl text-[17px] leading-relaxed text-fg-muted">
+              A Markdown file at <span className="font-mono text-[15px] text-fg">/llms.txt</span>, proposed at{" "}
+              <a className={TEXT_LINK} href="https://llmstxt.org">
+                llmstxt.org
+              </a>
+              : the site&apos;s name as a heading, a one-line summary, then links to the pages that matter, each with a
+              short description. It gives AI tools a clean map of the site instead of navigation and markup. Real files
+              from Svelte, Cloudflare and Stripe are in the{" "}
+              <Link href="/guides/llms-txt-examples" className={TEXT_LINK}>
+                llms.txt examples guide
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Limits and upkeep" className="sec pt-0 md:pt-0">
+        <div className="container-rf">
+          <div className="panel grid divide-y divide-border md:grid-cols-2 md:divide-x md:divide-y-0">
+            <div className="p-7 md:p-10">
+              <h2 className="text-2xl leading-tight text-fg [--title-tracking:-0.015em]">Does it help?</h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-fg-muted">
                 Honestly: it&apos;s a proposal, not a standard. Google Search doesn&apos;t use it, some AI tools and
                 agents read it, and Lighthouse now checks for it. It costs one file and a minute, which is why
                 Septune&apos;s AI-search audit reports it as a suggestion, never as an error. What decides whether
                 answer engines can cite you is still access (robots.txt), text in the server HTML, and clear answers.
               </p>
             </div>
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Keep it current</h2>
-              <p className="mt-3 text-fg-muted">
+            <div className="p-7 md:p-10">
+              <h2 className="text-2xl leading-tight text-fg [--title-tracking:-0.015em]">Keep it current</h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-fg-muted">
                 Pages change; a stale llms.txt points at pages that moved. The open-source CLI regenerates it from the
                 whole site in your build or CI:{" "}
-                <span className="font-mono text-sm">npx septune llms https://your-site.com --out public/llms.txt</span>.
-                To see everything AI search engines need from your site, run the{" "}
-                <Link href="/audit" className={link}>
+                <span className="break-words font-mono text-[14px] text-fg">
+                  npx septune llms https://your-site.com --out public/llms.txt
+                </span>
+                . To see everything AI search engines need from your site, run the{" "}
+                <Link href="/audit" className={TEXT_LINK}>
                   free audit
                 </Link>
                 .
