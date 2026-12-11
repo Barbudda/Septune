@@ -1,211 +1,58 @@
 # Septune, direction artistique
 
-## 2026-11-02, après-midi : le ciel en dégradé et la galaxie (en vigueur)
+## Site marketing (en vigueur depuis le 2026-12-11)
 
-Décisions, recherche et mesures : [ADR 0008](adr/0008-ciel-en-degrade-galaxie-interactive.md).
-Cette version reprend la retouche du matin, décrite juste dessous ; deux points en changent : le
-bleu nuit uni devient un ciel, et le globe devient une galaxie.
+Décision : [ADR 0011](adr/0011-accueil-une-histoire-galaxie-gardee.md), après
+l'[audit anti-slop](audit/accueil-anti-slop-2026-12-10.md). Les directions précédentes sont dans les
+ADR 0003 à 0008. L'application garde son verre liquide, décrit plus bas.
 
-**Mot de ton : le ciel.** Une seule lumière, posée sur toute la page.
+**Mot de ton : la preuve.** On montre ce qui arrive (la pull request, le fichier, l'alerte, le
+rapport) au lieu de le promettre.
 
-- **Le dégradé** (`.sky-field`). Un seul champ pour les trois scènes : le hero, le panneau des
-  étapes et le dernier appel.
-  - **Les couleurs.** Un bleu profond `#172793` en haut, l'outremer, puis un bleu électrique à
-    l'horizon.
-  - **La lumière.** Une ligne fine de lumière au cœur vert-jaune au pied de chaque scène,
-    l'aube là où le ciel rencontre la page ; et des orbites autour de la galaxie.
-  - **Le texte** ne se trouve que là où le champ reste sous oklch 50 %.
-  - **Le ciel ne bouge pas** : c'est la galaxie qui porte le mouvement.
-- **Le hero : la galaxie de septune.dev.**
-  - **Le contenu.** Ses 93 vraies pages en tuiles, sur un disque qui tourne et qui prend
-    toute la largeur.
-  - **Au curseur :**
-    - le disque penche vers lui ;
-    - les pages sous le curseur se soulèvent ;
-    - leurs chemins s'affichent.
-  - **Sans curseur,** elle lit une page à la fois, de l'accueil vers les bras.
-  - **Les mots** du hero sont posés dans des clairières.
-- **Les étapes.** D'une étape à l'autre, les points se réorganisent : ils vont de la figure qui
-  part à celle qui arrive, et aucune figure ne disparaît. Les cases portent leurs mots :
-  - les noms des pages du crawl ;
-  - le statut des pages et la page retenue ;
-  - le vrai code du fichier ;
-  - les sites surveillés.
+### Couleur
 
-## Retouche du 2026-11-02, matin : poussière de galaxie et bleu nuit
+Jetons de `@theme` (`globals.css`), redéfinis sous `.forge-ui`.
 
-Décisions et mesures : [ADR 0007](adr/0007-poussiere-de-galaxie-et-bleu-nuit.md). Elle complète la
-refonte de la veille, décrite juste dessous, sans changer sa composition ni ses mouvements.
+| Jeton | Valeur | Rôle |
+|---|---|---|
+| `paper` / `paper-deep` | `oklch(94% 0.008 265)` / `oklch(90.8% 0.012 266)` | fond des pages (jamais blanc pur), blocs de code |
+| `navy` | `oklch(23.2% 0.073 267.1)` | encre, filet du dernier appel, bulle de chat |
+| `night` | `oklch(35% 0.175 268)` | haut du ciel |
+| `ultramarine` / `ultramarine-deep` | `oklch(48.1% 0.247 267)` / `oklch(41% 0.208 267)` | liens, focus, pied du ciel |
+| `lime` | `oklch(91.1% 0.195 118)` | **l'action principale, rien d'autre**, sous texte navy |
+| `on-blue` / `on-blue-muted` | `oklch(92.7% 0.035 273.3)` / `oklch(87.6% 0.061 273.8)` | texte sur le ciel |
 
-Hugo : « assombris un petit peu le site », et refais les figures « en points de galaxie », comme
-l'arbre de points bleus de sa vidéo, en gardant leurs déplacements.
+- Texte secondaire : `oklch(40.2% 0.06 267.7)` puis `oklch(47.5% 0.05 267.1)` ; cartes
+  `oklch(98.4% 0.006 270)`. Contrastes calculés en commentaire dans le CSS.
+- Rouge, vert et ambre : seulement dans les sorties du produit (check de PR, diff, alerte, rapport).
+- Le bleu plein n'apparaît qu'au premier écran : `.sky-field`, linéaire à deux arrêts `in oklab`
+  (`night` vers `ultramarine`) et une ligne d'horizon fine.
 
-- **Les scènes** passent au bleu nuit `#102079`, éclairé au centre d'une nappe d'outremer, à la
-  manière du ciel de la vidéo. L'outremer `#2440e6` reste la couleur des liens et des intitulés.
-- **Le papier** se fonce d'un cran : `#e6eaf6`, et `#d9e0ef` pour le papier profond. Les cartes
-  restent presque blanches (`#f8fafe`).
-- **Les figures** sont les mêmes pages, en poussière lumineuse :
-  - chaque point flotte autour de son trait, la plupart tout près, quelques-uns dans un halo ;
-  - beaucoup de points faibles, quelques brillants, et des étoiles qui scintillent ;
-  - un blanc qui tire vers le cyan et un bleu électrique, avec une lueur autour des traits ;
-  - la surface de chaque page est remplie d'une brume faible.
-- **Rien d'autre ne bouge** : mêmes figures, mêmes transitions en trois temps, mêmes histoires.
+### Typographie
 
-## Refonte du 2026-11-01 au soir : papier, outremer et vert-jaune (en vigueur sur le site marketing)
+- **Fraunces** pour les titres, **Schibsted Grotesk** pour le texte et la navigation.
+- **JetBrains Mono** pour le code et les sorties du produit. Pas pour habiller une étiquette.
+- **Une voix par titre** : ni sur-titre, ni mot en couleur, ni italique nulle part.
 
-Décisions, recherche et mesures : [ADR 0006](adr/0006-scene-bleue-figures-de-pages.md). Ce bloc
-remplace, pour le site marketing, la palette pétrole et les plaques décrites juste dessous ;
-l'application garde son verre et ses couleurs.
+### Composition et mouvement
 
-Retour de Hugo sur la version pétrole :
-- « tout va trop vite », les figures « n'ont pas de rapport avec le texte » ;
-- au lieu de se placer « sans se toucher, de façon logique », tout se mélange ;
-- la page est trop vide ;
-- deux couleurs banales qui vont bien ensemble, plus une vive qui rend le site mémorable ;
-- rien de trop sombre ;
-- mélanger le meilleur de ses deux vidéos.
+- Densité aérée. Hero (galaxie de septune.dev, mots dessous, preuve en haut à droite), puis cinq
+  sections sur papier : où ça casse, une pull request suivie, le rapport, les questions, le dernier
+  appel. Pas de panneau collant.
+- Un seul libellé d'action sur l'accueil : « Check my site ».
+- Deux mouvements, tous deux au premier écran : la galaxie et l'entrée du titre. Le reste est
+  immobile. Sous `prefers-reduced-motion`, la galaxie est fixe et le titre affiché d'emblée.
+- Surfaces du produit : cartes opaques à filet de 1 px, ombre douce à une seule direction.
+- Pied de page clair, sans mot géant ni formule.
 
-**Mot de ton : la scène.** Un seul objet à la fois, à sa place, et le texte autour.
+### Règles anti-slop tenues
 
-- **Couleurs** (jetons oklch dans `@theme`, redéfinis sous `.forge-ui`, contrastes calculés en
-  commentaire) :
-  - **le papier** `#f3f5fb` pour le fond des pages, jamais le blanc pur (`#e6eaf6` depuis le
-    2026-11-02) ;
-  - **l'outremer** `#2440e6` pour les scènes (hero, panneau, cartes, dernier appel), les liens et
-    les intitulés (les scènes sont en bleu nuit `#102079` depuis le 2026-11-02) ;
-  - **l'encre** bleu nuit `#0e1a3f` pour le texte, puis `#3a4769` et `#56627f` pour les textes
-    secondaires ;
-  - **le vert-jaune** `#d7f23c`, la seule couleur vive. Il marque l'action principale, la seconde
-    voix du titre sur le bleu, l'attention dans les figures et l'étape en cours. Jamais en texte
-    sur le papier : il y sert de fond sous l'encre.
-- **Composition.**
-  - **Le hero** est une scène bleue plein écran, faite comme la vidéo 1. Le globe au centre, la
-    preuve en haut à droite, le titre en bas à gauche, la phrase et le champ d'adresse en bas à
-    droite. La zone du globe ne prend que la place que les mots laissent.
-  - **Les quatre étapes** (01 Read, 02 Catch, 03 Fix, 04 Watch) sont faites ainsi :
-    - **sur ordinateur,** le texte sur papier à gauche et un panneau bleu collant à droite. Les
-      quatre étapes y sont en pastilles, l'étape en cours en vert-jaune ;
-    - **sur téléphone,** un bandeau bleu collé sous la barre, le texte défilant dessous.
-  - **Ensuite :**
-    - le vrai rapport de Septune sur septune.dev ;
-    - les questions sur papier ;
-    - un dernier appel en bande bleue ;
-    - le pied de page clair.
-- **Figures** (`forge/structures.ts`). Faites de pages, pour qu'on les lise sans légende :
-  - le globe de pages ;
-  - le vrai plan de septune.dev (93 pages) ;
-  - les pages qui traversent la vérification de PR ;
-  - le fichier dont la ligne noindex sort ;
-  - les 25 fenêtres de sites.
+Pas de dégradé hors du ciel, pas de texte en dégradé, pas d'emoji, pas de tiret cadratin dans
+l'interface, pas de « ce n'est pas X, c'est Y », pas de numéros décoratifs ni de rangée de
+pastilles, témoignages réels ou aucun.
 
-  Deux tons sur le bleu, presque blanc et bleu pâle ; le vert-jaune pour ce que la phrase
-  désigne.
-- **Mouvement.**
-  - **Qui décide.** Le scroll choisit l'étape et une horloge joue la transition en 2 s :
-    - la figure présente s'efface ;
-    - les particules traversent sans être vues ;
-    - la suivante se dessine du haut vers le bas.
-
-    Jamais deux figures ensemble.
-  - **L'histoire de l'étape** se joue une fois, ensuite tout se tient. Seule exception : la
-    dernière étape, qui suit l'offre survolée (1, 5 ou 25 sites) et revient à l'offre gratuite.
-  - **Les titres** sortent d'un flou lettre par lettre sur ordinateur, d'un bloc sur écran
-    tactile.
-  - **Pas d'effet parasite :** aucune rotation liée au scroll, pas de fluide sous la souris.
-  - **Rien ne se rejoue** en remontant.
-- **Surfaces.** Les sorties du produit (check de PR, patch, offres, rapport) sont des cartes
-  blanches à filet d'1 px sur le papier, avec une ombre douce à une seule direction. Un rayon de
-  10 px pour les cartes, 28 px pour le panneau, les pastilles en pilule.
-- **Typographie.** Inchangée : Fraunces pour les titres (la seconde voix en italique), Schibsted
-  Grotesk pour le texte, JetBrains Mono pour les intitulés et les sorties du produit.
-- **Signaux vibecodés gardés volontairement :**
-  - **n° 8, la surface translucide :** aucune ici, les cartes sont opaques.
-  - **n° 17, trois offres :** Free, Pro et Studio sont les trois offres réelles.
-
-## Refonte du 2026-11-01 : pétrole, vert-de-gris et fusion (remplacée le soir même, ADR 0006)
-
-Décisions et mesures : [ADR 0004](adr/0004-images-qui-racontent-et-palette.md), qui révise
-l'[ADR 0003](adr/0003-accueil-en-chapitres-sculptes.md). Ce bloc remplace, **pour le site marketing**,
-le verre liquide et la scène de fond décrits plus bas ; l'application garde son verre et ses couleurs.
-
-Retour d'Hugo sur la première version : « le reste de la page est noir et sans vie », le logo en
-particules « ne sert à rien », l'animation doit « bouger elle-même, bouger dans la page, se
-déformer avec le scroll et représenter ce que dit le texte », et le hero doit être **majestueux**.
-Couleurs : deux majoritaires qui vont bien ensemble, plus une vive qui donne de la personnalité.
-
-**Mot de ton : la forge.** Du métal en fusion et sa patine.
-
-- **Couleurs.**
-  - **Deux tons dominants :** le pétrole profond (`#041b1f`, le fond, jamais de noir) et le
-    vert-de-gris (`#4fbfae`, `#8fdccf` en clair), la patine du cuivre.
-  - **Une couleur vive :** l'orange en fusion (`#ff6a2b`), sur de petites surfaces
-    seulement (l'action principale, les éclats du robot, ce qui casse).
-  - **Les neutres :** le texte est os (`#f1ebdf`) ; les panneaux os portent l'encre
-    pétrole (`#10282c`) et l'orange assombri (`#a8380a`, 5,2:1).
-
-  Les jetons sont redéfinis sous `.forge-ui` (globals.css), et les contrastes sont calculés
-  en commentaire.
-- **Des images qui disent le texte, faites de particules qui ne s'arrêtent jamais** (`structures.ts`) :
-  - **hero :** un site en arborescence, une page d'accueil à la racine d'où s'ouvrent les
-    sections et les pages, en éventail ; des éclats en fusion (le robot) courent dans les
-    branches ;
-  - **ce qu'il lit :** le même arbre, de trois quarts ; un front en fusion le parcourt de la
-    racine aux feuilles à mesure qu'on lit, et les pages lues passent au vert ;
-  - **où c'est attrapé :** un flux de déploiements traverse trois portes alignées sur les trois
-    colonnes ; les pages fautives, en fusion, s'entassent à la porte de la pull request, qui
-    chauffe ;
-  - **comment c'est corrigé :** un fichier vu comme ses lignes, en jetons de deux tons ; la
-    ligne noindex s'arrache, le fichier se referme et verdit ;
-  - **pour commencer :** 25 petits sites ; 1, puis 5, puis 25 s'allument au fil des offres.
-- **Mouvement.**
-  - **L'image suit sa page.** Elle est posée dans la zone `[data-stage]` de son chapitre et
-    défile avec elle.
-  - **D'un chapitre à l'autre,** elle se transforme et voyage d'une zone à l'autre, au rythme
-    du scroll, dans les deux sens.
-  - **Elle vit seule :** flux, respiration, balancement, et la souris la dérange.
-  - **Le texte se lit une seule fois** (balayage de gauche à droite) ; rien ne se rejoue en
-    remontant.
-- **Hero.**
-  - **Le cadre :** plein écran, champ pétrole, brume vert-de-gris là où pousse l'arbre, braise
-    orange à sa racine.
-  - **Le titre :** monumental et centré, « Ship fast. » en os et « Stay indexed. » en
-    Fraunces italique vert-de-gris.
-  - **La lisibilité :** une clairière sombre, posée au-dessus des particules, garde le texte
-    lisible.
-- **Surfaces.**
-  - **Les panneaux os** montent ce que le produit produit vraiment (le check de PR, le diff,
-    les offres) comme du papier posé sur le pétrole.
-  - **Ailleurs :** des filets de 1 px, et un grain fin sur toute la surface.
-- **Le fond (ajout du même jour, [ADR 0005](adr/0005-plaques-et-fond-ecrit.md)).** Hugo : « je
-  n'aime pas le sombre qui fait vide », sans perdre les zones de texte animées et lisibles.
-  - **Les plaques :** chaque image est posée sur une plaque vert-de-gris (`forge/plate.tsx`).
-    Elle déborde jusqu'au bord droit de l'écran à côté du texte, et devient une bande pleine
-    largeur pour le flux de déploiements. Le texte reste sur le pétrole, l'image a sa pièce à
-    elle.
-  - **La légende :** chaque plaque porte une légende numérotée (« fig. 1 ») qui dit ce que
-    l'image montre, et un relevé en orange qui suit le scroll : pages lues, porte qui échoue,
-    patch appliqué, sites surveillés (`forge/readouts.ts`, mêmes états que les particules).
-  - **Le journal :** derrière l'image, un journal écrit très pâle, avec du vrai matériau
-    (`forge/ledgers.ts`) :
-    - les pages publiques du site ;
-    - le diff de déploiement de l'exemple de PR ;
-    - le correctif noindex dans chaque framework ;
-    - les 69 contrôles.
-
-    Il monte d'une ligne à mesure qu'on lit. Dessiné en CSS (`::before`), pour que les
-    contrôles de contraste ne le lisent pas comme du texte.
-  - **Les questions sur papier :** la FAQ passe sur un fond os aux coins arrondis
-    (`.ground-bone` redéfinit les jetons en encre). Sa colonne de gauche reste visible au
-    scroll, avec le contact et l'audit.
-  - **La navigation :** une barre pétrole pleine dès que la page bouge, pour qu'aucune ligne ne
-    passe sous les liens.
-- **Typographie.**
-  - **Fraunces** pour les titres, avec une seconde voix en italique (`<em>` dans h1/h2).
-  - **Schibsted Grotesk** pour le texte.
-  - **JetBrains Mono** en minuscules pour l'interface et les étiquettes entre crochets.
-- **Pied de page :** le nom en Fraunces italique géant, coupé par le bas de la page, sur la braise.
-- **Repli :** la scène se charge après le premier affichage. Sans WebGL2, la page se lit sans elle.
-  Avec `prefers-reduced-motion`, les images sont fixes et tout le texte est visible d'emblée.
+**Signaux gardés volontairement :** la galaxie (scène spatiale, choix d'Hugo, hero seulement) et les
+trois offres de `/pricing`, qui sont les offres réelles.
 
 ## Refonte du 2026-10-08 (verre liquide, en vigueur dans l'application)
 

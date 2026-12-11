@@ -157,7 +157,6 @@
   background-size: 22px 22px;
 }
 
-
 /* Glow ring on hover */
 @utility glow-molten {
   box-shadow:
@@ -386,11 +385,10 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.1 0 0 0 0 0.25 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* On the blue (the hero, the last call, the nav over the hero) the same
+  /* On the blue (the hero, the nav over the hero) the same
      utilities turn light: the tokens are redefined for that ground. */
   .on-blue,
-  .hero,
-  .cta-band {
+  .hero {
     --color-fg: oklch(100% 0 0);
     --color-fg-muted: var(--color-on-blue);
     --color-fg-subtle: var(--color-on-blue-muted);
@@ -402,7 +400,6 @@
     color: var(--color-fg);
   }
   .hero :focus-visible,
-  .cta-band :focus-visible,
   .on-blue :focus-visible {
     outline-color: oklch(100% 0 0);
   }
@@ -419,10 +416,6 @@
     background:
       radial-gradient(44% 0.7% at 50% var(--rim, -50%), oklch(96% 0.02 267 / 0.8), transparent 100%),
       linear-gradient(to bottom in oklab, var(--color-night), var(--color-ultramarine));
-  }
-  /* The last call: the line at its foot. */
-  .sky-field--dawn {
-    --rim: 95.5%;
   }
 
   /* ── Hero: the first stage. The galaxy lies on the sky's horizon, the
@@ -457,23 +450,6 @@
       height: 100%;
     }
   }
-  .hero-pill {
-    display: inline-flex;
-    white-space: nowrap;
-    align-items: center;
-    gap: 0.625rem;
-    border-radius: 999px;
-    border: 1px solid oklch(100% 0 0 / 0.3);
-    padding: 0.375rem 0.875rem;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-on-blue);
-  }
-  @media (min-width: 640px) {
-    .hero-pill {
-      font-size: 13px;
-    }
-  }
   .hero-title {
     --title-tracking: -0.035em;
     margin-top: 1.25rem;
@@ -482,20 +458,11 @@
     color: oklch(100% 0 0);
   }
 
-  /* Headlines read in letter by letter, each clearing from a blur (the
-     reference video, 2026-11-01). The hero's plays on load; the others when
-     they come into view (Reveal in forge/reveal.tsx). */
+  /* The hero's headline reads in on load, letter by letter, each clearing
+     from a blur (the reference video, 2026-11-01). */
   .hero-title .l {
     animation: letter-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: calc(120ms + var(--i) * 30ms);
-  }
-  [data-reveal="waiting"] .letters .l {
-    opacity: 0;
-    filter: blur(10px);
-  }
-  [data-reveal="shown"] .letters .l {
-    animation: letter-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--d, 0) * 1ms + var(--i) * 18ms);
   }
   @keyframes letter-in {
     from {
@@ -507,127 +474,17 @@
       filter: blur(0);
     }
   }
-  /* On touch screens a headline reads in as one block: letter by letter, the
+  /* On touch screens the headline shows as one block: letter by letter, the
      blur cost a third of the frame budget on a 4x-throttled phone (trace of
      2026-11-01), and the hero's headline is the page's LCP. */
   @media (pointer: coarse) {
-    .hero-title .l,
-    [data-reveal] .letters .l {
+    .hero-title .l {
       animation: none;
-      opacity: 1;
-      filter: none;
-    }
-    [data-reveal="waiting"].step-title {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    [data-reveal="shown"].step-title {
-      animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--d, 0) * 1ms);
-    }
-  }
-  /* Everything else rises a little and fades in, once. */
-  [data-reveal="waiting"]:not(.step-title) {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  [data-reveal="shown"]:not(.step-title) {
-    animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--d, 0) * 1ms);
-  }
-  @keyframes rise-in {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
     }
   }
 
-  /* ── The four steps share one stage. On phones it is a blue band pinned
-     under the bar, on paper so the text scrolls away beneath it; on large
-     screens a panel stays beside the text. Either way one figure turns into
-     the next in place, and no step ever shows an empty blue card. */
-  .story-stage {
-    position: sticky;
-    top: 4.5rem;
-    z-index: 20;
-    height: 46svh;
-    padding-block: 0.25rem 0.75rem;
-    background: var(--color-bg);
-  }
-  .story-stage-grid {
-    height: 100%;
-  }
-  .stage-spacer {
-    display: none;
-  }
-  .step-block {
-    display: grid;
-    padding-block: 2.5rem 4.5rem;
-  }
-  @media (min-width: 1024px) {
-    .story-stage {
-      top: 0;
-      z-index: auto;
-      height: 100svh;
-      padding-block: 0;
-      background: none;
-      pointer-events: none;
-    }
-    .story-stage-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 30rem) 1fr;
-      gap: 4rem;
-      padding-block: 5.5rem 1.25rem;
-    }
-    .stage-spacer {
-      display: block;
-    }
-    /* The text layer slides over the pinned stage; only the text itself
-       takes the pointer, so the chips under it stay clickable. */
-    .story-steps {
-      position: relative;
-      z-index: 10;
-      margin-top: -100svh;
-      pointer-events: none;
-    }
-    .step-text {
-      pointer-events: auto;
-    }
-    .step-block {
-      min-height: 100svh;
-      grid-template-columns: minmax(0, 30rem) 1fr;
-      align-items: center;
-      gap: 4rem;
-      padding-block: 6.5rem 3rem;
-    }
-  }
-  /* The blue panel: the figure's area. */
-  .stage-col {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
-    border-radius: 22px;
-    background: var(--color-night);
-  }
-  @media (min-width: 1024px) {
-    .stage-col {
-      border-radius: 28px;
-      /* It bleeds to a margin of the screen's right edge. */
-      margin-right: calc(-2rem - max(0px, (100vw - 80rem) / 2) + 1.25rem);
-    }
-  }
-  .stage-figure {
-    min-height: 0;
-    flex: 1 1 auto;
-    border-radius: 22px 22px 0 0;
-  }
-  /* On phones the canvas has to sit above the pinned band (it is z 20). */
+  /* The figure's canvas. On phones it passes above the hero's words, which
+     it dims around (data-forge-hole). */
   .forge-canvas {
     z-index: 1;
   }
@@ -656,66 +513,6 @@
       font-size: 1.125rem;
     }
   }
-  /* The step's readout: it says what the figure is doing, in the same words. */
-  .readout {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    margin-top: 1.75rem;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--color-ultramarine);
-  }
-  .readout-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    flex-shrink: 0;
-    border-radius: 999px;
-    background: var(--color-ultramarine);
-  }
-  /* The product's own surfaces (a check, a patch, a plan): white on the paper. */
-  .ui-card {
-    border-radius: 10px;
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
-    box-shadow: 0 14px 28px -24px oklch(23.2% 0.073 267 / 0.45);
-  }
-  .diff-del {
-    display: block;
-    margin-inline: -1.25rem;
-    padding-inline: 1.25rem;
-    background: oklch(48.5% 0.18 27 / 0.12);
-    color: var(--color-navy);
-    font-weight: 600;
-  }
-  .points li {
-    display: grid;
-    gap: 0.25rem;
-    border-top: 1px solid var(--color-border);
-    padding-block: 0.625rem;
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    color: var(--color-fg-muted);
-  }
-  .points li > span {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--color-fg);
-  }
-  @media (min-width: 640px) {
-    .points li {
-      grid-template-columns: 9.5rem 1fr;
-      gap: 1rem;
-    }
-  }
-  .plan {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.875rem 1.25rem;
-  }
-
   /* ── Buttons and the URL field ── */
   .btn-lime {
     display: inline-flex;
@@ -838,10 +635,7 @@
     color: var(--color-fg-muted);
   }
 
-  /* ── The last call, on the sky: dawn at its foot ── */
-  .cta-band {
-    background: var(--color-night);
-  }
+  /* ── The last call ── */
   .cta-title {
     --title-tracking: -0.025em;
     font-size: clamp(2.4rem, 5vw, 4.4rem);
@@ -854,9 +648,6 @@
      noise behind text. Hidden, their loops pause (IntersectionObserver). */
   .forge-ui .dot-field {
     display: none;
-  }
-  .footer-ember {
-    background: radial-gradient(40% 70% at 50% 100%, oklch(48.1% 0.247 267 / 0.12), transparent 75%);
   }
 
   .forge-ui .lg,
@@ -888,14 +679,6 @@
     backdrop-filter: none;
     box-shadow: none;
   }
-  /* Bone panels on the inner pages were paper on petrol: now white cards. */
-  .panel-bone {
-    border-radius: 10px;
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
-    color: var(--color-fg);
-  }
-
   .container-rf {
     width: 100%;
     margin-inline: auto;
@@ -973,363 +756,21 @@ body:has(.forge-ui) {
 html:has(.forge-ui) {
   scroll-padding-top: 6rem;
 }
-
-/* ── Product views (2026-11-11): the panel beside the steps shows the tool
-   in use, one window per feature, instead of a figure of points. Light
-   windows on the blue sky, like screenshots, so each feature reads at a
-   glance. They play once (data-play="on"), wait hidden before that
-   ("wait"), and the server HTML and reduced motion get the end ("end"). */
-@layer components {
-  .stage-figure {
-    position: relative;
-  }
-  .pv-slot {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 2.5rem 2rem 1.5rem;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px) scale(0.985);
-    transition:
-      opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0s linear 380ms;
-  }
-  .pv-slot[data-shown] {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition-delay: 120ms, 120ms, 0s;
-  }
-  /* A grid item takes its content's width by default: the windows' tables
-     and code would push the page wider than a phone. */
-  .step-text {
-    min-width: 0;
-  }
-  .pv-inline {
-    min-width: 0;
-    margin-top: 2rem;
-    border-radius: 20px;
-    padding: 1.25rem 0.75rem;
-    background: linear-gradient(to bottom in oklab, oklch(35% 0.175 268), oklch(46% 0.23 266));
-  }
-  .pv-window {
-    width: 100%;
-    max-width: 38rem;
-    overflow: hidden;
-    border-radius: 14px;
-    background: var(--color-surface);
-    color: var(--color-fg);
-    box-shadow:
-      0 1px 0 oklch(100% 0 0 / 0.6) inset,
-      0 30px 60px -30px oklch(18% 0.1 268 / 0.7);
-  }
-  .pv-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    min-width: 0;
-    height: 2.5rem;
-    padding-inline: 1rem;
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-bg-soft);
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--color-fg-muted);
-  }
-  .pv-lights {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .pv-lights i {
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    background: oklch(23.2% 0.073 267 / 0.16);
-  }
-  .pv-table {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-fg-muted);
-  }
-  .pv-table th {
-    padding: 0.5rem 1rem 0.375rem;
-    text-align: left;
-    font-weight: 400;
-    font-size: 11px;
-    color: var(--color-fg-subtle);
-  }
-  .pv-table td {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    padding: 0.4375rem 1rem;
-    border-top: 1px solid var(--color-border-soft);
-  }
-  /* The PR comment's table sizes to its words: the change must stay whole. */
-  .pv-table--flush {
-    table-layout: auto;
-  }
-  .pv-table--flush td {
-    padding-inline: 0 0.75rem;
-  }
-  .pv-table--flush td:last-child {
-    padding-right: 0;
-  }
-  .pv-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    flex-shrink: 0;
-    margin-right: 0.25rem;
-    border-radius: 999px;
-    vertical-align: 1px;
-  }
-  .pv-dot--ok {
-    background: var(--color-signal);
-  }
-  .pv-dot--bad {
-    background: var(--color-danger);
-    box-shadow: 0 0 0 3px oklch(48.5% 0.18 27 / 0.18);
-  }
-  .pv-dot--warn {
-    background: var(--color-amber);
-  }
-  .pv-dot--idle {
-    background: oklch(23.2% 0.073 267 / 0.25);
-  }
-  .pv-spin {
-    width: 10px;
-    height: 10px;
-    flex-shrink: 0;
-    border-radius: 999px;
-    border: 2px solid oklch(49% 0.13 48 / 0.3);
-    border-top-color: var(--color-amber);
-    animation: pv-spin 800ms linear infinite;
-  }
-  .pv-meter {
-    display: block;
-    height: 3px;
-    margin-top: 0.3125rem;
-    border-radius: 999px;
-    background: var(--color-border-soft);
-    overflow: hidden;
-  }
-  .pv-meter i {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--color-ultramarine);
-    transform-origin: left;
-  }
-  .pv-code {
-    margin: 0;
-    padding: 0.875rem 1rem;
-    overflow-x: auto;
-    background: var(--color-bg-soft);
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    line-height: 1.7;
-    color: var(--color-fg);
-  }
-  /* The line at fault: marked first, then struck out as a diff, and kept so
-     the fix stays readable once the window has played. */
-  .pv-del {
-    position: relative;
-    display: block;
-    margin-inline: -1rem;
-    padding-inline: 1rem;
-    background: oklch(48.5% 0.18 27 / 0.12);
-    transition:
-      background-color 300ms ease,
-      color 300ms ease,
-      text-decoration-color 300ms ease;
-    text-decoration: line-through transparent;
-  }
-  .pv-del::before {
-    content: "";
-    position: absolute;
-    left: 0.375rem;
-  }
-  .pv-del.is-gone {
-    background: oklch(48.5% 0.18 27 / 0.12);
-    color: var(--color-danger);
-    text-decoration-color: oklch(48.5% 0.18 27 / 0.6);
-  }
-  .pv-del.is-gone::before {
-    content: "-";
-  }
-  .pv-term {
-    padding: 0.875rem 1rem;
-    background: var(--color-navy);
-    font-family: var(--font-mono);
-    font-size: 12px;
-  }
-  .pv-merge {
-    flex-shrink: 0;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    height: 1.875rem;
-    padding-inline: 0.75rem;
-    border-radius: 6px;
-    background: var(--color-signal);
-    color: oklch(100% 0 0);
-    font-size: 12.5px;
-    font-weight: 600;
-    transition: background-color 300ms ease, color 300ms ease;
-  }
-  .pv-merge[data-blocked] {
-    background: oklch(23.2% 0.073 267 / 0.1);
-    color: var(--color-fg-subtle);
-  }
-  .pv-site:not([data-live]) {
-    color: var(--color-fg-subtle);
-  }
-  .pv-site:not([data-live]) span {
-    color: var(--color-fg-subtle);
-  }
-  .pv-spark {
-    width: 5.5rem;
-    height: 1.25rem;
-    flex-shrink: 0;
-  }
-  .pv-spark polyline {
-    fill: none;
-    stroke: var(--color-ultramarine);
-    stroke-width: 1.5;
-    vector-effect: non-scaling-stroke;
-    stroke-linejoin: round;
-  }
-  .pv-alert {
-    border-left: 3px solid var(--color-danger);
-    padding: 0.125rem 0 0.125rem 0.875rem;
-  }
-  .pv-reveal {
-    display: grid;
-    grid-template-rows: 1fr;
-  }
-  .pv-reveal > * {
-    min-height: 0;
-  }
-
-  /* Before its run: the parts that arrive are hidden. */
-  [data-play="wait"] .pv-in,
-  [data-play="wait"] .pv-meter i,
-  [data-play="on"] .pv-reveal:not(.is-on),
-  [data-play="wait"] .pv-reveal {
-    opacity: 0;
-  }
-  [data-play="wait"] .pv-meter i {
-    transform: scaleX(0);
-  }
-  [data-play="on"] .pv-reveal {
-    transition: opacity 420ms ease;
-  }
-  [data-play="on"] .pv-in {
-    animation: pv-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--i, 0) * 170ms + 150ms);
-  }
-  [data-play="on"] .pv-meter i {
-    animation: pv-fill 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--i, 0) * 80ms + 900ms);
-  }
-  [data-play="on"] .pv-spark polyline {
-    stroke-dasharray: 220;
-    animation: pv-draw 1400ms cubic-bezier(0.22, 1, 0.36, 1) both 400ms;
-  }
-
-  @keyframes pv-in {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-  }
-  @keyframes pv-fill {
-    from {
-      transform: scaleX(0);
-    }
-  }
-  @keyframes pv-draw {
-    from {
-      stroke-dashoffset: 220;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes pv-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pv-spin {
-      animation: none;
-    }
+/* Les sections de l'accueil ouvrent sur leur propre marge (py-24, md:py-32) :
+   ajoutée aux 6rem ci-dessus, une ancre laissait une bande vide sous la barre.
+   Le décalage négatif pose le titre à 2rem sous elle. */
+.hero ~ section[id] {
+  scroll-margin-top: -5.5rem;
+}
+@media (min-width: 768px) {
+  .hero ~ section[id] {
+    scroll-margin-top: -7.5rem;
   }
 }
 
-/* ── The impact zone under the hero: one outcome per row, its how beneath,
-   where it runs in mono. A ruled list, so it reads as a statement. */
 @layer components {
-  .impact-list {
-    border-top: 1px solid var(--color-border);
-  }
-  .impact-list > li {
-    display: grid;
-    gap: 0.5rem;
-    border-bottom: 1px solid var(--color-border);
-    padding-block: 1.75rem;
-  }
-  @media (min-width: 768px) {
-    .impact-list > li {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      grid-template-rows: auto 1fr;
-      column-gap: 2.5rem;
-      row-gap: 0.75rem;
-    }
-    .impact-where {
-      grid-column: 1;
-      grid-row: 1;
-    }
-    .impact-outcome {
-      grid-column: 1;
-      grid-row: 2;
-    }
-    .impact-how {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      align-self: end;
-    }
-  }
-  .impact-where {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--color-ultramarine);
-  }
-  .impact-outcome {
-    font-family: var(--font-display);
-    font-size: clamp(1.625rem, 2.4vw, 2.125rem);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-    color: var(--color-fg);
-  }
-  .impact-how {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--color-fg-muted);
-  }
-
   /* ── Le problème : chaque incident posé sur le trajet d'un déploiement.
-     Trois arrêts (éditeur, PR, production), un seul allumé en lime : celui
+     Trois arrêts (éditeur, PR, production), un seul allumé en navy : celui
      qui voit la régression en premier. Les deux autres restent des points
      creux, pour que l'œil lise une colonne, pas un tableau de pastilles. */
   .caught-head {
@@ -1436,82 +877,5 @@ html:has(.forge-ui) {
       justify-content: start;
       align-items: center;
     }
-  }
-
-  /* ── Pourquoi Septune : un tableau réglé, la ligne Septune sur une carte
-     blanche (la seule surface produit de la section). */
-  .alt-row {
-    display: grid;
-    gap: 0.5rem;
-    border-top: 1px solid var(--color-border);
-    padding: 1.25rem 0;
-  }
-  .alt-row--head {
-    display: none;
-  }
-  .alt-kind {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    line-height: 1.15;
-    color: var(--color-fg);
-  }
-  .alt-examples {
-    display: block;
-    margin-top: 0.25rem;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-fg-subtle);
-  }
-  .alt-when {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--color-ultramarine);
-  }
-  .alt-gap {
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    color: var(--color-fg-muted);
-  }
-  .alt-row--us {
-    margin-top: 0.75rem;
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    background: var(--color-surface);
-    padding: 1.25rem;
-    box-shadow: 0 14px 28px -24px oklch(23.2% 0.073 267 / 0.45);
-  }
-  .alt-row--us .alt-when {
-    font-weight: 600;
-    color: var(--color-navy);
-  }
-  .alt-row--us .alt-when::before {
-    content: "";
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: 0.5rem;
-    border-radius: 999px;
-    background: var(--color-navy);
-  }
-  @media (min-width: 900px) {
-    .alt-row {
-      grid-template-columns: minmax(0, 16rem) minmax(0, 12rem) minmax(0, 1fr);
-      gap: 2rem;
-      align-items: baseline;
-      padding-inline: 1.25rem;
-    }
-    .alt-row--head {
-      display: grid;
-      border-top: 0;
-      padding-block: 0 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--color-fg-subtle);
-    }
-  }
-  .audience {
-    border-top: 2px solid var(--color-navy);
-    padding-top: 1.5rem;
   }
 }

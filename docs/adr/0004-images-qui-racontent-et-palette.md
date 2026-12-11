@@ -2,6 +2,7 @@
 
 - **Date** : 2026-11-01
 - **Statut** : acceptée ; révise l'[ADR 0003](0003-accueil-en-chapitres-sculptes.md)
+- **Remplacée en partie par** l'[ADR 0011](0011-accueil-une-histoire-galaxie-gardee.md) : le mot géant du pied de page est retiré.
 - **Origine** : Hugo, sur la version en ligne de l'ADR 0003 : « ça marche pas terrible. Le reste de
   la page est noir et sans vie. L'animation de points est censée bouger elle-même mais aussi bouger
   dans la page, se déformer avec le scroll et ajouter à ce que dit le texte. Elle doit représenter ce

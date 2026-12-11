@@ -4,6 +4,7 @@
 - **Statut** : acceptée ; complète l'[ADR 0007](0007-poussiere-de-galaxie-et-bleu-nuit.md). Le
   bleu nuit uni de l'ADR 0007 est remplacé par le ciel décrit ici, et le globe du hero par la
   galaxie.
+- **Remplacée en partie par** l'[ADR 0011](0011-accueil-une-histoire-galaxie-gardee.md) : elle ne vaut plus que pour le hero.
 - **Origine** : Hugo, sur la version de l'ADR 0007. En résumé :
   - pour le hero, « faire quelque chose de plus poussé » : « une boule qui tourne au milieu »,
     « beaucoup d'espace vide » ;
