@@ -184,6 +184,10 @@ function parse(
     if (!/\bsrc\s*=/.test(tag)) continue;
     if (/\b(async|defer)\b/i.test(tag)) continue;
     if (/type\s*=\s*["']module["']/i.test(tag)) continue;
+    // Un script nomodule n'est ni téléchargé ni exécuté par les navigateurs
+    // qui comprennent les modules : il ne bloque rien. Next.js en pose un dans
+    // chaque <head>, ce qui faisait signaler tous les sites Next (2026-12-11).
+    if (/\bnomodule\b/i.test(tag)) continue;
     blockingScripts++;
   }
   let blockingStyles = 0;

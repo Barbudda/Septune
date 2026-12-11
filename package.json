@@ -19,7 +19,7 @@
     "preorders:notify": "node --env-file-if-exists=.env.local scripts/notify-preorders.ts",
     "test:preorder": "node --test tests/preorder.test.mjs",
     "test:limits": "node --test tests/limits.test.mjs",
-    "test:parity": "node --test tests/parity-checks.test.mjs",
+    "test:parity": "node --test tests/parity-checks.test.mjs tests/render-blocking.test.mjs",
     "test:rule-docs": "node --test tests/rule-docs.test.mjs",
     "test:ai-access": "node --test tests/ai-access-diff.test.mjs",
     "test:render": "node --test tests/render-parity.test.mjs",
