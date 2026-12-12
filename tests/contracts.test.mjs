@@ -5,18 +5,18 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync, existsSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let m;
 let work;
 
 before(async () => {
-  work = mkdtempSync(join(tmpdir(), "rf-contracts-"));
+  work = tmp("rf-contracts-");
   await build({
     stdin: { contents: 'export * from "./src/lib/audit/contracts.ts";', resolveDir: ROOT, loader: "ts" },
     outfile: join(work, "c.mjs"),
@@ -262,7 +262,7 @@ before(async () => {
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   base = `http://127.0.0.1:${server.address().port}`;
-  proj = mkdtempSync(join(tmpdir(), "rf-contracts-proj-"));
+  proj = tmp("rf-contracts-proj-");
 });
 
 after(() => server?.close());
@@ -331,7 +331,7 @@ test("septune test : fichier invalide, erreur avec ligne et clé", async () => {
 });
 
 test(".septune.yml est lu aussi, et sans fichier septune test le dit", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "rf-contracts-dot-"));
+  const dir = tmp("rf-contracts-dot-");
   const none = await run(["test", base], dir);
   assert.equal(none.status, 2);
   assert.match(none.stderr, /septune init/);

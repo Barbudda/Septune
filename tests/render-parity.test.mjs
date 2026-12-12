@@ -2,17 +2,16 @@
 // mocked, no real browser. Run: npm run test:render
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let renderParityCheck, runGeoAudit, renderPages, pagesToRender;
 
 before(async () => {
-  const outDir = mkdtempSync(join(tmpdir(), "rf-render-"));
+  const outDir = tmp("rf-render-");
   await build({
     stdin: {
       contents:

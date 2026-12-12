@@ -2,17 +2,16 @@
 // Run: npm run test:share
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let mod;
 
 before(async () => {
-  const outDir = mkdtempSync(join(tmpdir(), "rf-share-"));
+  const outDir = tmp("rf-share-");
   await build({
     entryPoints: [join(ROOT, "src/lib/share/token.ts")],
     outfile: join(outDir, "token.mjs"),

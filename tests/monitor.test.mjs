@@ -8,11 +8,10 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -36,7 +35,7 @@ const page = (title, extra = "") =>
   <a href="/">Home</a> <a href="/pricing">Pricing</a> <a href="/docs">Docs</a></body></html>`;
 
 before(async () => {
-  const outDir = mkdtempSync(join(tmpdir(), "rf-monitor-"));
+  const outDir = tmp("rf-monitor-");
   await build({
     entryPoints: [join(ROOT, "src/lib/monitor/process.ts")],
     outfile: join(outDir, "process.mjs"),

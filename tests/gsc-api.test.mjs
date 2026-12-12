@@ -2,17 +2,16 @@
 // helpers behave with a mocked fetch (no network). Run: npm run test:gsc-api
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let m;
 
 before(async () => {
-  const work = mkdtempSync(join(tmpdir(), "rf-gscapi-"));
+  const work = tmp("rf-gscapi-");
   await build({
     stdin: {
       contents: 'export * from "./src/lib/gsc/api.ts"; export { fetchMonitorTraffic } from "./src/lib/gsc/monitor.ts";',

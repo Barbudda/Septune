@@ -2,18 +2,17 @@
 // case and stays quiet on a healthy one. Run: npm run test:parity
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let runIndexingChecks;
 let runDeterministicAudit;
 
 before(async () => {
-  const outDir = mkdtempSync(join(tmpdir(), "rf-parity-"));
+  const outDir = tmp("rf-parity-");
   await build({
     stdin: {
       contents: 'export { runIndexingChecks } from "./src/lib/audit/indexing-checks.ts"; export { runDeterministicAudit } from "./src/lib/audit/engine.ts";',

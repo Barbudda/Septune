@@ -5,11 +5,10 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let crawl;
@@ -28,7 +27,7 @@ before(async () => {
   // Le garde SSRF refuse 127.0.0.1 hors développement ; la CLI locale lève la
   // même barrière par cette variable (src/lib/net/ssrf.ts).
   process.env.RANKFORGE_ALLOW_LOCAL = "1";
-  const outDir = mkdtempSync(join(tmpdir(), "rf-blocking-"));
+  const outDir = tmp("rf-blocking-");
   await build({
     stdin: { contents: 'export { crawl } from "./src/lib/agents/crawl.ts";', resolveDir: ROOT, loader: "ts" },
     outfile: join(outDir, "crawl.mjs"),

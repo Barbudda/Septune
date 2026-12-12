@@ -2,17 +2,16 @@
 // preview blocks is reported by the diff. Run: npm run test:ai-access
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let buildSnapshot, diffSnapshots, diffToMarkdown;
 
 before(async () => {
-  const outDir = mkdtempSync(join(tmpdir(), "rf-aiaccess-"));
+  const outDir = tmp("rf-aiaccess-");
   await build({
     stdin: {
       contents: 'export { buildSnapshot, diffSnapshots, diffToMarkdown } from "./src/lib/audit/snapshot.ts";',

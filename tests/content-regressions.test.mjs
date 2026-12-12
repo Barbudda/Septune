@@ -1,17 +1,16 @@
 // Content regressions in the preview vs production diff. Run: npm run test:content
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let m;
 
 before(async () => {
-  const work = mkdtempSync(join(tmpdir(), "rf-content-"));
+  const work = tmp("rf-content-");
   await build({
     stdin: {
       contents:

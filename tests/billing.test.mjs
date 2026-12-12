@@ -4,12 +4,11 @@
 // Run: npm run test:billing
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import Stripe from "stripe";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SECRET = "whsec_septune_test";
@@ -19,7 +18,7 @@ let handleStripeWebhook;
 let billingFieldsFor;
 
 before(async () => {
-  const outDir = mkdtempSync(join(tmpdir(), "rf-billing-"));
+  const outDir = tmp("rf-billing-");
   await build({
     entryPoints: [join(ROOT, "src/lib/billing/webhook.ts"), join(ROOT, "src/lib/billing/subscription.ts")],
     outdir: outDir,

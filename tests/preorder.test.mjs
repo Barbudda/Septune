@@ -2,17 +2,16 @@
 // Run: npm run test:preorder
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let savePreorder;
 
 before(async () => {
-  const outDir = mkdtempSync(join(tmpdir(), "rf-preorder-"));
+  const outDir = tmp("rf-preorder-");
   await build({
     entryPoints: [join(ROOT, "src/lib/preorder/core.ts")],
     outfile: join(outDir, "core.mjs"),

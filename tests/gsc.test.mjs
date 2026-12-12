@@ -2,12 +2,12 @@
 // Run: npm run test:gsc
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { deflateRawSync } from "node:zlib";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE = join(ROOT, "tests", "fixtures", "gsc-pages.csv");
@@ -15,7 +15,7 @@ let m;
 let work;
 
 before(async () => {
-  work = mkdtempSync(join(tmpdir(), "rf-gsc-"));
+  work = tmp("rf-gsc-");
   await build({
     stdin: {
       contents: [

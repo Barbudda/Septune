@@ -2,17 +2,16 @@
 // Run: npm run test:tools
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { tmp } from "./tmp.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let indexabilityReport;
 
 before(async () => {
-  const outDir = mkdtempSync(join(tmpdir(), "rf-tools-"));
+  const outDir = tmp("rf-tools-");
   await build({
     entryPoints: [join(ROOT, "src/lib/audit/indexability.ts")],
     outfile: join(outDir, "indexability.mjs"),
