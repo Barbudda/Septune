@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { X, Loader2, ArrowRight } from "lucide-react";
 import type { Framework } from "@/types";
-import { connectRepository } from "@/lib/data/actions";
+import { connectInstalledRepo, connectRepository, connectSite, listInstalledRepos, type InstalledRepo } from "@/lib/data/actions";
 import { GithubIcon } from "@/components/brand/github-icon";
 
 const FRAMEWORKS: { value: Framework; label: string }[] = [
@@ -18,7 +18,23 @@ const FRAMEWORKS: { value: Framework; label: string }[] = [
   { value: "static", label: "Static" },
 ];
 
-/** Trigger button + modal that connects a repository (persists to Supabase). */
+type Way = "site" | "github" | "manual";
+
+const WAYS: { value: Way; label: string }[] = [
+  { value: "site", label: "Site URL" },
+  { value: "github", label: "GitHub repository" },
+  { value: "manual", label: "Enter by hand" },
+];
+
+type Picker =
+  | { state: "loading" }
+  | { state: "ready"; configured: boolean; connected: boolean; repos: InstalledRepo[]; error?: string };
+
+/**
+ * Trigger button + modal that connects a site. Three ways in: the production URL
+ * alone (no repository needed), a repository picked from the GitHub App
+ * installation, or "owner/repo" typed by hand as a fallback.
+ */
 export function ConnectRepoButton({
   className,
   children,
@@ -32,8 +48,23 @@ export function ConnectRepoButton({
   const [fullName, setFullName] = useState("");
   const [productionUrl, setProductionUrl] = useState("");
   const [framework, setFramework] = useState<Framework>("nextjs");
+  const [way, setWay] = useState<Way>("site");
+  const [picked, setPicked] = useState("");
+  const [picker, setPicker] = useState<Picker>({ state: "loading" });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // La liste des dépôts de l'installation ne se charge que si on ouvre cet onglet.
+  useEffect(() => {
+    if (!open || way !== "github" || picker.state === "ready") return;
+    let alive = true;
+    listInstalledRepos()
+      .then((r) => alive && setPicker({ state: "ready", configured: r.configured, connected: r.connected, repos: r.repos, error: r.error }))
+      .catch(() => alive && setPicker({ state: "ready", configured: true, connected: true, repos: [], error: "Couldn't load your repositories." }));
+    return () => {
+      alive = false;
+    };
+  }, [open, way, picker.state]);
 
   // Native <dialog>: showModal() provides the focus trap, Escape handling and
   // focus restore to the trigger; we also lock background scroll while open.
@@ -56,15 +87,22 @@ export function ConnectRepoButton({
     e.preventDefault();
     setSaving(true);
     setError(null);
-    const res = await connectRepository({ fullName, productionUrl, framework });
+    const res =
+      way === "site"
+        ? await connectSite({ productionUrl, framework })
+        : way === "github"
+          ? await connectInstalledRepo({ fullName: picked, productionUrl })
+          : await connectRepository({ fullName, productionUrl, framework });
     setSaving(false);
     if (res.ok) {
       setOpen(false);
       setFullName("");
       setProductionUrl("");
+      setPicked("");
+      setPicker({ state: "loading" });
       router.refresh();
     } else {
-      setError(res.error ?? "Couldn't connect the repository.");
+      setError(res.error ?? "Couldn't connect.");
     }
   };
 
@@ -95,10 +133,10 @@ export function ConnectRepoButton({
               </span>
               <div className="flex-1">
                 <h2 id="connect-repo-title" className="text-sm font-semibold text-fg">
-                  Connect a repository
+                  Connect a site
                 </h2>
                 <p className="text-[11px] text-fg-subtle">
-                  Add the repo and its production URL to start auditing.
+                  Add the production URL to start auditing. A repository is optional.
                 </p>
               </div>
               <button
@@ -111,16 +149,40 @@ export function ConnectRepoButton({
             </div>
 
             <form onSubmit={submit} className="space-y-4 p-5">
-              <Field label="Repository" hint="owner / name">
-                <input
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="acme/acme-saas-web"
-                  required
-                  autoFocus
-                  className="h-10 w-full rounded-lg border border-border bg-surface/60 px-3 font-mono text-sm text-fg outline-none placeholder:text-fg-subtle focus-visible:border-molten/50"
-                />
-              </Field>
+              <div role="radiogroup" aria-label="How to connect" className="grid grid-cols-3 gap-1 rounded-lg border border-border bg-surface/60 p-1">
+                {WAYS.map((w) => (
+                  <button
+                    key={w.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={way === w.value}
+                    onClick={() => {
+                      setWay(w.value);
+                      setError(null);
+                    }}
+                    className={`h-8 rounded-md px-2 text-xs font-medium transition-colors ${
+                      way === w.value ? "bg-elevated text-fg shadow-sm" : "text-fg-subtle hover:text-fg"
+                    }`}
+                  >
+                    {w.label}
+                  </button>
+                ))}
+              </div>
+
+              {way === "manual" && (
+                <Field label="Repository" hint="owner / name">
+                  <input
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="acme/acme-saas-web"
+                    required
+                    autoFocus
+                    className="h-10 w-full rounded-lg border border-border bg-surface/60 px-3 font-mono text-sm text-fg outline-none placeholder:text-fg-subtle focus-visible:border-molten/50"
+                  />
+                </Field>
+              )}
+
+              {way === "github" && <RepoPicker picker={picker} picked={picked} onPick={setPicked} />}
 
               <Field label="Production URL">
                 <input
@@ -129,23 +191,26 @@ export function ConnectRepoButton({
                   onChange={(e) => setProductionUrl(e.target.value)}
                   placeholder="https://acme.com"
                   required
+                  autoFocus={way === "site"}
                   className="h-10 w-full rounded-lg border border-border bg-surface/60 px-3 text-sm text-fg outline-none placeholder:text-fg-subtle focus-visible:border-molten/50"
                 />
               </Field>
 
-              <Field label="Framework">
-                <select
-                  value={framework}
-                  onChange={(e) => setFramework(e.target.value as Framework)}
-                  className="h-10 w-full rounded-lg border border-border bg-surface/60 px-3 text-sm text-fg outline-none focus-visible:border-molten/50"
-                >
-                  {FRAMEWORKS.map((f) => (
-                    <option key={f.value} value={f.value}>
-                      {f.label}
-                    </option>
-                  ))}
-                </select>
-              </Field>
+              {way !== "github" && (
+                <Field label="Framework" hint={way === "site" ? "best guess" : undefined}>
+                  <select
+                    value={framework}
+                    onChange={(e) => setFramework(e.target.value as Framework)}
+                    className="h-10 w-full rounded-lg border border-border bg-surface/60 px-3 text-sm text-fg outline-none focus-visible:border-molten/50"
+                  >
+                    {FRAMEWORKS.map((f) => (
+                      <option key={f.value} value={f.value}>
+                        {f.label}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              )}
 
               {error && (
                 <p className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
@@ -163,7 +228,7 @@ export function ConnectRepoButton({
                 </button>
                 <button
                   type="submit"
-                  disabled={saving}
+                  disabled={saving || (way === "github" && !picked)}
                   className="inline-flex h-10 items-center gap-2 rounded-md bg-molten px-5 text-sm font-medium text-ink transition-colors hover:bg-molten-bright disabled:opacity-60"
                 >
                   {saving ? (
@@ -201,5 +266,58 @@ function Field({
       </span>
       {children}
     </label>
+  );
+}
+
+/** Le choix d'un dépôt parmi ceux que l'installation de l'App voit. */
+function RepoPicker({ picker, picked, onPick }: { picker: Picker; picked: string; onPick: (v: string) => void }) {
+  const note = "text-sm text-fg-muted";
+  if (picker.state === "loading") {
+    return (
+      <p className={`${note} flex items-center gap-2`} role="status">
+        <Loader2 className="size-4 animate-spin" />
+        Loading your repositories
+      </p>
+    );
+  }
+  if (!picker.configured) {
+    return <p className={note}>The GitHub App isn&apos;t set up on this server yet. Connect the site by URL, or enter the repository by hand.</p>;
+  }
+  if (!picker.connected) {
+    return (
+      <div className="space-y-3">
+        <p className={note}>Install the Septune GitHub App to pick a repository. Septune can then open pull requests for you, always on a new branch.</p>
+        <a
+          href="/api/github/install"
+          className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-molten/50"
+        >
+          <GithubIcon className="size-4" />
+          Install the GitHub App
+        </a>
+      </div>
+    );
+  }
+  const free = picker.repos.filter((r) => !r.alreadyConnected);
+  return (
+    <div className="space-y-2">
+      <Field label="Repository" hint="from your installation">
+        <select
+          value={picked}
+          onChange={(e) => onPick(e.target.value)}
+          required
+          className="h-10 w-full rounded-lg border border-border bg-surface/60 px-3 font-mono text-sm text-fg outline-none focus-visible:border-molten/50"
+        >
+          <option value="">{free.length ? "Choose a repository" : "No repository left to connect"}</option>
+          {free.map((r) => (
+            <option key={r.fullName} value={r.fullName}>
+              {r.fullName}
+              {r.private ? " (private)" : ""}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <p className="text-[11px] text-fg-subtle">The default branch and the framework are read from the repository itself.</p>
+      {picker.error && <p className="text-xs text-danger">{picker.error}</p>}
+    </div>
   );
 }

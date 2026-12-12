@@ -8,9 +8,10 @@ import { PR_ICON_COLOR } from "./pr-row";
 import { PrPreviewNotice } from "./pr-preview-notice";
 import { PrActionBar } from "./pr-action-bar";
 import { MetaItem } from "@/components/ui/misc";
+import { getPrCapability } from "@/lib/github/status";
 
 /** Full GitHub-style pull-request preview shared by real and simulated PRs. */
-export function PrPreview({
+export async function PrPreview({
   pr,
   repo,
   issueId,
@@ -20,10 +21,12 @@ export function PrPreview({
   /** When set, the action bar persists a real PR for this issue on click. */
   issueId?: string;
 }) {
+  // Une PR déjà ouverte sur GitHub (url) n'a plus besoin d'avertissement ; un aperçu, si.
+  const capability = await getPrCapability(repo ?? null);
   return (
     <>
-    <PrPreviewNotice />
-    <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+    {!pr.url && <PrPreviewNotice capability={capability} level={repo?.agentLevel} />}
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
       {/* Main */}
       <div className="space-y-5">
         <Card>
@@ -78,7 +81,7 @@ export function PrPreview({
       {/* Sidebar */}
       <div className="space-y-4">
         <Card className="p-5">
-          <PrActionBar status={pr.status} url={pr.url} issueId={issueId} />
+          <PrActionBar status={pr.status} url={pr.url} issueId={issueId} mode={capability.kind} />
         </Card>
 
         <Card>

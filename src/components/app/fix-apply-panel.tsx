@@ -135,7 +135,11 @@ function whatChanges(issue: SeoIssue): string {
   return file ? `${base} (${file})` : base;
 }
 
-export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
+/**
+ * `githubLive`: the repository is connected through the GitHub App, so "open" really
+ * opens pull requests on GitHub. Otherwise the button saves previews and the copy says so.
+ */
+export function FixApplyPanel({ fixable, githubLive = false }: { fixable: SeoIssue[]; githubLive?: boolean }) {
   const router = useRouter();
   const [selected, setSelected] = useState<Set<string>>(
     () => new Set(fixable.map((i) => i.id)),
@@ -185,10 +189,16 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
     try {
       const res = await openPullRequests(report.preparedIssueIds);
       if (res.ok) {
-        setPrResult(`${res.created} pull request preview${res.created > 1 ? "s" : ""} saved. Nothing was opened on GitHub.`);
+        const previews = res.created - res.opened;
+        const parts = [
+          res.opened > 0 && `${res.opened} pull request${res.opened > 1 ? "s" : ""} opened on GitHub`,
+          previews > 0 && `${previews} preview${previews > 1 ? "s" : ""} saved (nothing sent to GitHub)`,
+          res.failures.length > 0 && `Not opened: ${res.failures.join(" ")}`,
+        ].filter(Boolean);
+        setPrResult(`${parts.join(". ")}.`);
         router.refresh();
       } else {
-        setError(res.error ?? "Could not open the pull requests.");
+        setError(res.failures.length ? res.failures.join(" ") : (res.error ?? "Could not open the pull requests."));
       }
     } catch {
       setError("Could not open the pull requests. Please try again.");
@@ -209,7 +219,7 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
             <CardDescription>
               {fixable.length} issue{fixable.length > 1 ? "s" : ""} can be fixed
               automatically. Pick what to apply, review the diff, then open a
-              pull request. No AI required, and nothing merges without you.
+              {githubLive ? "pull request on GitHub" : "pull request"}. No AI required, and nothing merges without you.
             </CardDescription>
           </div>
         </div>
@@ -275,7 +285,9 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4">
           <span className="inline-flex items-center gap-1.5 text-xs text-fg-subtle">
             <ShieldCheck className="size-3.5 text-signal" />
-            Applied to a Septune branch as a pull request, never to your main branch.
+            {githubLive
+              ? "Applied to a new Septune branch as a pull request, never to your main branch."
+              : "A pull request branch is never your main branch."}
           </span>
           <button
             type="button"
@@ -309,7 +321,9 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
               </span>
             ) : (
               <span className="text-xs text-fg-subtle">
-                Reviewed the changes? Save them as pull request previews. Nothing is sent to GitHub.
+                {githubLive
+                  ? "Reviewed the changes? Open them as pull requests on GitHub."
+                  : "Reviewed the changes? Save them as pull request previews. Nothing is sent to GitHub."}
               </span>
             )}
             {prResult ? (
@@ -318,7 +332,7 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
                 className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-molten/50"
               >
                 <GitPullRequest className="size-4" />
-                View previews
+                View pull requests
               </Link>
             ) : (
               <button
@@ -329,8 +343,10 @@ export function FixApplyPanel({ fixable }: { fixable: SeoIssue[] }) {
               >
                 {opening ? <Loader2 className="size-4 animate-spin" /> : <GitPullRequest className="size-4" />}
                 {opening
-                  ? "Saving…"
-                  : `Save pull request preview${report.preparedIssueIds.length > 1 ? "s" : ""}`}
+                  ? githubLive
+                    ? "Opening…"
+                    : "Saving…"
+                  : `${githubLive ? "Open pull request" : "Save pull request preview"}${report.preparedIssueIds.length > 1 ? "s" : ""}`}
               </button>
             )}
           </div>

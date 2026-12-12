@@ -8,24 +8,29 @@ import { GithubIcon } from "@/components/brand/github-icon";
 import { createPullRequest } from "@/lib/data/actions";
 
 /**
- * "Save preview" flow. When `issueId` is provided (PR preview of
- * an issue's fix), the button persists a pull_requests row (preview only, no GitHub call) via the
- * createPullRequest server action; on an existing PR it links out to GitHub.
+ * "Open pull request" flow. When `issueId` is provided (PR preview of an issue's
+ * fix), the button runs the createPullRequest server action: a real pull request on
+ * GitHub when `mode` is "live", a saved preview otherwise (nothing is sent to GitHub),
+ * a refusal when the repository's level forbids writing ("blocked"). On an existing
+ * PR it links out to GitHub.
  */
 export function PrActionBar({
   status,
   url,
   issueId,
+  mode = "preview",
 }: {
   status: PullRequestStatus;
   url: string | null;
   issueId?: string;
+  mode?: "live" | "preview" | "blocked";
 }) {
   const router = useRouter();
   const [state, setState] = useState<"idle" | "creating" | "created">(
     issueId ? "idle" : "created",
   );
   const [error, setError] = useState<string | null>(null);
+  const live = mode === "live";
 
   if (status === "merged") {
     return (
@@ -46,14 +51,14 @@ export function PrActionBar({
       router.refresh();
     } else {
       setState("idle");
-      setError(res.error ?? "Could not save the preview.");
+      setError(res.error ?? (live ? "Could not open the pull request." : "Could not save the preview."));
     }
   };
 
   return (
     <div className="space-y-3">
       <button
-        disabled={state === "creating"}
+        disabled={state === "creating" || (state === "idle" && mode === "blocked")}
         onClick={() => {
           if (state === "idle") void create();
           else if (state === "created" && url) window.open(url, "_blank");
@@ -63,8 +68,8 @@ export function PrActionBar({
         {state === "creating" && <Loader2 className="size-4 animate-spin" />}
         {state === "created" && <Check className="size-4" />}
         {state === "idle" && <GithubIcon className="size-4" />}
-        {state === "idle" && "Save pull request preview"}
-        {state === "creating" && "Saving preview…"}
+        {state === "idle" && (live ? "Open pull request on GitHub" : "Save pull request preview")}
+        {state === "creating" && (live ? "Opening on GitHub…" : "Saving preview…")}
         {state === "created" && (url ? "View on GitHub" : "Preview saved (not on GitHub)")}
       </button>
 
@@ -83,7 +88,11 @@ export function PrActionBar({
       )}
       {state === "idle" && (
         <p className="text-xs text-fg-subtle">
-          Saves this preview in Septune only. Nothing is sent to GitHub.
+          {live
+            ? "Creates a new branch and a pull request on GitHub. Your default branch is never written to."
+            : mode === "blocked"
+              ? "This repository's modification level doesn't allow writing to GitHub."
+              : "Saves this preview in Septune only. Nothing is sent to GitHub."}
         </p>
       )}
     </div>

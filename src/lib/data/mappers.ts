@@ -40,6 +40,8 @@ export interface RepoRow {
   connected_at: string;
   detection_confidence: number;
   agent_level: string;
+  /** Column added by migration 0012; absent until it has run. */
+  client_name?: string | null;
 }
 
 export interface AuditRow {
@@ -124,6 +126,7 @@ export function toRepository(r: RepoRow): Repository {
     connectedAt: r.connected_at,
     detectionConfidence: r.detection_confidence,
     agentLevel: r.agent_level as AgentMode,
+    clientName: r.client_name ?? null,
   };
 }
 

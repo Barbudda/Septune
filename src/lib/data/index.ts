@@ -140,7 +140,8 @@ export async function getIssue(id: string): Promise<SeoIssue | null> {
   const { data } = await supabase
     .from("issues")
     .select("*")
-    .eq("id", id)
+    // Issue ids hold a ":", and a page receives its URL segment still encoded.
+    .eq("id", id.replace(/%3A/gi, ":"))
     .maybeSingle();
   return data ? toIssue(data) : null;
 }

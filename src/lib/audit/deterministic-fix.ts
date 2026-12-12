@@ -20,7 +20,10 @@ function ruleIdOf(issue: SeoIssue): string {
 }
 
 function siteName(repo: Repository): string {
-  const seg = repo.fullName.split("/").pop() ?? "site";
+  // Un site sans dépôt s'appelle par son hôte (« www.exemple.fr ») : on garde « exemple ».
+  const seg = repo.fullName.includes("/")
+    ? (repo.fullName.split("/").pop() ?? "site")
+    : (repo.fullName.replace(/^www\./i, "").split(".")[0] || "site");
   return seg.replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
@@ -493,11 +496,12 @@ const buildSchema: Builder = (issue, repo) => {
     });
   }
   const path = layoutFile(fw);
+  // Avant `</head>` : un bloc posé après la fermeture sortirait de l'en-tête.
   const diff = editDiff(path, [
+    `+    <script type="application/ld+json">`,
+    ...jsonStr.split("\n").map((l) => `+      ${l}`),
+    `+    </script>`,
     `   </head>`,
-    `+  <script type="application/ld+json">`,
-    ...jsonStr.split("\n").map((l) => `+  ${l}`),
-    `+  </script>`,
   ]);
   return make(issue, "schema", {
     summary: "Add WebSite JSON-LD structured data to the head.",

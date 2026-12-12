@@ -12,6 +12,8 @@ export function buildPrFromIssue(
   id: string,
 ): PullRequest {
   const fix = issue.suggestedFix;
+  const additions = (fix.diff.match(/^\+(?!\+\+ )/gm) ?? []).length;
+  const deletions = (fix.diff.match(/^-(?!-- )/gm) ?? []).length;
   return {
     id,
     repoId: issue.repoId,
@@ -24,18 +26,33 @@ export function buildPrFromIssue(
     status: "simulated",
     files: fix.filesChanged.map((path, idx) => ({
       path,
-      additions: 0,
-      deletions: 0,
+      additions: idx === 0 ? additions : 0,
+      deletions: idx === 0 ? deletions : 0,
       // The suggested fix carries a single combined diff; attach it to the
       // first file and show the rest as references.
       diff: idx === 0 ? fix.diff : `# ${path}\n# (see combined diff above)`,
     })),
-    additions: 0,
-    deletions: 0,
+    additions,
+    deletions,
     checklist: fix.validationSteps.map((label) => ({ label, done: false })),
     expectedImpact: `${issue.impact} impact · ${issue.category}`,
     risk: issue.risk,
     url: null,
     createdAt: new Date().toISOString(),
   };
+}
+
+/** Le texte de la vraie PR sur GitHub : la description du correctif, la vérification à faire avant de fusionner, le retour arrière. */
+export function buildPrBody(issue: SeoIssue): string {
+  const fix = issue.suggestedFix;
+  const steps = fix.validationSteps.map((s) => `- [ ] ${s}`).join("\n");
+  return [
+    fix.prDescription,
+    steps && `### Before merging\n${steps}`,
+    fix.rollbackNotes && `### Rolling back\n${fix.rollbackNotes}`,
+    `---\nOpened by Septune for the issue "${issue.title}". Nothing is merged without you.`,
+  ]
+    .filter(Boolean)
+    .join("\n\n")
+    .slice(0, 60_000);
 }

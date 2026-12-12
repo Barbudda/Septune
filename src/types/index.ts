@@ -93,6 +93,8 @@ export interface Repository {
   detectionConfidence: number;
   /** How much autonomy Septune has on this repo (overrides workspace default). */
   agentLevel: AgentMode;
+  /** Client this site is grouped under (max 80 characters); null when none. */
+  clientName?: string | null;
 }
 
 // ── Audit ───────────────────────────────────────────────────────
@@ -219,14 +221,14 @@ export interface PullRequest {
 
 /**
  * The autonomy spectrum: how far Septune is allowed to go on a repo,
- * from plain advice up to full root-level autonomy. Ordered low → high.
+ * from plain advice up to ready pull requests. Ordered low → high.
  */
 export type AgentMode =
   | "advisor" // advice only — no code, no diffs
   | "suggest" // generates diffs to copy, no GitHub writes
   | "draft_pr" // opens draft PRs on a branch
-  | "auto_low_risk" // auto-opens ready PRs for low-risk fixes
-  | "autopilot"; // full autonomy across categories/paths (root level)
+  | "auto_low_risk" // PRs ready for review when low-risk, drafts otherwise
+  | "autopilot"; // PRs always ready for review
 
 export interface AgentSettings {
   mode: AgentMode;

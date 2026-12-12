@@ -52,14 +52,6 @@ export const config = {
   // is missing; finally localhost for dev. Never ship localhost to crawlers.
   appUrl: resolveAppUrl(),
 
-  github: {
-    clientId: process.env.GITHUB_CLIENT_ID,
-    clientSecret: process.env.GITHUB_CLIENT_SECRET,
-    appId: process.env.GITHUB_APP_ID,
-    privateKey: process.env.GITHUB_APP_PRIVATE_KEY,
-    webhookSecret: process.env.GITHUB_WEBHOOK_SECRET,
-  },
-
   llm: {
     anthropicApiKey: process.env.ANTHROPIC_API_KEY,
   },
@@ -68,6 +60,5 @@ export const config = {
 export const isLive = config.mode === "live";
 export const isMock = config.mode === "mock";
 
-/** True only when live mode AND the required GitHub credentials exist. */
-export const canUseLiveGitHub =
-  isLive && Boolean(config.github.appId && config.github.privateKey);
+// GitHub : les clés de l'App sont lues à l'appel par src/lib/github/app.ts, et sa
+// disponibilité ne dépend que de ces clés, pas de RANKFORGE_MODE.
