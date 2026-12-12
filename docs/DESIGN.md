@@ -5,7 +5,8 @@
 Décisions : [ADR 0012](adr/0012-sections-en-panneaux-trois-niveaux.md) sous le hero,
 [ADR 0011](adr/0011-accueil-une-histoire-galaxie-gardee.md) pour le hero, après
 l'[audit anti-slop](audit/accueil-anti-slop-2026-12-10.md). Les directions précédentes sont dans les
-ADR 0003 à 0008. L'application garde son verre liquide, décrit plus bas.
+ADR 0003 à 0008. Depuis l'ADR 0013, l'application, la connexion et la
+console portent la même charte ; le verre liquide décrit plus bas n'est plus que l'historique.
 
 **Mot de ton : la preuve.** On montre ce qui arrive (la pull request, le fichier, l'alerte, le
 rapport) au lieu de le promettre.
@@ -57,7 +58,7 @@ pastilles, témoignages réels ou aucun.
 **Signaux gardés volontairement :** la galaxie (scène spatiale, choix d'Hugo, hero seulement) et les
 trois offres de `/pricing`, qui sont les offres réelles.
 
-## Refonte du 2026-10-08 (verre liquide, en vigueur dans l'application)
+## Refonte du 2026-10-08 (verre liquide, remplacée par l'ADR 0013)
 
 Périmètre de la première passe : le site marketing. Le tableau de bord hérite des jetons
 (couleurs, polices) mais pas encore des compositions.

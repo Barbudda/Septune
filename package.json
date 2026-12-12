@@ -5,6 +5,7 @@
   "description": "Septune: deterministic technical-SEO checks that fail the pull request that would drop pages from Google, then monitor production.",
   "scripts": {
     "dev": "next dev",
+    "dev:local": "node scripts/dev-local.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -12,7 +13,7 @@
     "cli:build": "tsup --config cli/tsup.config.ts",
     "cli:test": "npm run cli:build && node --test cli/test/cli.test.mjs cli/test/v3.test.mjs",
     "test:monitor": "node --test tests/monitor.test.mjs",
-    "test": "npm run cli:test && npm run test:monitor && npm run test:billing && npm run test:tools && npm run test:preorder && npm run test:limits && npm run test:parity && npm run test:rule-docs && npm run test:ai-access && npm run test:render && npm run test:gsc && npm run test:gsc-api && npm run test:content && npm run test:contracts && npm run test:share",
+    "test": "npm run cli:test && npm run test:monitor && npm run test:billing && npm run test:tools && npm run test:preorder && npm run test:limits && npm run test:parity && npm run test:rule-docs && npm run test:ai-access && npm run test:render && npm run test:gsc && npm run test:gsc-api && npm run test:content && npm run test:contracts && npm run test:share && npm run test:github && npm run test:account && npm run test:admin",
     "stripe:setup": "node --env-file-if-exists=.env.local scripts/stripe-setup.ts",
     "test:billing": "node --test tests/billing.test.mjs",
     "test:tools": "node --test tests/tools.test.mjs",
@@ -27,7 +28,12 @@
     "test:gsc-api": "node --test tests/gsc-api.test.mjs",
     "test:content": "node --test tests/content-regressions.test.mjs",
     "test:contracts": "npm run cli:build && node --test tests/contracts.test.mjs",
-    "test:share": "node --test tests/share-token.test.mjs"
+    "admin:setup": "node scripts/admin-setup.mjs",
+    "test:db": "docker exec -i supabase_db_Septune psql -U postgres -q -v ON_ERROR_STOP=1 < tests/db/isolation.sql",
+    "test:admin": "node --test tests/admin.test.mjs",
+    "test:github": "node --test tests/github.test.mjs",
+    "test:share": "node --test tests/share-token.test.mjs",
+    "test:account": "node --test tests/account.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.105.0",

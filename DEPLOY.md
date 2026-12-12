@@ -77,17 +77,29 @@ previous one and sends alerts. It needs, on top of sections 2 and 3:
   Vercel Hobby allows one run per day, which is what daily plans need.
 - **Vercel Hobby forbids commercial use**: move to Vercel Pro before turning on
   billing.
-- `/monitoring` shows what is still missing (migration, cron, email) until all of
-  it is in place.
+- `/admin/system` shows what is still missing until all of it is in place.
 
 ## 6. Go live: taking payments
 
-Do it in this order. **Settings → Go-live checklist** shows what is still
-missing (set `RANKFORGE_ADMIN_EMAILS` to your email to see it); it never shows
-a key's value.
+Do it in this order. Open the operator console first (below): its System page
+(`/admin/system`) shows what is still missing, never a key's value.
+
+**Operator console**
+- `npm run admin:setup` asks for a console password and prints two values:
+  put `SEPTUNE_ADMIN_PASSWORD_HASH` and `SEPTUNE_ADMIN_TOTP_SECRET` in Vercel
+  (Production, marked Sensitive), with `RANKFORGE_ADMIN_EMAILS` set to the
+  address of your own Septune account. Add the secret to an authenticator app.
+- Sign in at `/login`, then open `/admin`. Everyone else gets the ordinary
+  404, and so do you until you're signed in and the three values are set.
+- Lost the password or the phone: run the command again and replace the two
+  values. That also closes every open console session.
 
 **Supabase**
-1. Run `supabase/migrations/0005_billing.sql` in the SQL editor.
+1. Run the migrations that aren't on the database yet, in order, up to
+   `supabase/migrations/0013_ownership.sql` (SQL editor; each one can be
+   run twice without harm).
+   In Auth → Providers → Email, keep **Confirm email** on and turn on
+   **Require current password** for password changes: the app relies on both.
 2. Auth → URL Configuration: **Site URL** `https://www.septune.dev`, and
    `https://www.septune.dev/**` in **Redirect URLs**.
 3. Auth → Emails → **SMTP Settings**: connect your own sender. Supabase's
@@ -131,6 +143,58 @@ a key's value.
 the 14-day withdrawal right in `/terms` applies, and French law requires a
 consumer mediator named on the site. Selling to professionals only avoids
 both, but has to be stated and enforced at checkout. Decide before step 10.
+
+## 7. GitHub App (optional: real pull requests)
+Without it, "Open PR" saves a preview and says so on screen; monitoring and audits don't need it. With it, a
+repository covered by the app gets a real pull request: Septune creates a new `septune/...` branch, commits
+the patch to it and opens the PR (a draft or a ready PR, depending on the repository's modification level).
+It never writes to the default branch, never force-pushes, and refuses `.github/workflows`. An edit is only
+applied when the template's context is found exactly once in the real file; otherwise no PR is opened and the
+message says to apply it by hand. Nothing in this section contacts GitHub until the keys below are set.
+
+1. **Run `supabase/migrations/0011_github.sql`** (SQL editor) and make sure `SUPABASE_SECRET_KEY` is set:
+   installations and real pull requests are written with the service-role key only.
+2. **Create the app**: GitHub → Settings → Developer settings → GitHub Apps → New GitHub App (on your
+   account, or on the organization that owns Septune).
+   - **GitHub App name**: `Septune` (the URL slug it gets, `github.com/apps/<slug>`, is `GITHUB_APP_SLUG`).
+   - **Homepage URL**: `https://www.septune.dev`
+   - **Callback URL**: `https://www.septune.dev/api/github/callback`
+   - **Request user authorization (OAuth) during installation**: checked. This is what lets Septune confirm
+     that the person coming back from GitHub really has access to the installation; without it the
+     connection is refused. Leave **Setup URL** empty (GitHub greys it out once the box is checked).
+   - **Expire user authorization tokens**: leave on. Septune uses the user token once and never stores it.
+   - **Webhook**: Active. **Webhook URL** `https://www.septune.dev/api/github/webhook`, and a long random
+     **Webhook secret** (`GITHUB_WEBHOOK_SECRET`). Installation events (deleted, suspend, unsuspend) are
+     sent to every app automatically; add the **Pull request** event below.
+   - **Repository permissions**, and nothing else: **Contents: Read and write**, **Pull requests: Read and
+     write**, **Metadata: Read-only** (always on). No account permissions, no Workflows permission.
+   - **Subscribe to events**: **Pull request**. It keeps the status of each PR (open, merged, closed) and of
+     its issues up to date.
+   - **Where can this app be installed**: Any account.
+3. After creating it, note the **App ID**, the **Client ID**, then **Generate a new client secret** and
+   **Generate a private key** (a `.pem` file).
+4. **Vercel environment variables** (Production, then redeploy):
+
+   | Variable | Value |
+   |---|---|
+   | `GITHUB_APP_ID` | the App ID |
+   | `GITHUB_APP_SLUG` | the slug from the app's public URL |
+   | `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | from step 3 |
+   | `GITHUB_WEBHOOK_SECRET` | the secret from step 2 |
+   | `GITHUB_APP_PRIVATE_KEY` | the `.pem`: paste it with its line breaks written `\n`, or encode the whole file in base64 (`base64 -w0 key.pem`) |
+
+   All six are needed; with one missing, Settings says GitHub isn't set up and every PR stays a preview.
+   `RANKFORGE_MODE` has no effect on this.
+5. **Try it**: Settings → GitHub connection → Connect GitHub → install on one test repository → back in
+   Settings the account shows as Connected. Connect that repository (Connect a site → GitHub repository),
+   run an audit, prepare a fix, open the PR. On GitHub, **Advanced → Recent Deliveries** on the app shows
+   the webhook calls and their answers.
+
+How it protects accounts: `installation_id` in the return URL can be forged, so the callback checks the
+`state` cookie, exchanges the OAuth `code`, and asks GitHub (`GET /user/installations`) whether that user can
+access the installation before saving it. An installation already linked to another Septune account is not
+moved. Opening a PR is only allowed on a repository whose owner matches one of the user's own installations.
+Uninstalling the app on GitHub removes the link through the webhook.
 
 ## Costs and limits
 **Without any AI key**, everything that's sold works: the deterministic audit
