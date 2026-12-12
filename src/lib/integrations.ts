@@ -5,7 +5,7 @@ import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, supabaseSecretKey } from "@/lib
 /**
  * Go-live checklist: which integrations this deployment has, from the
  * presence of their environment variables. Never returns a value, only
- * whether it's set, and only the operator sees it (RANKFORGE_ADMIN_EMAILS).
+ * whether it's set, and only the operator sees it, in the console (/admin/system).
  */
 
 export interface IntegrationCheck {
@@ -109,6 +109,38 @@ export function integrationChecks(): IntegrationCheck[] {
       detail: "RANKFORGE_ALERT_FROM. Until the domain is verified in Resend, alerts only reach the Resend account owner.",
       required: true,
       stage: "live",
+    },
+    {
+      id: "admin",
+      label: "Operator console",
+      ok: set("RANKFORGE_ADMIN_EMAILS", "SEPTUNE_ADMIN_PASSWORD_HASH", "SEPTUNE_ADMIN_TOTP_SECRET"),
+      detail: "RANKFORGE_ADMIN_EMAILS, plus the two values printed by npm run admin:setup. Until all three are set, the console answers 404 to everyone.",
+      required: true,
+      stage: "live",
+    },
+    {
+      id: "github",
+      label: "GitHub App (pull requests)",
+      ok: set("GITHUB_APP_ID", "GITHUB_APP_SLUG", "GITHUB_APP_PRIVATE_KEY", "GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", "GITHUB_WEBHOOK_SECRET"),
+      detail: "The six GITHUB_ values of your GitHub App (DEPLOY.md). Until then customers see fixes as previews and copy them by hand.",
+      required: false,
+      stage: "live",
+    },
+    {
+      id: "google",
+      label: "Search Console",
+      ok: set("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"),
+      detail: "GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. Optional: without them the Search Console card is hidden.",
+      required: false,
+      stage: "live",
+    },
+    {
+      id: "legal",
+      label: "Legal notice",
+      ok: set("LEGAL_NAME", "LEGAL_ADDRESS", "LEGAL_SIRET", "LEGAL_EMAIL"),
+      detail: "LEGAL_NAME, LEGAL_ADDRESS, LEGAL_SIRET and LEGAL_EMAIL. Required in France to sell; /legal stays hidden until they're set.",
+      required: true,
+      stage: "payments",
     },
     {
       id: "crux",

@@ -51,7 +51,7 @@ export interface MonitoringOverview {
   sites: { repo: Repository; monitor: Monitor | null; checks: MonitorCheck[] }[];
 }
 
-const isMissingTable = (e: { code?: string; message?: string } | null) =>
+export const isMissingTable = (e: { code?: string; message?: string } | null) =>
   Boolean(e && (e.code === "42P01" || e.code === "PGRST205" || /does not exist|could not find the table/i.test(e.message ?? "")));
 
 export async function getMonitoringOverview(): Promise<MonitoringOverview> {

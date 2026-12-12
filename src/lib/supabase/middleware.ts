@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { isOperator } from "@/lib/integrations";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./env";
 
 const URL = SUPABASE_URL;
@@ -16,7 +17,20 @@ const PROTECTED_PREFIXES = [
   "/settings",
   "/billing",
   "/monitoring",
+  "/support",
 ];
+
+/**
+ * The operator's console, seen by anyone else: the same 404 as any address
+ * that doesn't exist, with nothing in it that names the route. A courtesy
+ * only: the lock is requireAdmin(), in every console page and action.
+ */
+function hidden(request: NextRequest) {
+  const url = request.nextUrl.clone();
+  url.pathname = "/not-a-page";
+  url.search = "";
+  return NextResponse.rewrite(url);
+}
 
 /**
  * Refreshes the Supabase auth session on every request (keeps the cookie
@@ -33,12 +47,15 @@ export async function updateSession(request: NextRequest) {
     (p) => path === p || path.startsWith(`${p}/`),
   );
 
+  const isConsole = path === "/admin" || path.startsWith("/admin/");
+
   // No Supabase auth cookie at all → skip the network round-trip entirely.
   // (Covers sb-<ref>-auth-token and its chunked .0/.1 variants.)
   const hasAuthCookie = request.cookies
     .getAll()
     .some((c) => c.name.startsWith("sb-"));
   if (!hasAuthCookie) {
+    if (isConsole) return hidden(request);
     if (isProtected) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
@@ -70,6 +87,8 @@ export async function updateSession(request: NextRequest) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
+
+    if (isConsole && !(user?.email_confirmed_at && isOperator(user.email))) return hidden(request);
 
     if (!user && isProtected) {
       const url = request.nextUrl.clone();

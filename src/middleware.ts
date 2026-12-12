@@ -20,9 +20,12 @@ export const config = {
     "/settings/:path*",
     "/billing/:path*",
     "/monitoring/:path*",
+    "/support/:path*",
     // Not /login nor /signup: static pages that need no session work. Through
     // the middleware they answered in 850-920 ms in production (Septune's
     // TTFB check, 2026-11-01); the auth callbacks still go through it.
     "/auth/:path*",
+    // The operator's console: anyone else gets the ordinary 404.
+    "/admin/:path*",
   ],
 };

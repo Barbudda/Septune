@@ -52,6 +52,20 @@ export function effectivePlan(plan: string | null | undefined): Plan {
   return plan === "pro" || plan === "studio" ? plan : "free";
 }
 
+/** A plan granted by the operator (account_overrides), until a date or for good. */
+export interface PlanGrant {
+  comp_plan?: string | null;
+  comp_until?: string | null;
+}
+
+/** The plan an account really has: what it pays for, or what it was granted if that's higher. */
+export function accountPlan(paid: string | null | undefined, grant: PlanGrant | null | undefined, now = Date.now()): Plan {
+  const active = grant?.comp_plan && (!grant.comp_until || Date.parse(grant.comp_until) > now);
+  const granted = active ? effectivePlan(grant.comp_plan) : "free";
+  const own = effectivePlan(paid);
+  return PLAN_LIMITS[granted].sites > PLAN_LIMITS[own].sites ? granted : own;
+}
+
 function ctaFor(plan: Plan): { cta: string; ctaHref: string } {
   if (plan === "free") return { cta: "Start free", ctaHref: "/signup" };
   // Signed-out visitors land on /login first, which brings them back here.

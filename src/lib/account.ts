@@ -1,4 +1,5 @@
-import type { Plan, User, Workspace } from "@/types";
+import type { User, Workspace } from "@/types";
+import { accountPlan } from "@/lib/pricing";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 /**
@@ -58,7 +59,7 @@ export async function getCurrentWorkspace(): Promise<Workspace> {
   } = await supabase.auth.getUser();
   if (!user) return FALLBACK_WORKSPACE;
 
-  const [{ data: profile }, { count }] = await Promise.all([
+  const [{ data: profile }, { count }, { data: grant }] = await Promise.all([
     supabase
       .from("profiles")
       .select("workspace_name, plan")
@@ -67,13 +68,19 @@ export async function getCurrentWorkspace(): Promise<Workspace> {
     supabase
       .from("repositories")
       .select("*", { count: "exact", head: true }),
+    // Its own query: before migration 0010 it fails alone and the plan stays the paid one.
+    supabase
+      .from("account_overrides")
+      .select("comp_plan, comp_until")
+      .eq("user_id", user.id)
+      .maybeSingle(),
   ]);
 
   return {
     id: `ws_${user.id}`,
     name: profile?.workspace_name || "My workspace",
     slug: "workspace",
-    plan: profile?.plan === "pro" || profile?.plan === "studio" ? (profile.plan as Plan) : "free",
+    plan: accountPlan(profile?.plan, grant),
     repoCount: count ?? 0,
     seatCount: 1,
   };
