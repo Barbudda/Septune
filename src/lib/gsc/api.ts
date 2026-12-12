@@ -57,6 +57,21 @@ export async function refreshAccessToken(refreshToken: string, f: Fetch = fetch)
   return (await tokenRequest({ grant_type: "refresh_token", refresh_token: refreshToken }, f)).access_token;
 }
 
+/** Tells Google to drop the grant. Best effort: true when Google acknowledged it. */
+export async function revokeToken(token: string, f: Fetch = fetch): Promise<boolean> {
+  try {
+    const res = await f("https://oauth2.googleapis.com/revoke", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token }),
+      signal: AbortSignal.timeout(8_000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export async function listSites(accessToken: string, f: Fetch = fetch): Promise<string[]> {
   const res = await f(`${API}/sites`, { headers: { authorization: `Bearer ${accessToken}` } });
   if (!res.ok) throw new Error(`Search Console sites list failed (HTTP ${res.status})`);

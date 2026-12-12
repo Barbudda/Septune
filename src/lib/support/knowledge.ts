@@ -18,7 +18,7 @@ HOW IT WORKS
 MODIFICATION LEVELS (hosted app, per repo)
 - Advisor: advice only, no code or diffs.
 - Suggest: a ready-to-copy diff for every issue.
-- Draft PRs, Auto (low-risk), Autopilot: Septune prepares pull requests in the app for you to review and apply. Nothing is pushed to GitHub yet; a GitHub App is on the roadmap.
+- Draft PRs, Ready when low-risk, Always ready: you open pull requests from a fix, as drafts or ready for review depending on the level. Nothing opens on its own. On a repository connected through the Septune GitHub App (Settings, GitHub connection) it opens them on GitHub, on a new branch, never on your default branch. Without the App, or on a site added by URL only, they stay previews in Septune and nothing is sent to GitHub.
 
 SEO CHECKS
 54 site checks in eight categories (metadata, indexing, page structure, images, schema.org, internal linking, performance, framework) plus 12 AI-search readiness checks.
@@ -58,12 +58,12 @@ export const KB: KbEntry[] = [
   {
     keywords: ["level", "levels", "autonomy", "modification", "advisor", "suggest", "draft", "autopilot", "root", "how far"],
     answer:
-      "In the hosted app you choose how far Septune prepares fixes per repo: Advisor (advice only), Suggest (diffs to copy), or Draft PRs, Auto and Autopilot, which prepare pull requests in Septune for you to review. Nothing is pushed to GitHub yet. Set it in Settings or on a repository's page.",
+      "In the hosted app you choose how far Septune prepares fixes per repo: Advisor (advice only), Suggest (diffs to copy), or Draft PRs, Ready when low-risk and Always ready, where you open a pull request from a fix. With the Septune GitHub App it opens on GitHub, on a new branch; without it, it stays a preview. Set it in Settings or on a repository's page.",
   },
   {
     keywords: ["safe", "security", "secure", "permission", "permissions", "main", "branch", "merge", "access", "secret", "secrets", "write"],
     answer:
-      "Septune only reads your rendered pages, like any crawler. It never writes to your repository and never reads your source code or secrets. Fixes reach your code through your own pull requests, and the pull-request check verifies them.",
+      "Septune only reads your rendered pages, like any crawler. It never reads your secrets. Without the GitHub App it has no access to your code at all. With the App, it reads only the files a fix touches, when you open the pull request, and writes only to a new branch: it never merges and never touches your default branch.",
   },
   {
     keywords: ["price", "pricing", "cost", "plan", "plans", "free", "trial", "much"],

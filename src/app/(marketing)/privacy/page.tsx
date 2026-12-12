@@ -37,6 +37,10 @@ export default function PrivacyPage() {
             generates for it.
           </p>
           <p>
+            When you write to support from the app: your messages and our
+            replies, kept with your account and deleted with it.
+          </p>
+          <p>
             When you turn on monitoring: the alert email address and webhook URL
             you enter, and a record of each check: the score, what changed, and a
             snapshot of the public pages it read (status codes, titles,
@@ -136,6 +140,20 @@ export default function PrivacyPage() {
               <strong>Google</strong>: when Core Web Vitals are turned on, the
               monitored site&apos;s URL is sent to the Chrome UX Report API to
               read its public field data. Nothing else is sent.
+            </li>
+            <li>
+              <strong>Google Search Console</strong>, only if you connect it:
+              Septune reads your search data with read-only access and shows it
+              to you. The access token stays on the server: it is never sent to a
+              browser, is used for nothing else, and is revoked when you
+              disconnect or delete your account.
+            </li>
+            <li>
+              <strong>GitHub</strong>, only if you install the Septune GitHub
+              App: your GitHub id and username, the account it is installed on,
+              and the files a fix touches, read at the moment you open a pull
+              request and not kept. You choose which repositories it can see,
+              and removing the app on GitHub ends the access.
             </li>
           </ul>
           <p>
