@@ -10,10 +10,12 @@ import { FrameworkBadge, MetaItem, SectionHeading, EmptyState } from "@/componen
 import { CategoryScores } from "@/components/app/category-scores";
 import { IssueRow } from "@/components/app/issue-row";
 import { PrRow } from "@/components/app/pr-row";
+import { RepoClientName } from "@/components/app/repo-client-name";
 import { RepoAutonomyControl } from "@/components/app/repo-autonomy-control";
 import { RunAuditButton } from "@/components/app/run-audit-button";
 import { GithubIcon } from "@/components/brand/github-icon";
 import {
+  getRepositories,
   getRepository,
   getLatestAudit,
   getAuditsForRepo,
@@ -46,12 +48,14 @@ export default async function RepositoryDetailPage({
   const repo = await getRepository(id);
   if (!repo) notFound();
 
-  const [latest, audits, allIssues, prs] = await Promise.all([
+  const [latest, audits, allIssues, prs, allRepos] = await Promise.all([
     getLatestAudit(repo.id),
     getAuditsForRepo(repo.id),
     getIssuesForRepo(repo.id),
     getPullRequestsForRepo(repo.id),
+    getRepositories(),
   ]);
+  const knownClients = [...new Set(allRepos.map((r) => r.clientName).filter((c): c is string => Boolean(c)))].sort();
   // Only actionable issues belong under "fixes to ship".
   const issues = sortByPriority(
     allIssues.filter((i) => i.status === "open" || i.status === "pr_open"),
@@ -65,11 +69,11 @@ export default async function RepositoryDetailPage({
     <>
       <PageHeader
         breadcrumbs={[
-          { label: "Repositories", href: "/repositories" },
+          { label: "Sites", href: "/repositories" },
           { label: repo.name },
         ]}
         title={repo.fullName}
-        description={`Connected ${timeAgo(repo.connectedAt)} · default branch ${repo.defaultBranch}`}
+        description={`Connected ${timeAgo(repo.connectedAt)}${repo.owner ? ` · default branch ${repo.defaultBranch}` : ""}`}
         actions={
           <>
             {safeSiteUrl && (
@@ -86,7 +90,7 @@ export default async function RepositoryDetailPage({
       {/* Overview */}
       <div className="grid gap-4 lg:grid-cols-[auto_1fr]">
         <Card className="flex items-center gap-5 p-6">
-          <ScoreRing score={repo.score} size={104} />
+          {repo.lastAuditAt && <ScoreRing score={repo.score} size={104} />}
           <div className="space-y-3">
             <MetaItem label="Framework">
               <FrameworkBadge framework={repo.framework} />
@@ -113,7 +117,7 @@ export default async function RepositoryDetailPage({
             { label: "Open issues", value: repo.openIssues, icon: <ScanSearch className="size-4" /> },
             { label: "Open PRs", value: repo.openPullRequests, icon: <GitBranch className="size-4" /> },
             { label: "Detection", value: `${repo.detectionConfidence}%`, icon: <CheckCircle2 className="size-4" /> },
-          ].map((s) => (
+          ].filter((s) => s.label !== "Detection" || repo.detectionConfidence > 0).map((s) => (
             <Card key={s.label} className="p-5">
               <span className="text-fg-subtle">{s.icon}</span>
               <div className="mt-3 text-2xl font-semibold tabular-nums text-fg">
@@ -127,7 +131,7 @@ export default async function RepositoryDetailPage({
 
       {/* Category breakdown + framework signals */}
       {latest && (
-        <div className="mt-6 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+        <div className={`mt-6 grid gap-4 ${latest.frameworkSignals.length ? "lg:grid-cols-[1.3fr_1fr]" : ""}`}>
           <Card>
             <CardHeader>
               <CardTitle>Category breakdown</CardTitle>
@@ -140,6 +144,7 @@ export default async function RepositoryDetailPage({
             </div>
           </Card>
 
+          {latest.frameworkSignals.length > 0 && (
           <Card>
             <CardHeader>
               <CardTitle>Framework signals</CardTitle>
@@ -163,6 +168,7 @@ export default async function RepositoryDetailPage({
               ))}
             </div>
           </Card>
+          )}
         </div>
       )}
 
@@ -173,6 +179,10 @@ export default async function RepositoryDetailPage({
           repoName={repo.name}
           initial={repo.agentLevel}
         />
+      </div>
+
+      <div className="mt-6">
+        <RepoClientName repoId={repo.id} initial={repo.clientName ?? null} known={knownClients} />
       </div>
 
       {/* Top issues */}

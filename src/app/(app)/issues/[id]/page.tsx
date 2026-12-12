@@ -62,10 +62,10 @@ export default async function IssueDetailPage({
     <>
       <PageHeader
         breadcrumbs={[
-          { label: "Repositories", href: "/repositories" },
+          { label: "Sites", href: "/repositories" },
           repo
             ? { label: repo.name, href: `/repositories/${repo.id}` }
-            : { label: "Repository" },
+            : { label: "Site" },
           { label: "Issue" },
         ]}
         title={issue.title}
@@ -106,7 +106,7 @@ export default async function IssueDetailPage({
         )}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         {/* Main */}
         <div className="space-y-6">
           <Section title="Problem">
@@ -166,6 +166,7 @@ export default async function IssueDetailPage({
 
               {fix.diff && <DiffView diff={fix.diff} />}
 
+              {hasFix && (
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <h4 className="mb-2 flex items-center gap-1.5 text-sm font-medium text-fg">
@@ -186,6 +187,7 @@ export default async function IssueDetailPage({
                   <p className="text-sm text-fg-muted">{fix.rollbackNotes}</p>
                 </div>
               </div>
+              )}
             </div>
           </Card>
         </div>
@@ -254,6 +256,7 @@ export default async function IssueDetailPage({
             </div>
           </Card>
 
+          {(existingPr || hasFix) && (
           <Link
             href={prHref}
             className="flex items-center justify-between rounded-xl border border-molten/40 bg-molten/[0.07] p-4 transition-colors hover:bg-molten/10"
@@ -270,6 +273,7 @@ export default async function IssueDetailPage({
             </div>
             <ArrowRight className="size-4 text-molten-bright" />
           </Link>
+          )}
         </div>
       </div>
     </>

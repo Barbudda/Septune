@@ -50,7 +50,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="grid min-h-screen place-items-center px-6">
+    <div className="forge-ui grid min-h-screen place-items-center px-6">
       <div className="w-full max-w-sm">
         <Logo className="mb-8" />
         <h1 className="text-2xl font-semibold tracking-tight text-fg">

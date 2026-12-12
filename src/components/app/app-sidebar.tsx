@@ -9,6 +9,7 @@ import {
   GitPullRequest,
   Settings,
   CreditCard,
+  LifeBuoy,
   Plus,
 } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
@@ -20,7 +21,7 @@ function planLabel(plan: Workspace["plan"]): string {
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/repositories", label: "Repositories", icon: FolderGit2 },
+  { href: "/repositories", label: "Sites", icon: FolderGit2 },
   { href: "/monitoring", label: "Monitoring", icon: Activity },
   { href: "/pull-requests", label: "Pull requests", icon: GitPullRequest },
   { href: "/settings", label: "Settings", icon: Settings },
@@ -83,13 +84,21 @@ export function AppSidebar({ workspace }: { workspace: Workspace }) {
         })}
       </nav>
 
-      <div className="border-t border-border p-3">
+      <div className="space-y-2 border-t border-border p-3">
+        <Link
+          href="/support"
+          aria-current={pathname === "/support" ? "page" : undefined}
+          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-fg-muted transition-colors hover:bg-surface/60 hover:text-fg"
+        >
+          <LifeBuoy className="size-4.5 text-fg-subtle" />
+          Support
+        </Link>
         <Link
           href="/repositories"
           className="flex items-center justify-center gap-2 rounded-lg bg-molten px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-molten-bright"
         >
           <Plus className="size-4" />
-          Connect a repo
+          Add a site
         </Link>
       </div>
     </aside>

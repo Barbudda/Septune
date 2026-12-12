@@ -32,7 +32,7 @@ export default async function AppLayout({
     getCurrentWorkspace(),
   ]);
   return (
-    <div className="flex min-h-screen bg-bg">
+    <div className="forge-ui flex min-h-screen bg-bg">
       <AppSidebar workspace={workspace} />
       <div className="flex min-w-0 flex-1 flex-col">
         <AppTopbar user={user} />

@@ -17,7 +17,7 @@ async function session() {
   return user ? { supabase, user } : null;
 }
 
-const MIGRATION_HINT = "Couldn't update the share link. Has the 0009 migration been run?";
+const MIGRATION_HINT = "Couldn't update the share link. Please try again in a minute.";
 
 // Les ids d'audit sont des chaînes courtes ([a-z0-9_-]) : tout le reste est refusé avant la base.
 const isAuditId = (v: unknown): v is string => typeof v === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(v);
@@ -34,7 +34,7 @@ export async function createReportShare(auditId: string): Promise<Result> {
   // L'insertion se fait en service-role (la RLS de 0009 l'interdit au client) :
   // la vérification de propriété ci-dessous est donc la seule barrière, et elle passe par RLS.
   const admin = createAdminClient();
-  if (!admin) return { ok: false, error: "Share links need SUPABASE_SECRET_KEY on the server." };
+  if (!admin) return { ok: false, error: "Share links aren't available right now." };
 
   // La lecture passe par RLS : un audit qui n'est pas à l'utilisateur est introuvable.
   const { data: audit } = await s.supabase.from("audits").select("id").eq("id", auditId).maybeSingle();

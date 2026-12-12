@@ -15,7 +15,7 @@ const ICONS: Record<AgentMode, typeof Eye> = {
 
 /**
  * The modification-autonomy ladder. A user picks how far Septune may go on
- * a site — from plain advice (step 1) to full root autonomy (step 5). Steps up
+ * a site — from plain advice (step 1) to ready pull requests (step 5). Steps up
  * to and including the selection are lit, conveying "how far up the spectrum".
  */
 export function AutonomyLevelPicker({
@@ -107,7 +107,7 @@ export function AutonomyLevelPicker({
       <div className="mt-3 flex items-center justify-between px-1 text-[11px] text-fg-subtle">
         <span>Just advice</span>
         <span className="h-px flex-1 mx-3 bg-gradient-to-r from-signal via-amber to-danger opacity-40" />
-        <span>Root modification</span>
+        <span>Ready pull requests</span>
       </div>
     </div>
   );

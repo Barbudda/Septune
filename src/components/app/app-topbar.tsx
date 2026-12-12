@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { Search, Bell, Command, LogOut } from "lucide-react";
+import { LifeBuoy, LogOut } from "lucide-react";
 import type { User } from "@/types";
 import { UseInEditorButton } from "./use-in-editor";
 
@@ -14,46 +13,29 @@ export function AppTopbar({ user }: { user: User }) {
         Sep<span className="text-fg-muted">tune</span>
       </Link>
 
-      {/* Search / command palette — not wired yet, honestly disabled. */}
-      <button
-        disabled
-        title="Search coming soon"
-        className="hidden h-9 flex-1 cursor-default items-center gap-2.5 rounded-lg border border-border bg-surface/60 px-3 text-sm text-fg-subtle opacity-70 sm:flex md:max-w-md"
-      >
-        <Search className="size-4" />
-        <span>Search repos, issues, PRs…</span>
-        <span className="ml-auto flex items-center gap-1 rounded border border-border px-1.5 py-0.5 text-[10px]">
-          <Command className="size-2.5" />K
-        </span>
-      </button>
-
       <div className="ml-auto flex items-center gap-2">
         {/* Discoverable entry point to the MCP server — always visible. */}
         <UseInEditorButton variant="ghost" className="hidden sm:inline-flex" />
 
-        <button
-          disabled
-          title="Notifications coming soon"
-          className="grid size-9 cursor-default place-items-center rounded-lg border border-border text-fg-muted opacity-70"
-          aria-label="Notifications"
+        <Link
+          href="/support"
+          className="grid size-9 place-items-center rounded-lg border border-border text-fg-muted transition-colors hover:text-fg lg:hidden"
+          aria-label="Support"
+          title="Support"
         >
-          <Bell className="size-4.5" />
-        </button>
+          <LifeBuoy className="size-4.5" />
+        </Link>
 
         <div className="flex items-center gap-2.5 rounded-lg border border-border bg-surface/60 py-1 pl-1 pr-3">
-          <Image
-            src={user.avatarUrl}
-            alt={user.name}
-            width={28}
-            height={28}
-            className="size-7 rounded-md object-cover"
-          />
+          <span aria-hidden className="grid size-7 place-items-center rounded-md bg-molten text-xs font-semibold text-ink">
+            {user.name.slice(0, 1).toUpperCase()}
+          </span>
           <div className="hidden text-left sm:block">
             <div className="text-xs font-medium leading-tight text-fg">
               {user.name}
             </div>
             <div className="text-[11px] leading-tight text-fg-subtle">
-              @{user.githubLogin}
+              {user.email}
             </div>
           </div>
         </div>

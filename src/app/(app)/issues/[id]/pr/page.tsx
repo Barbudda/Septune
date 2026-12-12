@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { PrPreview } from "@/components/app/pr-preview";
 import { getIssue, getPullRequestForIssue, getRepository } from "@/lib/data";
 import { buildPrFromIssue } from "@/lib/data/pr-builder";
+import { getPrCapability } from "@/lib/github/status";
 
 export async function generateMetadata({
   params,
@@ -31,7 +32,7 @@ export default async function IssuePrPreviewPage({
 
   // No generated fix yet → nothing to preview; back to the issue.
   if (!issue.suggestedFix.diff.trim()) {
-    redirect(`/issues/${issue.id}?notice=generate-fix-first`);
+    redirect(`/issues/${issue.id}`);
   }
 
   // Already created → show the real PR instead of a stale preview.
@@ -40,20 +41,25 @@ export default async function IssuePrPreviewPage({
 
   const repo = await getRepository(issue.repoId);
   const pr = buildPrFromIssue(issue, repo, `preview_${issue.id}`);
+  const live = (await getPrCapability(repo)).kind === "live";
 
   return (
     <>
       <PageHeader
         breadcrumbs={[
-          { label: "Repositories", href: "/repositories" },
+          { label: "Sites", href: "/repositories" },
           repo
             ? { label: repo.name, href: `/repositories/${repo.id}` }
-            : { label: "Repository" },
+            : { label: "Site" },
           { label: "Issue", href: `/issues/${issue.id}` },
           { label: "PR preview" },
         ]}
         title={pr.title}
-        description="Simulated pull request. Review the diff; nothing is sent to GitHub."
+        description={
+          live
+            ? "Review the diff. Opening it creates a branch and a pull request on GitHub."
+            : "Simulated pull request. Review the diff; nothing is sent to GitHub."
+        }
       />
       <PrPreview pr={pr} repo={repo} issueId={issue.id} />
     </>

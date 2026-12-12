@@ -46,26 +46,6 @@ export default async function DashboardPage() {
         }
       />
 
-      {/* Discoverable: the Septune agent in your editor (no repo needed). */}
-      <div className="mb-6 flex flex-col gap-3 rounded-xl border border-molten/25 bg-molten/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg border border-molten/30 bg-molten/[0.08]">
-            <Terminal className="size-4 text-molten-bright" />
-          </span>
-          <div>
-            <p className="text-sm font-medium text-fg">
-              Prefer to work in your editor?
-            </p>
-            <p className="text-[13px] text-fg-muted">
-              Connect the Septune agent to Claude Code, Cursor or VS Code. It
-              audits your dev server and fixes issues in your repo. No setup, no
-              GitHub App needed.
-            </p>
-          </div>
-        </div>
-        <UseInEditorButton className="shrink-0" />
-      </div>
-
       {empty ? (
         <Card className="overflow-hidden">
           <div className="relative p-8 md:p-12">
@@ -75,17 +55,16 @@ export default async function DashboardPage() {
                 <GithubIcon className="size-6 text-fg" />
               </span>
               <h2 className="mt-5 text-2xl font-semibold tracking-tight text-fg">
-                Connect your first repository
+                Add your first site
               </h2>
               <p className="mt-2 text-fg-muted">
-                Add a repository name and its production URL, then run your first
-                audit. You&apos;ll see scores, prioritized issues and the fixes
+                Enter its address and run the first audit. No repository or setup needed. You&apos;ll see scores, prioritized issues and the fixes
                 Septune prepares, right here.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="/repositories" size="md">
                   <Plus className="size-4" />
-                  Connect a repository
+                  Add a site
                 </Button>
                 <Button href="/#how-it-works" variant="secondary" size="md">
                   How it works
@@ -108,7 +87,7 @@ export default async function DashboardPage() {
             <StatCard
               label="Open issues"
               value={stats.openIssues}
-              hint={`Across ${stats.repositories} repositories`}
+              hint={`Across ${stats.repositories} site${stats.repositories === 1 ? "" : "s"}`}
               icon={<AlertCircle className="size-4" />}
             />
             <StatCard
@@ -172,7 +151,7 @@ export default async function DashboardPage() {
           {/* Repositories */}
           <div className="mt-10">
             <SectionHeading
-              title="Repositories"
+              title="Sites"
               description="Connected repos and their latest scores."
               action={
                 <Link
@@ -194,8 +173,30 @@ export default async function DashboardPage() {
       )}
 
       {/* Brain — Septune's semantic memory */}
-      <div className="mt-6">
-        <BrainCard />
+      {!empty && (
+        <div className="mt-6">
+          <BrainCard />
+        </div>
+      )}
+
+      {/* Discoverable: the Septune agent in your editor (no repo needed). */}
+      <div className="mt-6 flex flex-col gap-3 rounded-xl border border-molten/25 bg-molten/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg border border-molten/30 bg-molten/[0.08]">
+            <Terminal className="size-4 text-molten-bright" />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-fg">
+              Prefer to work in your editor?
+            </p>
+            <p className="text-[13px] text-fg-muted">
+              Connect the Septune agent to Claude Code, Cursor or VS Code. It
+              audits your dev server and fixes issues in your repo. No setup, no
+              GitHub App needed.
+            </p>
+          </div>
+        </div>
+        <UseInEditorButton className="shrink-0" />
       </div>
     </>
   );

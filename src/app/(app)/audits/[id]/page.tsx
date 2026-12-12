@@ -24,6 +24,7 @@ import {
   getIssuesForAudit,
 } from "@/lib/data";
 import { hasDeterministicFix } from "@/lib/audit/deterministic-fix";
+import { getPrCapability } from "@/lib/github/status";
 import { formatDate } from "@/lib/utils";
 
 // The "Run audit" server action fires from this page; give it headroom for a
@@ -78,10 +79,10 @@ export default async function AuditDetailPage({
     <>
       <PageHeader
         breadcrumbs={[
-          { label: "Repositories", href: "/repositories" },
+          { label: "Sites", href: "/repositories" },
           repo
             ? { label: repo.name, href: `/repositories/${repo.id}` }
-            : { label: "Repository" },
+            : { label: "Site" },
           { label: "Audit" },
         ]}
         title={`Audit · ${formatDate(audit.createdAt)}`}
@@ -185,7 +186,7 @@ export default async function AuditDetailPage({
       {/* Apply fixes — instinctive, with a change report */}
       {fixable.length > 0 && (
         <div className="mt-6">
-          <FixApplyPanel fixable={fixable} />
+          <FixApplyPanel fixable={fixable} githubLive={(await getPrCapability(repo)).kind === "live"} />
         </div>
       )}
 

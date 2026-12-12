@@ -15,7 +15,7 @@ export function RepoCard({ repo }: { repo: Repository }) {
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-fg-subtle">
               <GithubIcon className="size-4" />
-              <span className="truncate text-xs">{repo.owner}/</span>
+              {repo.owner && <span className="truncate text-xs">{repo.owner}/</span>}
             </div>
             <h3 className="mt-0.5 flex items-center gap-1.5 truncate text-base font-semibold text-fg">
               {repo.name}
@@ -30,7 +30,7 @@ export function RepoCard({ repo }: { repo: Repository }) {
               </span>
             </div>
           </div>
-          <ScoreRing score={repo.score} size={64} stroke={6} showGrade={false} />
+          {repo.lastAuditAt && <ScoreRing score={repo.score} size={64} stroke={6} showGrade={false} />}
         </div>
 
         <div className="mt-5 grid grid-cols-3 gap-2 border-t border-border pt-4 text-sm">

@@ -6,6 +6,8 @@ import { StatCard } from "@/components/app/stat-card";
 import { EmptyState } from "@/components/ui/misc";
 import { GitPullRequest, GitMerge, FileEdit } from "lucide-react";
 import { getPullRequests, getRepositories } from "@/lib/data";
+import { githubAppConfigured } from "@/lib/github/app";
+import { getUserInstallations } from "@/lib/github/status";
 
 export const metadata: Metadata = { title: "Pull requests" };
 
@@ -19,6 +21,7 @@ export default async function PullRequestsPage() {
     (a, b) => +new Date(b.createdAt) - +new Date(a.createdAt),
   );
   const open = prs.filter((p) => p.status === "open" || p.status === "draft").length;
+  const connected = githubAppConfigured() && (await getUserInstallations()).length > 0;
   const merged = prs.filter((p) => p.status === "merged").length;
   const simulated = prs.filter((p) => p.status === "simulated").length;
 
@@ -26,9 +29,15 @@ export default async function PullRequestsPage() {
     <>
       <PageHeader
         title="Pull requests"
-        description="Fix previews Septune has generated across your workspace. None is open on GitHub."
+        description={
+          connected
+            ? "Pull requests Septune opened on GitHub, and the previews it saved for repositories that aren't connected."
+            : "Fix previews Septune has generated across your workspace. None is open on GitHub."
+        }
       />
-      <PrPreviewNotice />
+      {!connected && (
+        <PrPreviewNotice capability={{ kind: "preview", reason: githubAppConfigured() ? "not-connected" : "not-configured" }} />
+      )}
 
       {prs.length === 0 ? (
         <EmptyState

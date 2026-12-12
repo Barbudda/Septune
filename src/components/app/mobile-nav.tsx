@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/dashboard", label: "Home", icon: LayoutDashboard },
-  { href: "/repositories", label: "Repos", icon: FolderGit2 },
+  { href: "/repositories", label: "Sites", icon: FolderGit2 },
   { href: "/monitoring", label: "Watch", icon: Activity },
   { href: "/pull-requests", label: "PRs", icon: GitPullRequest },
   { href: "/settings", label: "Settings", icon: Settings },
@@ -24,7 +24,7 @@ const NAV = [
 export function MobileNav() {
   const pathname = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-bg/90 backdrop-blur-xl lg:hidden">
+    <nav data-tabbar className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-bg/90 backdrop-blur-xl lg:hidden">
       {NAV.map((item) => {
         const active =
           pathname === item.href || pathname.startsWith(item.href + "/");

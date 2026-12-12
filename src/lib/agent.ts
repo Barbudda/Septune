@@ -3,7 +3,9 @@ import type { AgentMode } from "@/types";
 /**
  * The modification-autonomy spectrum, ordered from least to most invasive.
  * The UI renders this ladder so a user can choose exactly how far Septune
- * is allowed to go on their site — from plain advice to full root autonomy.
+ * is allowed to go on their site. Nothing here runs on its own: at every level
+ * a pull request starts from a click, and the level decides whether it opens as
+ * a draft or ready for review.
  */
 export interface AutonomyLevel {
   id: AgentMode;
@@ -44,27 +46,27 @@ export const AUTONOMY_LEVELS: AutonomyLevel[] = [
     label: "Draft PRs",
     short: "Draft pull requests",
     description:
-      "Prepares a draft pull request in Septune for each fix, for you to review and apply. Pushing to GitHub comes with the GitHub App, on the roadmap.",
+      "Prepares a draft pull request for each fix. On a repository connected through the GitHub App it is opened on GitHub, on a new branch; otherwise it stays a preview in Septune.",
     writes: true,
     risk: "low",
   },
   {
     id: "auto_low_risk",
     step: 4,
-    label: "Auto · low-risk",
-    short: "Auto-ready PRs",
+    label: "Ready when low-risk",
+    short: "Ready PRs for safe fixes",
     description:
-      "Prepares ready pull requests for low-risk fixes and drafts for the rest, in Septune. Pushing to GitHub comes with the GitHub App.",
+      "The pull request you open is ready for review when the fix is low-risk, and a draft otherwise. Same rule for GitHub and previews.",
     writes: true,
     risk: "medium",
   },
   {
     id: "autopilot",
     step: 5,
-    label: "Autopilot",
-    short: "Root · full autonomy",
+    label: "Always ready",
+    short: "Ready PRs for every fix",
     description:
-      "Prepares fixes across every category and path as soon as they're found. Pushing to GitHub comes with the GitHub App.",
+      "Every pull request you open is ready for review, whatever the risk. Septune still never merges and never writes to your default branch.",
     writes: true,
     risk: "high",
   },

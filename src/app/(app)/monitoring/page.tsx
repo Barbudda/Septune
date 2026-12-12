@@ -20,12 +20,12 @@ export default async function MonitoringPage() {
   const notices: string[] = [];
   if (!o.available) notices.push("Monitoring needs the database: set the Supabase environment variables.");
   if (o.migrationMissing) {
-    notices.push("This database doesn't have the monitoring tables yet: run supabase/migrations/0004_monitoring.sql in the Supabase SQL editor, then reload.");
+    notices.push("Monitoring isn't available right now. Audits work as usual.");
   }
   if (o.available && !o.scheduled) {
-    notices.push("Scheduled checks aren't active on this deployment (CRON_SECRET and SUPABASE_SECRET_KEY). Check now works in the meantime.");
+    notices.push("Scheduled checks are paused right now. Check now works in the meantime.");
   }
-  if (o.available && !o.emailConfigured) notices.push("Email alerts need RESEND_API_KEY. Slack, Discord and webhook alerts work without it.");
+  if (o.available && !o.emailConfigured) notices.push("Email alerts aren't available right now. Check results still show on this page.");
 
   return (
     <>
@@ -62,7 +62,7 @@ export default async function MonitoringPage() {
         <EmptyState
           icon={<Activity className="size-7" />}
           title="Add a site to monitor"
-          description="Connect a repository with its production URL, then turn monitoring on: the first check runs straight away."
+          description="Add a site, then turn monitoring on: the first check runs straight away."
           action={
             <Button href="/repositories" variant="primary" size="sm">
               Add a site

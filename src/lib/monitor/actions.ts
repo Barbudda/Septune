@@ -83,7 +83,7 @@ export async function saveMonitor(input: MonitorSettingsInput): Promise<Result> 
   );
   if (error) {
     console.error("[saveMonitor]", error.message);
-    return { ok: false, error: "Couldn't save the monitor. Has the 0004 migration been run?" };
+    return { ok: false, error: "Couldn't save the monitor. Please try again in a minute." };
   }
   revalidatePath("/monitoring");
   return { ok: true };
@@ -103,7 +103,7 @@ export async function runMonitorNow(repoId: string): Promise<Result & { summary?
     .select("repo_id, user_id, enabled, frequency, alert_email, webhook_url, min_level, last_check_at, last_level, last_snapshot")
     .eq("repo_id", repo.id)
     .maybeSingle();
-  if (readErr) return { ok: false, error: "Monitoring isn't set up on this database yet (run migration 0004)." };
+  if (readErr) return { ok: false, error: "Monitoring isn't available right now. Please try again later." };
 
   let monitor = existing as MonitorRow | null;
   if (monitor?.last_check_at && Date.now() - new Date(monitor.last_check_at).getTime() < 3 * 60_000) {
@@ -136,7 +136,7 @@ export async function runMonitorNow(repoId: string): Promise<Result & { summary?
   // Check results (history, last snapshot, next date) are server-managed
   // since migration 0005: users can't write them, so the check does.
   const admin = createAdminClient();
-  if (!admin) return { ok: false, error: "Checks need SUPABASE_SECRET_KEY on the server (see DEPLOY.md, section 5)." };
+  if (!admin) return { ok: false, error: "Checks aren't available right now. Please try again later." };
   const res = await processMonitor(
     admin,
     monitor,

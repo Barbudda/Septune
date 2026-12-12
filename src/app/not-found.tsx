@@ -3,7 +3,7 @@ import { Logo } from "@/components/brand/logo";
 
 export default function NotFound() {
   return (
-    <div className="relative grid min-h-screen place-items-center overflow-hidden px-6">
+    <div className="forge-ui relative grid min-h-screen place-items-center overflow-hidden px-6">
       <div className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(50%_50%_at_50%_40%,#000,transparent)]" />
       <div className="absolute inset-x-0 top-0 h-96 spotlight" />
       <div className="relative text-center">

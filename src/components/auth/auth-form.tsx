@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { Logo } from "@/components/brand/logo";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { sanitizeNext } from "@/lib/safe-next";
 
 function destination(): string {
@@ -17,6 +18,8 @@ function friendlyAuthError(message: string): string {
   const m = message.toLowerCase();
   if (m.includes("invalid login credentials"))
     return "That email and password don't match.";
+  if (m.includes("user is banned"))
+    return `This account is suspended. Write to ${CONTACT_EMAIL} if you think it's a mistake.`;
   if (m.includes("already registered"))
     return "An account with this email already exists. Sign in instead.";
   if (m.includes("rate limit"))
@@ -26,7 +29,7 @@ function friendlyAuthError(message: string): string {
   // The browser couldn't reach Supabase at all (Chrome, Firefox and Safari
   // word it differently). Nothing the visitor typed is wrong, so say so.
   if (/failed to fetch|fetch failed|networkerror|load failed|network request failed/.test(m))
-    return "We can't reach the sign-in service right now. Please try again in a few minutes; if it keeps failing, write to hugopoene74@gmail.com.";
+    return "We can't reach the sign-in service right now. Please try again in a few minutes; if it keeps failing, write to " + CONTACT_EMAIL + ".";
   return message;
 }
 

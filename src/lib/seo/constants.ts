@@ -78,7 +78,7 @@ export const FRAMEWORK_META: Record<
   Framework,
   { label: string; color: string }
 > = {
-  nextjs: { label: "Next.js", color: "#ffffff" },
+  nextjs: { label: "Next.js", color: "var(--color-fg)" },
   nuxt: { label: "Nuxt", color: "#42e89f" },
   astro: { label: "Astro", color: "#ff7b54" },
   sveltekit: { label: "SvelteKit", color: "#ff5722" },

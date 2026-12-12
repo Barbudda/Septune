@@ -81,9 +81,8 @@ export function RepoAutonomyControl({
           <div className="mt-4 flex items-start gap-2 rounded-lg border border-danger/30 bg-danger/[0.06] p-4 text-xs text-fg-muted">
             <ShieldAlert className="mt-0.5 size-4 shrink-0 text-danger" />
             <span>
-              Autopilot lets Septune act across every category and path at the
-              root. Even here, changes still arrive as pull requests you can
-              review. Septune never force-pushes to your default branch.
+              At this level even the riskier fixes open as ready pull requests.
+              Read the diff before you merge: nothing marks it as a draft.
             </span>
           </div>
         )}

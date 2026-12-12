@@ -47,6 +47,7 @@ export default async function SharedReportPage({ params }: Props) {
   })).filter((g) => g.items.length > 0);
 
   return (
+    <div className="forge-ui min-h-screen">
     <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-14">
       <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
@@ -129,5 +130,6 @@ export default async function SharedReportPage({ params }: Props) {
         </Link>
       </footer>
     </main>
+    </div>
   );
 }

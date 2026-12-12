@@ -117,7 +117,7 @@ export function MonitorCard({
               <ExternalLink className="size-3" />
             </a>
           ) : (
-            <p className="mt-1 text-xs text-fg-subtle">No production URL: add one on the repository page to monitor it.</p>
+            <p className="mt-1 text-xs text-fg-subtle">No production URL: add one on the site page to monitor it.</p>
           )}
         </div>
         <Button variant="secondary" size="sm" onClick={checkNow} disabled={pending || disabled || !hasUrl}>

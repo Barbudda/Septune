@@ -9,44 +9,6 @@ import { CATEGORY_META } from "@/lib/seo/constants";
 import { AutonomyLevelPicker } from "./autonomy-level-picker";
 import { cn } from "@/lib/utils";
 
-function Toggle({
-  checked,
-  onChange,
-  label,
-  desc,
-}: {
-  checked: boolean;
-  onChange: (v: boolean) => void;
-  label: string;
-  desc?: string;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-4 py-3">
-      <div>
-        <div className="text-sm font-medium text-fg">{label}</div>
-        {desc && <div className="text-xs text-fg-subtle">{desc}</div>}
-      </div>
-      <button
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className={cn(
-          "inline-flex h-6 w-11 shrink-0 items-center rounded-full px-0.5 transition-colors",
-          checked ? "bg-molten" : "bg-border",
-        )}
-      >
-        <span
-          className={cn(
-            "size-5 rounded-full bg-white shadow-sm transition-transform",
-            checked ? "translate-x-5" : "translate-x-0",
-          )}
-        />
-      </button>
-    </div>
-  );
-}
-
 export function SettingsForm({ initial }: { initial: AgentSettings }) {
   const [settings, setSettings] = useState<AgentSettings>(initial);
   // Raw textarea text for excluded paths — kept verbatim so the user can press
@@ -105,7 +67,7 @@ export function SettingsForm({ initial }: { initial: AgentSettings }) {
           <CardTitle>Modification level</CardTitle>
           <CardDescription>
             Choose how far Septune may go by default, from plain advice to
-            full root autonomy. Each repository can override this.
+            ready pull requests. Each site can override this.
           </CardDescription>
         </CardHeader>
         <div className="px-5 pb-5">
@@ -119,22 +81,16 @@ export function SettingsForm({ initial }: { initial: AgentSettings }) {
       {/* Limits */}
       <Card>
         <CardHeader>
-          <CardTitle>Limits & cadence</CardTitle>
+          <CardTitle>Limits</CardTitle>
         </CardHeader>
         <div className="divide-y divide-border px-5 pb-2">
-          <Toggle
-            label="Weekly audit"
-            desc="Automatically re-audit connected repos every week."
-            checked={settings.weeklyAudit}
-            onChange={(v) => update("weeklyAudit", v)}
-          />
           <div className="flex items-center justify-between gap-4 py-4">
             <div>
               <div className="text-sm font-medium text-fg">
                 Max PRs per week
               </div>
               <div className="text-xs text-fg-subtle">
-                A safety cap on automated pull requests.
+                Past this number, opening another one is refused until the week rolls over.
               </div>
             </div>
             <div className="flex items-center gap-3">
