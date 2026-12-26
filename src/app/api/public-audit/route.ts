@@ -12,7 +12,7 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 /**
- * The free, no-signup audit behind /audit — Septune's lead magnet.
+ * The free, no-signup audit behind /audit — gratuit comme le reste.
  *
  * Deliberately BOUNDED so a public endpoint can't become a cost or an abuse
  * vector: 3 pages max, a 15s crawl budget, tightly capped resource probing,

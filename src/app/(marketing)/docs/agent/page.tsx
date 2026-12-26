@@ -94,7 +94,7 @@ export default function AgentDocsPage() {
           <p>
             It needs Node.js 18 or later. The{" "}
             <a
-              href="https://github.com/Barbudda/rankforge-cli#2-in-your-ai-editor-the-agent"
+              href="https://github.com/Barbudda/septune#2-in-your-ai-editor-the-agent"
               className="text-ultramarine underline decoration-ultramarine/40 underline-offset-[5px] transition-colors hover:decoration-ultramarine"
             >
               README

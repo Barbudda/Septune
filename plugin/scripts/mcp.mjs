@@ -7,7 +7,7 @@
 import { spawn } from "node:child_process";
 
 const win = process.platform === "win32";
-const child = spawn(win ? "npx.cmd" : "npx", ["-y", "septune@{{VERSION}}", "mcp"], {
+const child = spawn(win ? "npx.cmd" : "npx", ["-y", "septune@0.3.0", "mcp"], {
   stdio: "inherit",
   // Node refuses to spawn .cmd files without a shell; the arguments are
   // constants, so there is nothing to inject.

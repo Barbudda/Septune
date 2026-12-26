@@ -68,14 +68,11 @@ export default function DocsPage() {
             <Link href="/audit" className={LINK}>
               free audit
             </Link>
-            , then add the pull-request check and monitoring. Issues are scored by impact, effort and risk; each one
+            , then add the pull-request check and the scheduled production watch. Issues are scored by impact, effort and risk; each one
             lists the affected URLs and the files most likely behind it. For {FIXABLE_RULE_IDS.length} of the checks
             Septune also writes the patch, and the page shows it for each framework. Septune never writes to your
-            repository. Page limits by place are in{" "}
-            <Link href="/pricing#limits" className={LINK}>
-              the table on the pricing page
-            </Link>
-            . You can also{" "}
+            repository. The CLI audits up to 500 pages; the free web
+            audit reads 3. You can also{" "}
             <Link href="/docs/agent" className={LINK}>
               use the Septune agent directly in your editor
             </Link>{" "}

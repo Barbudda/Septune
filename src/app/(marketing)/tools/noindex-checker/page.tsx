@@ -99,7 +99,7 @@ export default function NoindexCheckerPage() {
           <div className="panel mt-14 p-7 md:p-12">
             <p className="max-w-3xl text-[17px] leading-relaxed text-fg-muted">
               This checker looks at one page, once. Septune checks every page of a pull request&apos;s preview against
-              production and fails the check when a page would turn noindex, then watches the live site every day. To
+              production and fails the check when a page would turn noindex. A scheduled GitHub Action can then keep watching the live site. To
               build the same gate yourself, see{" "}
               <Link href="/guides/seo-checks-in-ci" className={TEXT_LINK}>
                 SEO checks in CI

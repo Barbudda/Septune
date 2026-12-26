@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { legalNoticeReady } from "@/lib/legal";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { REPO_URL } from "@/lib/config";
 
 export { CONTACT_EMAIL };
 
@@ -11,9 +12,8 @@ const COLUMNS = [
     links: [
       { href: "/#report", label: "Example report" },
       { href: "/#how-it-works", label: "How it works" },
-      { href: "/pricing", label: "Pricing" },
+      { href: REPO_URL, label: "Source on GitHub" },
       { href: "/#security", label: "Security" },
-      { href: "/login", label: "Sign in" },
     ],
   },
   {

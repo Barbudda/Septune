@@ -1,11 +1,8 @@
 /**
- * Runtime configuration. The whole product runs in "mock" mode by
- * default — every service has a realistic mock implementation, so the
- * app is fully functional with zero external credentials. Flip
- * RANKFORGE_MODE=live (and provide the env vars) to wire real adapters.
+ * Configuration du site. Septune est gratuit et sans compte : plus de mode
+ * « live », plus de clé d'API, il ne reste que l'origine du site et l'adresse
+ * du dépôt public.
  */
-
-export type RuntimeMode = "mock" | "live";
 
 /**
  * Resolve and normalize the absolute site origin. `new URL(...).origin`
@@ -45,20 +42,15 @@ function resolveAppUrl(): string {
 }
 
 export const config = {
-  mode: (process.env.RANKFORGE_MODE as RuntimeMode) ?? "mock",
   // Absolute site origin used for metadataBase, canonicals, sitemap, robots
   // and JSON-LD. Prefer the explicit env var; fall back to the Vercel
   // production host so absolute URLs are correct on deploy even if the var
   // is missing; finally localhost for dev. Never ship localhost to crawlers.
   appUrl: resolveAppUrl(),
-
-  llm: {
-    anthropicApiKey: process.env.ANTHROPIC_API_KEY,
-  },
 } as const;
 
-export const isLive = config.mode === "live";
-export const isMock = config.mode === "mock";
+/** Le dépôt public : CLI, Action, serveur MCP et ce site, sous licence MIT. */
+export const REPO_URL = "https://github.com/Barbudda/septune";
 
-// GitHub : les clés de l'App sont lues à l'appel par src/lib/github/app.ts, et sa
-// disponibilité ne dépend que de ces clés, pas de RANKFORGE_MODE.
+/** La recette de surveillance gratuite, dans le README du dépôt. */
+export const WATCH_URL = `${REPO_URL}#watch-production-for-free`;

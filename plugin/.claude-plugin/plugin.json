@@ -1,6 +1,6 @@
 {
   "name": "septune",
-  "version": "{{VERSION}}",
+  "version": "0.3.0",
   "description": "Technical SEO and AI-search readiness, measured: audit a site (localhost included), compare it with production before you ship, and fix what it finds. No AI in the measurements, no API key.",
   "author": { "name": "Barbudda" },
   "homepage": "https://github.com/Barbudda/septune",

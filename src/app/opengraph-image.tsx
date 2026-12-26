@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 // Branded 1200×630 social share card, generated at the edge. Next auto-emits
 // og:image (+ width/height/alt/type) and, because twitter.card is
-// summary_large_image, twitter:image too. Covers / and /pricing.
+// summary_large_image, twitter:image too. Covers /.
 // The site's sky, its lime mark and the hero's words (docs/DESIGN.md, ADR 0008).
 // NOTE: satori requires every element with >1 child to set display:flex, and
 // only renders glyphs present in its bundled font (latin) — keep text ASCII.

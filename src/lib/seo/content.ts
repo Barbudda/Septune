@@ -6,7 +6,6 @@
 import type { Framework } from "@/types";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
 import { FIXABLE_RULE_IDS } from "@/lib/audit/deterministic-fix";
-import { BILLING_OPEN } from "@/lib/pricing";
 import type { GuideSection } from "./guides";
 
 export type FrameworkPage = {
@@ -131,13 +130,13 @@ export function getFramework(slug: string): FrameworkPage | undefined {
 
 /**
  * FAQ content — single source for the visible FAQ sections, the FAQPage
- * JSON-LD, and the support chatbot's RAG corpus. Pure data: safe to import
+ * JSON-LD, et le corpus de documentation du serveur MCP. Pure data: safe to import
  * from server routes, pages and components alike.
  */
 export const FAQS = [
   {
     q: "Does Septune need access to my repository?",
-    a: "No. The CLI and the editor agent run on your machine, the GitHub Action runs in your own CI and uses the job's token only to comment on the pull request, and the hosted monitoring only fetches your public pages.",
+    a: "No. The CLI and the editor agent run on your machine, the GitHub Action runs in your own CI and uses the job's token only to comment on the pull request, and a scheduled production watch runs in your own repository and only fetches your public pages.",
   },
   {
     q: "Can Septune change my code or my main branch?",
@@ -161,39 +160,11 @@ export const FAQS = [
   },
   {
     q: "What does monitoring watch?",
-    a: "noindex, robots.txt, canonicals, pages that start failing or redirecting, the sitemap, the HTTPS certificate and the Core Web Vitals of real users. Each check is compared with the previous one, and you're alerted by email, Slack, Discord or webhook when something critical changes.",
+    a: "Run septune watch from a scheduled GitHub Action in your repository. It compares production with a saved baseline: noindex, robots.txt, canonicals, pages that start failing or redirecting, the sitemap and the HTTPS certificate, plus the Core Web Vitals of real users with your own free CrUX API key. A critical regression fails the workflow, and GitHub notifies you.",
   },
   {
     q: "How is Septune different from Screaming Frog or Ahrefs?",
-    a: "Crawlers and SEO suites audit what is already live. Septune runs its checks before a change ships, on localhost and on the preview of every pull request compared with production, then keeps watching production. It doesn't do backlinks, rankings or keyword data, which need a search index Septune doesn't have.",
-  },
-];
-
-/** Pricing-specific FAQ — rendered and marked up on /pricing only. */
-export const PRICING_FAQS = [
-  {
-    q: "What do I pay for, exactly?",
-    a: "For Septune watching your production sites on its own: a check every day, and an alert the moment a deploy makes a page noindex, blocks Google in robots.txt, breaks a canonical, takes a page down or lets the HTTPS certificate expire. Audits from the CLI and your editor are free and unlimited.",
-  },
-  {
-    q: "Is there a free plan?",
-    a: "Yes, and it isn't a trial: the CLI, the editor agent, the CI regression gate and white-label reports are free for good, plus monitoring of one site every week.",
-  },
-  {
-    q: "What happens when a site has more pages than my plan crawls?",
-    a: "The check covers the pages it can reach within the limit, linked pages first, and says the crawl stopped at the limit so a result is never presented as complete when it isn't.",
-  },
-  {
-    q: "Can I cancel anytime?",
-    a: BILLING_OPEN
-      ? "Yes. Plans are monthly with no lock-in: cancel from the billing portal and your plan runs until the end of the month you paid for. After a downgrade, your check history stays readable within the new plan's window (3 months on Free)."
-      : "Yes. Plans will be monthly with no lock-in. After a downgrade, your check history stays readable within the new plan's window (3 months on Free).",
-  },
-  {
-    q: "Is billing open?",
-    a: BILLING_OPEN
-      ? "Yes. Pro and Studio are paid monthly by card through Stripe, and Free stays free. Invoices and receipts are in the billing portal."
-      : "Not yet. Reserve Pro or Studio and we'll email you the day it opens; a reservation is only an email address, and nothing is charged before you check out. The free plan works today.",
+    a: "Crawlers and SEO suites audit what is already live. Septune runs its checks before a change ships, on localhost and on the preview of every pull request compared with production, and can keep watching production on a schedule. It doesn't do backlinks, rankings or keyword data, which need a search index Septune doesn't have.",
   },
 ];
 
@@ -201,6 +172,15 @@ export type ChangelogEntry = { date: string; title: string; notes: string[] };
 
 /** Newest first. Dates also drive sitemap lastModified for content routes. */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    date: "2026-12-26",
+    title: "Septune is now free and open source",
+    notes: [
+      "Everything is free under the MIT license, with no account and no paid plan.",
+      "The hosted app is gone. The CLI, the GitHub Action, the MCP server, the Claude Code plugin and the free audit on septune.dev stay.",
+      "Production monitoring moves to a scheduled GitHub Action in your own repository: it runs septune watch against a saved baseline and fails on a critical regression.",
+    ],
+  },
   {
     date: "2026-11-17",
     title: "Preview against production for AI crawlers, rendered parity, and clicks per finding",

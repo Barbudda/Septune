@@ -5,11 +5,12 @@ import Link from "next/link";
 import { Check, Copy, TriangleAlert, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ToolError, ToolLoading } from "@/components/marketing/tool-states";
+import { WATCH_URL } from "@/lib/config";
 
 /**
  * The free, no-signup audit form + its report. Posts to /api/public-audit
  * (bounded: 3 pages) and renders a scored, evidenced report inline, then
- * hands off to the three deeper paths: the free app, the CLI, the editor
+ * hands off to the three deeper paths: la surveillance programmée, la CLI, l'éditeur
  * agent. Every number shown is measured by the deterministic engine.
  */
 
@@ -168,7 +169,7 @@ export function PublicAudit() {
           </div>
         </form>
         <p className="mt-4 text-[14px] text-fg-muted">
-          No signup. Crawls 3 pages, measures everything, keeps nothing. Full crawl in the free app or the CLI.
+          No signup. Crawls 3 pages, measures everything, keeps nothing. Full crawls with the free CLI.
         </p>
       </div>
 
@@ -298,16 +299,16 @@ export function PublicAudit() {
               </div>
             )}
 
-            {/* Les trois suites : l'app (action principale), le terminal, l'éditeur */}
+            {/* Les trois suites : la surveillance (action principale), le terminal, l'éditeur */}
             <div className="panel grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
               <div className="flex flex-col items-start p-7 md:p-8">
-                <h3 className="text-[17px] font-semibold text-fg">The full audit, free</h3>
+                <h3 className="text-[17px] font-semibold text-fg">Watch production, free</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">
-                  Up to 24 pages, audit history, and every fix as a diff grouped by file.
+                  A scheduled GitHub Action audits your site every week and fails when it regresses.
                 </p>
-                <Link href="/signup" className="btn-lime mt-6">
-                  Create a free account
-                </Link>
+                <a href={WATCH_URL} className="btn-lime mt-6">
+                  Set up the weekly check
+                </a>
               </div>
               <div className="flex flex-col items-stretch p-7 md:p-8">
                 <h3 className="text-[17px] font-semibold text-fg">Unlimited, in your terminal</h3>

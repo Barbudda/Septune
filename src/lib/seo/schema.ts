@@ -3,15 +3,14 @@
  *
  * Septune is a technical-SEO product, so its own site ships best-in-class
  * structured data: a single @graph (Organization + WebSite + SoftwareApplication
- * with machine-readable pricing) rendered once on every public page, plus
+ * with a free offer) rendered once on every public page, plus
  * per-page helpers for FAQ and breadcrumbs.
  *
  * All absolute URLs come from the single hardened `config.appUrl` so they are
- * correct in production (never localhost). Currency mirrors the prices the UI
- * actually renders (EUR) — see src/components/marketing/pricing.tsx.
+ * correct in production (never localhost). L'offre unique est
+ * à 0 (voir softwareApplication).
  */
-import { config } from "@/lib/config";
-import { BILLING_OPEN, PRICING_TIERS } from "@/lib/pricing";
+import { config, REPO_URL } from "@/lib/config";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
 import { LEGAL } from "@/lib/legal";
 
@@ -24,7 +23,7 @@ const DESCRIPTION =
 // The profiles that are the same entity: the open-source CLI's repository
 // and its npm package (published as rankforge-cli, Septune's first name).
 // GitHub keeps redirecting the repository's old name after a rename.
-const SAME_AS = ["https://github.com/Barbudda/rankforge-cli", "https://www.npmjs.com/package/rankforge-cli"];
+const SAME_AS = [REPO_URL, "https://www.npmjs.com/package/septune"];
 
 const organization = {
   "@type": "Organization",
@@ -49,11 +48,6 @@ const website = {
   publisher: { "@id": `${APP_URL}/#organization` },
 };
 
-const pricedTiers = PRICING_TIERS.filter(
-  (t): t is typeof t & { priceMonthly: number } => t.priceMonthly !== null,
-);
-const prices = pricedTiers.map((t) => t.priceMonthly);
-
 const softwareApplication = {
   "@type": "SoftwareApplication",
   "@id": `${APP_URL}/#software`,
@@ -65,34 +59,19 @@ const softwareApplication = {
   publisher: { "@id": `${APP_URL}/#organization` },
   featureList: [
     `Deterministic technical-SEO audit: ${RULE_CATALOG.length} checks with evidence, no AI guessing`,
-    "Production monitoring with email, Slack, Discord and webhook alerts",
+    "Production monitoring from a scheduled GitHub Action, against a saved baseline",
     "Regression gate for pull requests: preview against production",
     "AI-search readiness (GEO): AI crawler access, llms.txt, citability",
-    "Core Web Vitals of real users (Chrome UX Report)",
+    "Core Web Vitals of real users (Chrome UX Report, with your own CrUX API key)",
     "Ready patches for mechanical fixes: robots.txt, sitemap, canonical, viewport, lang, JSON-LD, OpenGraph",
     "MCP server and Claude Code plugin for AI coding assistants",
-    "White-label HTML reports",
+    "Self-contained HTML reports",
+    "Free and open source under the MIT license",
   ],
-  // Until billing opens, the free plan is the only offer anyone can take: the
-  // paid prices are announced on /pricing, not sold, so they stay out of the
-  // markup (structured data must describe what exists).
-  offers: BILLING_OPEN
-    ? {
-        "@type": "AggregateOffer",
-        priceCurrency: PRICE_CURRENCY,
-        lowPrice: String(Math.min(...prices)),
-        highPrice: String(Math.max(...prices)),
-        offerCount: pricedTiers.length,
-        offers: pricedTiers.map((t) => ({
-          "@type": "Offer",
-          name: t.name,
-          price: String(t.priceMonthly),
-          priceCurrency: PRICE_CURRENCY,
-          url: `${APP_URL}/pricing`,
-          category: "subscription",
-        })),
-      }
-    : { "@type": "Offer", name: "Free", price: "0", priceCurrency: PRICE_CURRENCY, url: `${APP_URL}/pricing` },
+  // Gratuit et sans offre payante depuis le 2026-12-26.
+  offers: { "@type": "Offer", price: "0", priceCurrency: PRICE_CURRENCY },
+  isAccessibleForFree: true,
+  license: "https://opensource.org/licenses/MIT",
 };
 
 /** Site-wide entity graph — render once per public page (marketing layout). */

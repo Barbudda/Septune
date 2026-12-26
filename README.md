@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/septune?label=septune&color=34e0a1)](https://www.npmjs.com/package/septune) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![node](https://img.shields.io/badge/node-%E2%89%A518-green)](https://nodejs.org) [![MCP](https://img.shields.io/badge/MCP-server-708cff)](https://www.septune.dev/docs/agent)
 
-> **The CLI, the editor agent and the GitHub Action now live in their own public repo: [Barbudda/septune](https://github.com/Barbudda/septune)**, with the full guide. This repo is the hosted web app.
+> **Free and open source, for good.** No account, no paid plan, no telemetry. This repository holds everything: the audit engine, the CLI, the GitHub Action, the MCP server and the website at [www.septune.dev](https://www.septune.dev). The full CLI guide is in [cli/README.md](cli/README.md).
 
 **Deterministic technical-SEO audit for your site, from the terminal, your CI, or your editor, plus hosted monitoring that tells you when a deploy breaks SEO. No AI required, no API keys, no telemetry in the CLI.**
 
@@ -115,24 +115,58 @@ claude mcp add septune -- npx -y septune mcp
 Then: *"Use septune to audit http://localhost:3000 and fix what you find."*
 Setup for every client → [www.septune.dev/docs/agent](https://www.septune.dev/docs/agent)
 
-## The hosted app
+## Watch production for free
 
-[www.septune.dev](https://www.septune.dev) is the same engine with an account: audit history, a **change report grouped by file** with every diff, and **monitoring**: Septune checks your production site on a schedule, compares each check with the previous one, and alerts you by email, Slack, Discord or webhook when something critical changes. Free covers one site checked weekly; Pro (5 sites, daily) and Studio (25 sites) open soon and can be pre-ordered now. The hosted app audits public URLs; run the CLI to audit `localhost`.
+Your next deploy can still break production when nobody runs the CLI. A scheduled GitHub Action in your own repository does the watching: it audits production every week, compares it with a baseline you committed, and fails when something critical changes (pages that start failing, a new `noindex`, robots.txt blocking Google, the sitemap gone). GitHub then sends its usual "workflow failed" notification. Nothing runs on Septune's side, and nothing is paid.
+
+1. Save a baseline once, from your machine, and commit it:
+
+   ```bash
+   npx septune watch https://your-site.com --baseline .septune/baseline.json
+   git add .septune/baseline.json && git commit -m "SEO baseline"
+   ```
+
+2. Add the workflow:
+
+   ```yaml
+   # .github/workflows/seo-watch.yml
+   name: SEO watch
+   on:
+     schedule:
+       - cron: "0 7 * * 1"   # every Monday, 07:00 UTC
+     workflow_dispatch:
+   permissions:
+     contents: read
+   jobs:
+     watch:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - uses: actions/setup-node@v4
+           with:
+             node-version: 20
+         - run: npx --yes septune@0.3.0 watch https://your-site.com --baseline .septune/baseline.json --markdown "$GITHUB_STEP_SUMMARY" --no-color
+   ```
+
+When a change is intended, refresh the baseline: run the step-1 command again with `--update` and commit the file. `--fail-on new` fails on any new issue above low impact, not only the critical ones. Core Web Vitals of real users are included when the job has a `CRUX_API_KEY` secret (a free Google API key) and runs with `--vitals`.
+
+No install at all? [www.septune.dev/audit](https://www.septune.dev/audit) runs the engine on a few pages of any public URL, with no signup.
 
 ## Run it yourself
 
 ```bash
-git clone https://github.com/Barbudda/RankForge
-cd Septune && npm install
+git clone https://github.com/Barbudda/septune
+cd septune && npm install
 npm run cli:build && node cli/dist/index.js audit https://example.com   # the CLI
-npm run dev                                                               # the app on :3000
+npm run dev                                                               # the website on :3000
+npm test                                                                  # CLI end-to-end, engine and content tests
 ```
 
-The app works with zero configuration. Accounts need Supabase (see `.env.example`); monitoring also needs migration `0004_monitoring.sql`, `CRON_SECRET`, `SUPABASE_SECRET_KEY` and `RESEND_API_KEY`. AI-assisted fixes for judgment-heavy issues and a generative support chat are optional (Anthropic key, a local Ollama model, or nothing at all). See `DEPLOY.md` to host it. `npm test` runs the CLI end-to-end suite and the monitoring tests.
+Neither the CLI nor the website needs a key or a database. Fork it, run it in your CI, ship it inside your own tools: the MIT license allows all of it. `DEPLOY.md` explains how to host your own copy of the website for free.
 
 ## How it's built
 
-A single Next.js 16 / TypeScript app. The audit engine is plain TypeScript with no framework coupling. The CLI bundles it straight from `src/lib/audit`, so the terminal, the app and the editor agent can never drift apart.
+One repository, one engine. The audit engine is plain TypeScript with no framework coupling. The CLI bundles it straight from `src/lib/audit`, so the terminal, the website and the editor agent can never drift apart. The website is a Next.js / TypeScript app.
 
 | | |
 |---|---|
@@ -144,7 +178,6 @@ A single Next.js 16 / TypeScript app. The audit engine is plain TypeScript with 
 | `src/lib/audit/resource-probe.ts` | real image weights, link statuses, redirect chains |
 | `src/lib/audit/content-intel.ts` | TF-IDF topics, readability, near-duplicates |
 | `src/lib/audit/deterministic-fix.ts` | framework-idiomatic patch templates |
-| `src/lib/monitor/` · `src/app/api/cron/monitor` | scheduled checks, alerts, history |
 | `src/app/api/mcp/route.ts` | the hosted MCP server (stateless, zero deps) |
 | `cli/` | the terminal CLI |
 
@@ -152,7 +185,7 @@ A single Next.js 16 / TypeScript app. The audit engine is plain TypeScript with 
 
 - Septune never promises search rankings. It fixes the technical layer your repository controls, which is the part that's checkable.
 - Green in reports means *measured*. A finding always cites evidence from the page.
-- It's an early project by one person. Issues and PRs are welcome.
+- It's a project by one person, given away. Issues and pull requests are welcome; there is no support contract behind it.
 
 ## License
 

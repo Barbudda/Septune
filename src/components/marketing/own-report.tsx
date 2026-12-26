@@ -1,3 +1,4 @@
+// À re-mesurer après la mise en ligne de la version gratuite : ces pages n'existent plus.
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 

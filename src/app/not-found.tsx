@@ -21,10 +21,10 @@ export default function NotFound() {
             Back home
           </Link>
           <Link
-            href="/dashboard"
+            href="/audit"
             className="inline-flex h-10 items-center rounded-md border border-border px-5 text-sm font-medium text-fg transition-colors hover:border-molten/50"
           >
-            Go to dashboard
+            Free audit
           </Link>
         </div>
       </div>

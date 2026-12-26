@@ -19,7 +19,7 @@ description: Before shipping, compare the local or preview version of the site w
 4. **Offer the CI gate** so this runs on every pull request:
 
    ```yaml
-   - uses: Barbudda/septune@v{{VERSION}}
+   - uses: Barbudda/septune@v0.3.0
      with:
        url: ${{ steps.deploy.outputs.preview-url }}
        baseline-url: https://your-site.com

@@ -2,7 +2,6 @@ import { config } from "@/lib/config";
 import { FRAMEWORK_PAGES } from "@/lib/seo/content";
 import { HUBS, topicPath, topicsIn, type TopicHub } from "@/lib/seo/topics";
 import { VS_PAGES, vsPath } from "@/lib/seo/vs";
-import { BILLING_OPEN, PRICING_TIERS } from "@/lib/pricing";
 
 /**
  * Septune's own /llms.txt (llmstxt.org): the product checks other sites
@@ -14,16 +13,14 @@ export const dynamic = "force-static";
 
 export function GET() {
   const u = (path: string) => `${config.appUrl}${path}`;
-  const plans = PRICING_TIERS.map((t) => `${t.name} €${t.priceMonthly}/month`).join(", ");
   const lines = [
     "# Septune",
     "",
-    "> Technical SEO checks for every deploy. Septune reads a site the way Googlebot does and checks it where SEO breaks: in the editor (open-source CLI and Claude Code plugin), on every pull request (a GitHub Action that compares the preview with production and comments the result) and in production (scheduled monitoring with alerts). Deterministic measurements, no ranking promises.",
+    "> Technical SEO checks for every deploy. Septune reads a site the way Googlebot does and checks it where SEO breaks: in the editor (open-source CLI and Claude Code plugin), on every pull request (a GitHub Action that compares the preview with production and comments the result) and in production (a scheduled GitHub Action that compares each run with a saved baseline). Free and open source under the MIT license, no account. Deterministic measurements, no ranking promises.",
     "",
     "## Product",
     "",
     `- [Home](${u("/")}): what Septune checks, at which checkpoint, and how fixes reach your code.`,
-    `- [Pricing](${u("/pricing")}): ${plans}. ${BILLING_OPEN ? "Paid monthly through Stripe." : "Payments open soon: Pro and Studio can be reserved."}`,
     `- [Free SEO audit](${u("/audit")}): audit a few pages of any public site, no signup.`,
     `- [Noindex checker](${u("/tools/noindex-checker")}): whether Google can index one URL, and what blocks it.`,
     `- [llms.txt generator](${u("/tools/llms-txt-generator")}): an llms.txt built from a site's real pages, and a check of the current one.`,
@@ -52,7 +49,7 @@ export function GET() {
     "",
     "## Open source",
     "",
-    "- [septune on GitHub](https://github.com/Barbudda/rankforge-cli): the CLI, the GitHub Action, the MCP server and the Claude Code plugin, MIT-licensed.",
+    "- [septune on GitHub](https://github.com/Barbudda/septune): the CLI, the GitHub Action, the MCP server and the Claude Code plugin, MIT-licensed.",
     "- [septune on npm](https://www.npmjs.com/package/septune): `npx septune audit <url>`.",
     "",
   ];

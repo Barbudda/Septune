@@ -1,5 +1,4 @@
 import { FIGURE, GALAXY_TILT, SITE_TIERS, TREE_PAGES, crawlOrder } from "./structures";
-import { PRICING_TIERS } from "@/lib/pricing";
 
 /** The homepage steps that have a figure, in page order. */
 export const STEPS = ["hero", "read", "catch", "fix", "watch"] as const;
@@ -33,7 +32,7 @@ export const SCENES: Record<Step, Scene> = {
   catch: { sid: FIGURE.gate, story: 3.2, state: (s) => s, rotY: 0.16, rotX: 0.03 },
   // The noindex line slides out of the file, the file closes up.
   fix: { sid: FIGURE.code, story: 3.4, state: (s) => s, rotY: -0.14, rotX: 0.04 },
-  // The free site lit, the others waiting; pointing at Pro or Studio lights 5 or 25.
+  // Figure des sites : le premier allumé, les autres en attente.
   watch: { sid: FIGURE.sites, story: 0, state: (_s, tier) => SITE_TIERS[tier] ?? SITE_TIERS[0]!, rotY: 0.2, rotX: -0.12 },
 };
 
@@ -52,12 +51,8 @@ export const READOUTS: Partial<Record<Step, (s: number, tier: number) => string>
   },
   catch: (s) => (s < 0.55 ? "comparing the preview with production" : "1 critical change: /pricing became noindex"),
   fix: (s) => (s < 0.45 ? "finding: /pricing is set to noindex" : "/pricing can be indexed again"),
-  watch: (_s, t) => {
-    const tier = PRICING_TIERS[t] ?? PRICING_TIERS[0];
-    if (!tier) return "";
-    const { sites, frequency } = tier.limits;
-    return `${tier.name}: ${sites} ${sites === 1 ? "site" : "sites"}, checked ${frequency}`;
-  },
+  // Plus d'offres : la surveillance est une Action programmée dans le dépôt de l'utilisateur.
+  watch: (s) => (s < 0.5 ? "a scheduled GitHub Action audits production" : "compared with last week's baseline"),
 };
 
 export const finalReadout = (step: Step) => READOUTS[step]?.(1, 0) ?? "";

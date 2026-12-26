@@ -1,28 +1,8 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-/**
- * Slim mid-page conversion row — catches readers right after the
- * pull-request payoff, and gives mobile (where the nav CTA is hidden) a
- * reachable CTA before the pricing section.
- */
-export function MidCta() {
-  return (
-    <section className="relative py-4">
-      <div className="container-rf flex flex-wrap items-center gap-4">
-        <Link href="/signup" className="btn-lime h-12 gap-2 px-6">
-          Start free
-          <ArrowRight className="size-4" />
-        </Link>
-        <p className="text-sm text-fg-subtle">One site watched for free. No credit card.</p>
-      </div>
-    </section>
-  );
-}
+import { REPO_URL } from "@/lib/config";
 
 /*
- * Le dernier appel de /pricing : le même panneau que celui de l'accueil
- * (.cta-panel sur le ciel du hero), même champ d'URL, même bouton lime.
+ * Le dernier appel des pages de contenu : le même panneau que celui de
+ * l'accueil (.cta-panel sur le ciel du hero), même champ d'URL, même bouton.
  */
 export function FinalCta() {
   return (
@@ -55,11 +35,11 @@ export function FinalCta() {
                 </button>
               </div>
               <p className="mt-4 text-[15px] text-on-blue">
-                No signup. Or{" "}
-                <Link href="/signup" className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
-                  start free
-                </Link>
-                : one site watched, no credit card.
+                No signup, nothing to pay. The whole tool is{" "}
+                <a href={REPO_URL} className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                  open source on GitHub
+                </a>
+                .
               </p>
             </form>
           </div>

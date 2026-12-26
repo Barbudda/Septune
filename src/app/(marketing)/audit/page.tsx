@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/og";
-import Link from "next/link";
 import { PublicAudit } from "@/components/marketing/public-audit";
 import { SectionHead } from "@/components/marketing/section-head";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -22,9 +21,6 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
 };
-
-const TEXT_LINK =
-  "text-fg underline decoration-ultramarine/40 underline-offset-[6px] transition-colors duration-200 hover:text-ultramarine hover:decoration-ultramarine";
 
 const CHECKS = [
   ["Metadata", "Missing or duplicate titles and descriptions, length, OpenGraph and Twitter cards."],
@@ -129,18 +125,9 @@ export default function FreeAuditPage() {
           <div className="band-panel mt-14 grid gap-8 p-7 text-[15px] leading-relaxed text-fg-muted md:grid-cols-[1.3fr_1fr_1fr] md:gap-12 md:p-10">
             <p>
               The free audit crawls <strong className="font-semibold text-fg">3 pages</strong> so it stays instant and
-              free for everyone. The full crawl (up to 24 pages), audit history and fixes grouped by file are in the{" "}
-              <Link href="/signup" className={TEXT_LINK}>
-                free app
-              </Link>
-              ; unlimited audits (including <span className="font-mono text-[14px]">localhost</span>) are one command
-              away with the open-source CLI:{" "}
-              <span className="font-mono text-[14px] text-fg">npx septune audit &lt;url&gt;</span>. Every limit, by
-              place, is in{" "}
-              <Link href="/pricing#limits" className={TEXT_LINK}>
-                one table on the pricing page
-              </Link>
-              .
+              free for everyone. Unlimited audits, including{" "}
+              <span className="font-mono text-[14px]">localhost</span>, are one command away with the free,
+              open-source CLI: <span className="font-mono text-[14px] text-fg">npx septune audit &lt;url&gt;</span>.
             </p>
             <p>
               It audits the technical layer your code controls. It can&apos;t see your backlinks, your search volumes or

@@ -6,6 +6,7 @@ import { Check, TriangleAlert, X } from "lucide-react";
 import type { IndexabilityReport, SignalStatus } from "@/lib/audit/indexability";
 import { cn } from "@/lib/utils";
 import { ToolError, ToolLoading } from "@/components/marketing/tool-states";
+import { WATCH_URL } from "@/lib/config";
 
 const VERDICT = {
   indexable: { label: "Indexable", badge: "bg-signal/10 text-signal", text: "text-signal", Icon: Check },
@@ -109,12 +110,12 @@ export function NoindexChecker() {
             </ul>
             <div className="flex flex-col gap-4 border-t border-border px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
               <p className="max-w-xl text-[14px] leading-relaxed text-fg-muted">
-                A noindex usually arrives with a deploy. Septune can check this site every day and alert you the morning
-                it happens.
+                A noindex usually arrives with a deploy. A scheduled GitHub Action can run Septune every week and fail
+                the morning it happens.
               </p>
-              <Link href="/signup" className="btn-lime shrink-0 self-start sm:self-auto">
+              <a href={WATCH_URL} className="btn-lime shrink-0 self-start sm:self-auto">
                 Watch this site free
-              </Link>
+              </a>
             </div>
           </div>
         )}

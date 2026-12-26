@@ -264,7 +264,7 @@ test("v3 audit --markdown writes the summary the pull-request comment uses", asy
 
 test("v3 action: one pull-request comment, posted once and then updated in place", async () => {
   const here = dirname(fileURLToPath(import.meta.url));
-  const script = [join(here, "..", "..", "scripts", "public", "pr-comment.mjs"), join(here, "..", "pr-comment.mjs")].find((f) =>
+  const script = [join(here, "..", "..", "pr-comment.mjs")].find((f) =>
     existsSync(f),
   );
   assert.ok(script, "pr-comment.mjs not found");

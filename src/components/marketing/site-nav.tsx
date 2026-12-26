@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
+import { REPO_URL } from "@/lib/config";
 
 const LINKS = [
   { href: "/audit", label: "Audit" },
   { href: "/docs", label: "Docs" },
-  { href: "/pricing", label: "Pricing" },
+  { href: REPO_URL, label: "GitHub" },
 ];
 
 const LINK =
@@ -88,9 +89,6 @@ export function SiteNav() {
               {l.label}
             </Link>
           ))}
-          <Link href="/login" className={LINK}>
-            Sign in
-          </Link>
         </div>
 
         <button
@@ -107,7 +105,7 @@ export function SiteNav() {
       {open && (
         <div id="site-menu" className="container-rf relative border-b border-border bg-bg pb-6 md:hidden">
           <ul className="border-t border-border">
-            {[...LINKS, { href: "/login", label: "Sign in" }, { href: "/signup", label: "Start free" }].map((l) => (
+            {LINKS.map((l) => (
               <li key={l.href} className="border-b border-border">
                 <Link
                   href={l.href}

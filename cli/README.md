@@ -38,7 +38,7 @@ AI search readiness  64/100  4 things to improve, run: septune geo https://your-
 1. [In your terminal](#1-in-your-terminal): audit, compare, watch
 2. [In your AI editor (the agent)](#2-in-your-ai-editor-the-agent): Claude Code plugin, Cursor, VS Code, Windsurf, Claude Desktop
 3. [In your CI](#3-in-your-ci-github-action): comment on the pull request, and fail it when it breaks SEO
-4. [Hosted monitoring](#4-hosted-monitoring): Septune checks production every day and alerts you
+4. [Watch production for free](#4-watch-production-for-free): a scheduled GitHub Action audits production every week
 5. [What it checks](#what-it-checks) · [AI-search readiness (GEO)](#ai-search-readiness-geo) · [Commands](#commands) · [Troubleshooting](#troubleshooting)
 
 Requires **Node.js 18+** (check with `node -v`). Works on macOS, Linux and Windows, and CI runs every commit on all three.
@@ -252,17 +252,40 @@ Without the Action, in any CI: `npx septune diff "$PROD_URL" "$PREVIEW_URL"` exi
 
 ---
 
-## 4. Hosted monitoring
+## 4. Watch production for free
 
-Your next deploy can still break production when nobody runs the CLI. The hosted app at **[www.septune.dev](https://www.septune.dev)** runs the same engine on your production site on a schedule, compares each check with the previous one, and alerts you when something critical changes: pages that start failing, a new `noindex`, robots.txt blocking Google, the sitemap gone, the HTTPS certificate about to expire, Core Web Vitals getting worse.
+Your next deploy can still break production when nobody runs the CLI. A scheduled GitHub Action in your own repository does the watching: it audits production every week, compares it with a baseline you committed, and fails when something critical changes (pages that start failing, a new `noindex`, robots.txt blocking Google, the sitemap gone). GitHub then sends its usual "workflow failed" notification. Nothing runs on Septune's side, and nothing is paid.
 
-- **Free**: 1 site, checked weekly, email alerts.
-- **Pro**: 5 sites, checked daily, alerts by email, Slack, Discord or webhook.
-- **Studio**: 25 sites for freelancers and agencies, with an alert address per client.
+1. Save a baseline once, from your machine, and commit it:
 
-Pro and Studio open soon: [pre-order one](https://www.septune.dev/pricing) and you'll get an email the day it does.
+   ```bash
+   npx septune watch https://your-site.com --baseline .septune/baseline.json
+   git add .septune/baseline.json && git commit -m "SEO baseline"
+   ```
 
-The CLI, the editor agent and the GitHub Action stay free and open source.
+2. Add the workflow:
+
+   ```yaml
+   # .github/workflows/seo-watch.yml
+   name: SEO watch
+   on:
+     schedule:
+       - cron: "0 7 * * 1"   # every Monday, 07:00 UTC
+     workflow_dispatch:
+   permissions:
+     contents: read
+   jobs:
+     watch:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - uses: actions/setup-node@v4
+           with:
+             node-version: 20
+         - run: npx --yes septune@0.3.0 watch https://your-site.com --baseline .septune/baseline.json --markdown "$GITHUB_STEP_SUMMARY" --no-color
+   ```
+
+When a change is intended, refresh the baseline: run the step-1 command again with `--update` and commit the file. `--fail-on new` fails on any new issue above low impact, not only the critical ones. Core Web Vitals of real users are included when the job has a `CRUX_API_KEY` secret (a free Google API key) and runs with `--vitals`.
 
 **No install at all?** [www.septune.dev/audit](https://www.septune.dev/audit) runs the engine on a few pages of any public URL, free, no signup.
 

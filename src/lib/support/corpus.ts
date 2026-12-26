@@ -1,10 +1,9 @@
 /**
- * RAG corpus for the support chatbot — Septune has no human support, so
- * this assistant must be able to answer "plein de choses" accurately.
+ * Corpus de la documentation que l'outil MCP interroge.
  *
  * The corpus is assembled from the SAME single sources of truth as the site
- * itself (rules catalog, FAQs, pricing tiers, autonomy ladder, framework
- * pages, changelog, security/legal copy), so the bot can never drift from
+ * itself (rules catalog, FAQs, framework
+ * pages, changelog, security/legal copy), so the answers never drift from
  * the product. Chunks are embedded once per server process with the brain's
  * local vectorizer (no API, no model download) and retrieved by cosine
  * similarity. Server-only: never import from client components.
@@ -12,13 +11,10 @@
 import { embed, cosine } from "@/lib/brain/embed";
 import { RULE_PAGES } from "@/lib/audit/rule-docs";
 import { FIXABLE_RULE_IDS } from "@/lib/audit/deterministic-fix";
-import { AUTONOMY_LEVELS } from "@/lib/agent";
-import { BILLING_NOTE, PRICING_TIERS, ROADMAP } from "@/lib/pricing";
 import {
   CHANGELOG,
   FAQS,
   FRAMEWORK_PAGES,
-  PRICING_FAQS,
 } from "@/lib/seo/content";
 import { GUIDES } from "@/lib/seo/guides";
 
@@ -46,51 +42,40 @@ function buildChunks(): CorpusChunk[] {
     {
       id: "about",
       title: "What Septune does",
-      text: "Septune checks a site's technical SEO at the three moments it breaks: in your editor before you push (the open-source CLI or the Claude Code plugin), on every pull request (a GitHub Action that compares the preview with production, comments the result and fails the check when pages would leave search), and in production (scheduled checks with email, Slack, Discord or webhook alerts). Measurements are deterministic and every finding cites its evidence. Septune never writes to your repository and never promises Google rankings.",
+      text: "Septune checks a site's technical SEO at the three moments it breaks: in your editor before you push (the open-source CLI or the Claude Code plugin), on every pull request (a GitHub Action that compares the preview with production, comments the result and fails the check when pages would leave search), and in production (a scheduled GitHub Action in your own repository running septune watch). It is free and open source under the MIT license, with no account. Measurements are deterministic and every finding cites its evidence. Septune never writes to your repository and never promises Google rankings.",
       url: "/",
     },
     {
       id: "how-it-works",
       title: "How it works (three checkpoints)",
-      text: "1) Before you push: run npx septune audit http://localhost:3000, or install the Claude Code plugin (/plugin marketplace add Barbudda/septune, then /plugin install septune@septune) so your assistant audits and fixes. 2) In the pull request: add the GitHub Action Barbudda/septune with your preview URL and baseline-url set to production; it comments the changes on the pull request and fails it on critical regressions. 3) In production: sign up, add your site and turn on monitoring. 4) Fix from the evidence: every finding lists the affected URLs and likely files, and mechanical ones have a ready patch (septune fix <ruleId>).",
+      text: "1) Before you push: run npx septune audit http://localhost:3000, or install the Claude Code plugin (/plugin marketplace add Barbudda/septune, then /plugin install septune@septune) so your assistant audits and fixes. 2) In the pull request: add the GitHub Action Barbudda/septune with your preview URL and baseline-url set to production; it comments the changes on the pull request and fails it on critical regressions. 3) In production: schedule a GitHub Action that runs npx septune watch <url> --baseline .septune/baseline.json; a critical regression fails the workflow and GitHub notifies you. 4) Fix from the evidence: every finding lists the affected URLs and likely files, and mechanical ones have a ready patch (septune fix <ruleId>).",
       url: "/#how-it-works",
     },
     {
       id: "security",
       title: "Security model",
-      text: "Septune only reads rendered pages, like any crawler, and honours robots.txt. It never writes to your repository: fixes reach your code through your own pull requests. The CLI and the editor agent run on your machine and send nothing to Septune; the GitHub Action uses the job's token only to comment on the pull request; hosted monitoring fetches your public pages. It never reads your source code or environment secrets, and every monitoring check is kept with what changed.",
+      text: "Septune only reads rendered pages, like any crawler, and honours robots.txt. It never writes to your repository: fixes reach your code through your own pull requests. The CLI and the editor agent run on your machine and send nothing to Septune; the GitHub Action uses the job's token only to comment on the pull request; the scheduled production watch runs in your own repository; the public audit and the hosted MCP server fetch public pages only. It never reads your source code or environment secrets.",
       url: "/#security",
     },
     {
       id: "contact",
-      title: "Contact & account deletion",
-      text: `Septune support is self-serve through this assistant. For anything it can't answer, such as account deletion, GDPR requests (access, rectification, erasure), billing questions or enterprise/self-host discussions, email ${CONTACT} from your account address.`,
+      title: "Contact",
+      text: `For a question the documentation doesn't answer, or a GDPR request, email ${CONTACT}. Septune has no accounts, so there is nothing to delete.`,
       url: "/privacy",
     },
     {
       id: "privacy",
       title: "Privacy (what is stored)",
-      text: "Septune stores: your email and a password hash (via Supabase Auth; the plain password is never seen); for each site, its name, the production URL you provide and the audits and issues generated for it; and with monitoring on, the alert address, the webhook URL and a record of each check, kept 3, 12 or 24 months depending on the plan. Processors: Supabase (database, sign-in), Vercel (hosting), Stripe (payments; it holds card details, Septune keeps only the customer id and subscription status), Resend (alert emails), Anthropic (optional analysis), Google (the site URL, only when Core Web Vitals are on). No ad trackers, no data resale. Row-level security means each account only reads its own rows. Deletion on request by email.",
+      text: "Septune has no accounts and no database. The CLI, the GitHub Action and the local MCP server send nothing to Septune. The public audit and the hosted MCP server fetch the pages you point them at and do not store the report; your IP address is held in memory for an hour to limit usage. The website counts visits with Vercel Web Analytics, without cookies, and Vercel hosts it.",
       url: "/privacy",
     },
     {
       id: "terms",
       title: "Terms (short version)",
-      text: "Use Septune on sites you are authorized to audit. It reads public pages and never writes to your repositories; any change to your code is yours to make and merge. The product is early-stage: paid plans can only be reserved until payments open, features may change, monitoring alerts are best effort, and you remain responsible for reviewing every change. No search-ranking outcomes are promised.",
+      text: "Septune is free and open source under the MIT license, provided as is. Only audit sites you are allowed to audit. The hosted audit and MCP server have an hourly limit per address and may change or stop. Review every change before you ship it. No search-ranking outcomes are promised.",
       url: "/terms",
     },
   );
-
-  // ── Autonomy / modification levels ─────────────────────────────
-  chunks.push({
-    id: "autonomy",
-    title: "Modification levels",
-    text:
-      "In the hosted app, each repository has a modification level that sets how far Septune prepares a fix: " +
-      AUTONOMY_LEVELS.map((l) => `${l.step}. ${l.label}: ${l.description}`).join(" ") +
-      " Prepared pull requests stay in Septune for review: nothing is pushed to GitHub yet. To apply a fix today, use the patch or your AI editor.",
-    url: "/#security",
-  });
 
   // ── Every check of the engine (one docs page each) ─────────────
   for (const rule of RULE_PAGES) {
@@ -116,30 +101,10 @@ function buildChunks(): CorpusChunk[] {
     });
   }
 
-  // ── FAQs (general + pricing) ───────────────────────────────────
+  // ── FAQs ───────────────────────────────────
   for (const [i, f] of FAQS.entries()) {
     chunks.push({ id: `faq:${i}`, title: f.q, text: `${f.q} ${f.a}`, url: "/#faq" });
   }
-  for (const [i, f] of PRICING_FAQS.entries()) {
-    chunks.push({ id: `pfaq:${i}`, title: f.q, text: `${f.q} ${f.a}`, url: "/pricing" });
-  }
-
-  // ── Pricing tiers ──────────────────────────────────────────────
-  for (const t of PRICING_TIERS) {
-    chunks.push({
-      id: `tier:${t.id}`,
-      title: `${t.name} plan`,
-      text: `${t.name} plan. ${t.tagline} Price: €${t.priceMonthly}/month. Monitoring: ${t.limits.sites} site${t.limits.sites > 1 ? "s" : ""}, checked ${t.limits.frequency}, up to ${t.limits.pages} pages per check, ${t.limits.webhooks ? "email, Slack, Discord or webhook alerts" : "email alerts"}, ${t.limits.historyMonths} months of history. Includes: ${t.features.join("; ")}. ${BILLING_NOTE}`,
-      url: "/pricing",
-    });
-  }
-  chunks.push({
-    id: "tier:roadmap",
-    title: "What's not available yet",
-    text: `Planned, not built yet: ${ROADMAP.join("; ")}. Septune doesn't offer SSO, self-hosting or team seats today.`,
-    url: "/pricing",
-  });
-
   // ── Framework guides ───────────────────────────────────────────
   for (const fw of FRAMEWORK_PAGES) {
     chunks.push({

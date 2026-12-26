@@ -3,7 +3,7 @@ import { FAQS } from "@/lib/seo/content";
 import { SectionHead } from "./section-head";
 
 // Data moved to src/lib/seo/content.ts (single source for the visible FAQ,
-// the FAQPage JSON-LD and the support chatbot's RAG corpus). Re-exported so
+// the FAQPage JSON-LD and the MCP documentation search). Re-exported so
 // existing imports keep working.
 export { FAQS };
 

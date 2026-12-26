@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { productionAlert, productionSummary, prSummary } from "./deploy-story/fixture";
+import { productionSummary, prSummary } from "./deploy-story/fixture";
 import { SectionHead } from "./section-head";
 
 /*
  * « Une pull request, suivie » (refonte du 2026-12-11, ADR 0012). La même page
  * cassée vue trois fois : dans la PR, dans l'éditeur, en production. Chaque
  * arrêt est une ligne d'un seul grand panneau : un titre, une phrase, et
- * l'interface que l'on recevrait. Plus de Markdown brut ni de bloc de texte
+ * l'interface que l'on verrait. Plus de Markdown brut ni de bloc de texte
  * mono : les données sortent toujours du moteur (deploy-story/fixture.ts),
  * seule leur mise en forme change.
  *
@@ -85,7 +85,6 @@ function EditorFix() {
 }
 
 function ProductionAlert() {
-  const { subject } = productionAlert();
   const d = productionSummary();
   return (
     <div className="mock px-5 py-5">
@@ -95,11 +94,10 @@ function ProductionAlert() {
         </span>
         <div className="min-w-0">
           <p className="text-[14px]">
-            <span className="font-semibold">Septune</span>{" "}
-            <span className="rounded bg-paper px-1 text-[11px] font-semibold text-fg-muted">APP</span>{" "}
-            <span className="text-[12.5px] text-fg-subtle">#seo-alerts</span>
+            <span className="font-semibold">GitHub Actions</span>{" "}
+            <span className="text-[12.5px] text-fg-subtle">scheduled run</span>
           </p>
-          <p className="mt-1.5 text-[14px] font-semibold leading-snug [overflow-wrap:anywhere]">{subject}</p>
+          <p className="mt-1.5 text-[14px] font-semibold leading-snug [overflow-wrap:anywhere]">SEO watch of your-site.com: run failed</p>
           <ul className="mt-3 space-y-2">
             {d.changes.map((c) => (
               <li key={c.title} className="flex items-start gap-3 text-[14px] leading-snug">
@@ -130,7 +128,7 @@ const STOPS: { id: string; title: string; body: string; artifact: ReactNode }[] 
   {
     id: "production",
     title: "A week later, a CDN rule breaks it again.",
-    body: "No pull request saw that one. Septune rereads production on a schedule and tells you on Slack, Discord, email or webhook.",
+    body: "No pull request saw that one. A scheduled GitHub Action in your repository reruns septune watch against the saved baseline. The run fails and GitHub notifies you.",
     artifact: <ProductionAlert />,
   },
 ];

@@ -10,7 +10,6 @@ import { FAQS } from "@/components/marketing/faq";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqPageSchema } from "@/lib/seo/schema";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
-import { PRICING_TIERS } from "@/lib/pricing";
 import { CHECKPOINT_LABELS, REGRESSIONS } from "@/lib/seo/regressions";
 import { SectionHead } from "@/components/marketing/section-head";
 
@@ -19,14 +18,6 @@ export const metadata: Metadata = {
 };
 
 const CHECKS = RULE_CATALOG.length;
-
-/*
- * La ligne de prix du dernier appel (audit anti-slop du 2026-12-10, § 4.1) :
- * l'accueil n'a plus de section tarifs, tout vient de PRICING_TIERS pour que
- * la page ne dérive jamais de /pricing.
- */
-const FREE_TIER = PRICING_TIERS.find((t) => t.priceMonthly === 0);
-const FROM_PRICE = Math.min(...PRICING_TIERS.filter((t) => t.priceMonthly > 0).map((t) => t.priceMonthly));
 
 /*
  * Une seule scène, le hero : la galaxie sur son horizon, les mots dessous
@@ -38,17 +29,15 @@ const HERO = [{ text: "Ship fast." }, { text: "Stay indexed.", em: true, br: tru
 
 /*
  * Les trois engagements sous la phrase d'ouverture : un fait, puis la phrase
- * qui le prouve (pas de chiffre nu). Les limites viennent de PRICING_TIERS.
+ * qui le prouve (pas de chiffre nu).
  */
 const PROMISES = [
   { title: "Read-only", body: "Septune never writes to your repository and never sees your source code." },
   {
-    title: "Free to start",
-    body: FREE_TIER
-      ? `Audit 3 pages without signing up. The free plan watches ${FREE_TIER.limits.sites} site, checked ${FREE_TIER.limits.frequency}.`
-      : "Audit 3 pages without signing up.",
+    title: "Free for good",
+    body: "MIT-licensed and without an account. No paid plan waits behind it: fork it, run it in your CI, ship it inside your own tools.",
   },
-  { title: "One engine everywhere", body: `The CLI, the GitHub Action, the MCP server and the monitor run the same ${CHECKS} checks.` },
+  { title: "One engine everywhere", body: `The CLI, the GitHub Action and the MCP server run the same ${CHECKS} checks.` },
 ];
 
 /*
@@ -276,17 +265,8 @@ export default function LandingPage() {
                   </button>
                 </div>
                 <p className="mt-4 text-[15px] text-on-blue">
-                  No signup.
-                  {FREE_TIER && (
-                    <>
-                      {" "}
-                      Paid plans from €{FROM_PRICE}/month,{" "}
-                      <Link href="/pricing" className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
-                        see pricing
-                      </Link>
-                      .
-                    </>
-                  )}
+                  No signup. For whole sites and localhost:{" "}
+                  <code className="font-mono">npx septune audit</code>.
                 </p>
               </form>
             </div>

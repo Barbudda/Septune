@@ -1,4 +1,3 @@
-import { PRICING_TIERS } from "@/lib/pricing";
 
 /**
  * Pages de comparaison /vs/<concurrent>. Règles : chaque affirmation sur un
@@ -50,9 +49,8 @@ export interface VsPage {
 }
 
 const READ = "2026-11-17";
-const pro = PRICING_TIERS.find((t) => t.id === "pro")!;
 
-const SEPTUNE_PRICE = `Free CLI, MCP server and GitHub Action. Hosted monitoring: Free (1 site, weekly), Pro €${pro.priceMonthly}/month`;
+const SEPTUNE_PRICE = "Free: open source under the MIT license, no paid plan";
 
 export const VS_PAGES: VsPage[] = [
   {
@@ -72,17 +70,17 @@ export const VS_PAGES: VsPage[] = [
     ],
     forSeptune: [
       "Developers who want SEO checked where the code changes: in the terminal, in an AI editor through MCP, and in the pull request.",
-      "Projects that need a free tier and an engine they can read: the CLI, GitHub Action and MCP server are MIT-licensed.",
+      "Projects that need a free tool and an engine they can read: the CLI, GitHub Action and MCP server are MIT-licensed.",
       "Anyone who wants the build to fail when the preview would drop pages from search, rather than an alert after the fact.",
     ],
     rows: [
-      { feature: "What it is", competitor: "Hosted change monitoring and SEO auditing service", septune: "Open-source CLI, MCP server, GitHub Action, plus hosted monitoring" },
+      { feature: "What it is", competitor: "Hosted change monitoring and SEO auditing service", septune: "Open-source CLI, MCP server and GitHub Action, including a scheduled production watch" },
       { feature: "Staging vs production", competitor: "Yes, on the Max plan ($999/month) per its pricing page", septune: "Yes, on every pull request (preview vs production); `septune diff` locally; free" },
       { feature: "Fails a pull request or CI job", competitor: "Not stated (CLI and CI/CD are not mentioned on the pages read)", septune: "Yes, `--fail-on` gate in the GitHub Action and the CLI" },
-      { feature: "HTML snapshot history", competitor: "Yes: full HTML, responses, screenshots and DOM archived (3 to 12 months by plan)", septune: "No. Septune keeps check history (3 to 24 months by plan), not HTML snapshots" },
+      { feature: "HTML snapshot history", competitor: "Yes: full HTML, responses, screenshots and DOM archived (3 to 12 months by plan)", septune: "No. No hosted history and no HTML snapshots: each run compares with the baseline file in your repo" },
       { feature: "Screenshots", competitor: "Yes, mobile and desktop on Max", septune: "No" },
-      { feature: "Monitoring frequency", competitor: "Audits per week by plan (1, 3 or unlimited); interval between checks not stated", septune: "Weekly on Free, daily on Pro and Studio; no deploy-triggered monitoring" },
-      { feature: "Alert channels", competitor: "Email, SMS, Slack", septune: "Email, Slack, Discord, webhook" },
+      { feature: "Monitoring frequency", competitor: "Audits per week by plan (1, 3 or unlimited); interval between checks not stated", septune: "Weekly or on any schedule you set, as a scheduled GitHub Action in your repo; not triggered by a deploy" },
+      { feature: "Alert channels", competitor: "Email, SMS, Slack", septune: "GitHub's notification when the scheduled workflow fails" },
       { feature: "MCP server for AI editors", competitor: "Not stated", septune: "Yes, findings and fix templates inside Claude Code, Cursor, VS Code, Windsurf" },
       { feature: "AI crawler access diff", competitor: "Not stated", septune: "Yes: AI crawlers the preview blocks and production allows" },
       { feature: "Search Console", competitor: "Yes: extended archive of Search Console data (12 months on its enterprise version)", septune: "CLI `--gsc` reads a Search Console export and shows the clicks at stake per finding; no data archive" },
@@ -114,7 +112,7 @@ export const VS_PAGES: VsPage[] = [
       { label: "SEO Radar, product overview", url: "https://www.seoradar.com/info/product-overview", read: READ },
     ],
     published: READ,
-    updated: READ,
+    updated: "2026-12-26",
   },
   {
     slug: "screaming-frog",
@@ -137,10 +135,10 @@ export const VS_PAGES: VsPage[] = [
       "Sites small enough that a 500-page audit covers them, and people who do not want to install a desktop application.",
     ],
     rows: [
-      { feature: "What it is", competitor: "Desktop crawler for Windows, macOS and Linux", septune: "CLI (Node 18+), MCP server, GitHub Action, hosted monitoring" },
-      { feature: "Free tier", competitor: "Crawls up to 500 URLs", septune: "CLI audits up to 500 pages, no signup; one site monitored weekly" },
-      { feature: "Paid price", competitor: "€245 per licence per year on the pricing page (the user guide says £199); bands from 5 licences", septune: `Pro €${pro.priceMonthly}/month for hosted monitoring; the CLI stays free` },
-      { feature: "Crawl size", competitor: "Unlimited with a licence, bounded by memory and storage", septune: "Up to 500 pages per CLI audit; 25 to 250 pages per monitored site" },
+      { feature: "What it is", competitor: "Desktop crawler for Windows, macOS and Linux", septune: "CLI (Node 18+), MCP server, GitHub Action" },
+      { feature: "Free tier", competitor: "Crawls up to 500 URLs", septune: "Everything: CLI audits up to 500 pages, no signup" },
+      { feature: "Paid price", competitor: "€245 per licence per year on the pricing page (the user guide says £199); bands from 5 licences", septune: "None: everything is free and open source" },
+      { feature: "Crawl size", competitor: "Unlimited with a licence, bounded by memory and storage", septune: "Up to 500 pages per CLI audit" },
       { feature: "Staging vs production", competitor: "Yes: crawl comparison with URL mapping (mapping rules not read)", septune: "Yes: `septune diff` and the GitHub Action compare preview and production" },
       { feature: "Fails a CI job", competitor: "Not stated. It has a command-line mode and scheduling, no pass/fail gate on the pages read", septune: "Yes, `--fail-on critical`, exit code 1" },
       { feature: "Command line", competitor: "Yes, command-line automation", septune: "Yes" },
@@ -149,7 +147,7 @@ export const VS_PAGES: VsPage[] = [
       { feature: "Custom extraction", competitor: "Yes (CSS path, XPath, regex, custom JavaScript)", septune: "No" },
       { feature: "Search Console", competitor: "Yes, Search Analytics and URL Inspection APIs", septune: "CLI `--gsc` reads an export and shows clicks at stake per finding" },
       { feature: "Google Analytics", competitor: "Yes (GA4 not named on the pages read)", septune: "No" },
-      { feature: "Alerts and monitoring", competitor: "Scheduled crawls with an email when a crawl completes; no change alerts described", septune: "Scheduled checks (weekly or daily) with email, Slack, Discord, webhook alerts" },
+      { feature: "Alerts and monitoring", competitor: "Scheduled crawls with an email when a crawl completes; no change alerts described", septune: "A scheduled GitHub Action in your repo that fails on a critical regression; GitHub notifies you" },
       { feature: "AI crawler access diff", competitor: "Not stated", septune: "Yes, preview vs production" },
       { feature: "Source code", competitor: "Proprietary", septune: "MIT, deterministic" },
     ],
@@ -176,7 +174,7 @@ export const VS_PAGES: VsPage[] = [
       { label: "Screaming Frog SEO Spider, user guide: general (scheduling, licence)", url: "https://www.screamingfrog.co.uk/seo-spider/user-guide/general/", read: READ },
     ],
     published: READ,
-    updated: READ,
+    updated: "2026-12-26",
   },
   {
     slug: "little-warden",
@@ -184,9 +182,9 @@ export const VS_PAGES: VsPage[] = [
     title: "Septune vs Little Warden: monitoring compared",
     h1: "Septune vs Little Warden: agency change alerts or a developer's pull request check",
     description:
-      "Little Warden watches client sites for 30+ changes with alerts; Septune checks every pull request and monitors production. Prices and when to pick each.",
+      "Little Warden watches client sites for 30+ changes with alerts; Septune checks every pull request and can watch production. Prices and when to pick each.",
     answer:
-      "Little Warden is a hosted monitor for agencies: it runs a pre-launch checklist of 30+ checks on client URLs and alerts you when something changes, from £24.99 a month. Septune is a developer tool that fails a pull request when a preview breaks SEO and also monitors production. Pick Little Warden for client portfolios and DNS or domain checks.",
+      "Little Warden is a hosted monitor for agencies: it runs a pre-launch checklist of 30+ checks on client URLs and alerts you when something changes, from £24.99 a month. Septune is a free developer tool that fails a pull request when a preview breaks SEO and can watch production from a scheduled GitHub Action. Pick Little Warden for client portfolios and DNS or domain checks.",
     teaser: "A hosted checklist monitor for agencies, against a developer tool that gates pull requests.",
     forCompetitor: [
       "Agencies and freelancers watching many client sites, with team access and the option to invite clients.",
@@ -199,8 +197,8 @@ export const VS_PAGES: VsPage[] = [
       "Sites where the risk is a code change: a new `noindex`, a robots.txt that blocks crawlers, canonicals that move.",
     ],
     rows: [
-      { feature: "What it is", competitor: "Hosted monitoring of a list of URLs, aimed at agencies", septune: "Open-source CLI, MCP server, GitHub Action, plus hosted monitoring" },
-      { feature: "Checks", competitor: "30+, including robots.txt, indexability, canonical, hreflang, sitemap, title, meta description, redirects, Core Web Vitals", septune: "69 rules over the crawled pages, plus robots.txt, sitemap, redirects, certificate and Core Web Vitals in monitoring" },
+      { feature: "What it is", competitor: "Hosted monitoring of a list of URLs, aimed at agencies", septune: "Open-source CLI, MCP server and GitHub Action, including a scheduled production watch" },
+      { feature: "Checks", competitor: "30+, including robots.txt, indexability, canonical, hreflang, sitemap, title, meta description, redirects, Core Web Vitals", septune: "69 rules over the crawled pages, plus robots.txt, sitemap, redirects and certificate; Core Web Vitals with your own CrUX API key" },
       { feature: "Domain, DNS, malware checks", competitor: "Yes: domain and SSL expiry, nameserver, MX, IP, malware", septune: "No. Septune watches the HTTPS certificate only" },
       { feature: "Tracking tag changes (GA, GTM)", competitor: "Yes", septune: "No" },
       { feature: "Custom monitors (text, element, API)", competitor: "Yes, a \"Monitor Anything\" wizard", septune: "No" },
@@ -208,11 +206,11 @@ export const VS_PAGES: VsPage[] = [
       { feature: "Fails a pull request or CI job", competitor: "Not stated", septune: "Yes, `--fail-on` gate" },
       { feature: "MCP server", competitor: "Not stated", septune: "Yes" },
       { feature: "AI crawler access diff", competitor: "Not stated (robots.txt change monitoring only)", septune: "Yes, preview vs production" },
-      { feature: "Monitoring frequency", competitor: "\"All day, every day\"; interval not stated", septune: "Weekly on Free, daily on Pro and Studio; not triggered by a deploy" },
-      { feature: "Alert channels", competitor: "Slack, email, messenger, API, webhook", septune: "Email, Slack, Discord, webhook" },
-      { feature: "History", competitor: "Data retention 2 weeks to 6 months by plan", septune: "Check history 3 to 24 months by plan; no HTML snapshots" },
+      { feature: "Monitoring frequency", competitor: "\"All day, every day\"; interval not stated", septune: "Weekly or on any schedule you set, as a scheduled GitHub Action in your repo; not triggered by a deploy" },
+      { feature: "Alert channels", competitor: "Slack, email, messenger, API, webhook", septune: "GitHub's notification when the scheduled workflow fails" },
+      { feature: "History", competitor: "Data retention 2 weeks to 6 months by plan", septune: "No hosted history: each run compares with the baseline file in your repo; no HTML snapshots" },
       { feature: "Search Console / Google Analytics", competitor: "Not stated as data connections", septune: "CLI `--gsc` reads a Search Console export (clicks per finding); no Google Analytics" },
-      { feature: "Team access", competitor: "Yes, clients can be invited", septune: "No team seats yet (planned); Studio has a separate alert address per site" },
+      { feature: "Team access", competitor: "Yes, clients can be invited", septune: "No team seats or accounts: the workflow lives in your repository" },
       { feature: "Price", competitor: "£24.99 to £149.99 a month (20 to 5,000 URLs); 40-day free trial", septune: SEPTUNE_PRICE },
     ],
     different: [
@@ -237,7 +235,7 @@ export const VS_PAGES: VsPage[] = [
       { label: "Little Warden, pricing", url: "https://www.littlewarden.com/pricing", read: READ },
     ],
     published: READ,
-    updated: READ,
+    updated: "2026-12-26",
   },
 ];
 

@@ -28,13 +28,11 @@ export default function StatusPage() {
         <ProseBlock heading="What Septune depends on" panel>
           {/* TODO(Hugo): préciser quel outil de supervision tourne (Vercel, sonde externe ?) et à quelle fréquence ; le code ne le dit pas. */}
           <ul className="dot-list">
-            <li>The website and the free public audit on septune.dev, hosted on Vercel.</li>
-            <li>The hosted app, sign-in and database, on Supabase.</li>
-            <li>The scheduled monitoring checks and their alert emails, sent through Resend.</li>
+            <li>The website, the free public audit and the hosted MCP server on septune.dev, hosted on Vercel.</li>
           </ul>
           <p>
-            The CLI, the local MCP server and the GitHub Action run on your machine or in your CI, so they keep
-            working when the website is down.
+            The CLI, the local MCP server and the GitHub Action, including a scheduled production watch, run on your
+            machine or in your CI, so they keep working when the website is down.
           </p>
         </ProseBlock>
         <ProseBlock heading="Reporting an incident" panel>
