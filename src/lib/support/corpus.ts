@@ -48,7 +48,7 @@ function buildChunks(): CorpusChunk[] {
     {
       id: "how-it-works",
       title: "How it works (three checkpoints)",
-      text: "1) Before you push: run npx septune audit http://localhost:3000, or install the Claude Code plugin (/plugin marketplace add Barbudda/septune, then /plugin install septune@septune) so your assistant audits and fixes. 2) In the pull request: add the GitHub Action Barbudda/septune with your preview URL and baseline-url set to production; it comments the changes on the pull request and fails it on critical regressions. 3) In production: schedule a GitHub Action that runs npx septune watch <url> --baseline .septune/baseline.json; a critical regression fails the workflow and GitHub notifies you. 4) Fix from the evidence: every finding lists the affected URLs and likely files, and mechanical ones have a ready patch (septune fix <ruleId>).",
+      text: "1) Before you push: run septune audit http://localhost:3000, or install the Claude Code plugin (/plugin marketplace add Barbudda/septune, then /plugin install septune@septune) so your assistant audits and fixes. 2) In the pull request: add the GitHub Action Barbudda/septune with your preview URL and baseline-url set to production; it comments the changes on the pull request and fails it on critical regressions. 3) In production: schedule a GitHub Action that runs septune watch <url> --baseline .septune/baseline.json; a critical regression fails the workflow and GitHub notifies you. 4) Fix from the evidence: every finding lists the affected URLs and likely files, and mechanical ones have a ready patch (septune fix <ruleId>).",
       url: "/#how-it-works",
     },
     {

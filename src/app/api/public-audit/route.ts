@@ -79,7 +79,7 @@ export async function POST(req: Request) {
   const ip = clientIp(req);
   if (rateLimited(ip)) {
     return NextResponse.json(
-      { error: "That's a lot of audits for one hour. Run unlimited audits locally: npx septune audit <url>" },
+      { error: "That's a lot of audits for one hour. Run unlimited audits on your machine with the free CLI: github.com/Barbudda/septune" },
       { status: 429 },
     );
   }

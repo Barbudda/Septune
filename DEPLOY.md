@@ -20,7 +20,7 @@ non-commercial projects. Nothing in it calls an AI model or needs a key.
 | `RANKFORGE_MCP_KEY=<secret>` | Instead requires `Authorization: Bearer <secret>` on `/api/mcp`. |
 
 Leave both MCP variables unset to keep `/api/mcp` closed: the local MCP server
-(`npx -y septune mcp`) does the same job on the user's machine.
+(`npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp`) does the same job on the user's machine.
 
 ## 3. What runs on the server, and what bounds it
 
@@ -42,11 +42,13 @@ Turn it off in Vercel → Analytics if you don't want it.
 ## 4. Publishing a CLI release (maintainer)
 1. Bump the version everywhere it is pinned, to the same number: `cli/package.json`,
    `VERSION` in `cli/src/index.ts`, the `version` default in `action.yml`,
-   `server.json`, `plugin/.claude-plugin/plugin.json` and `plugin/scripts/mcp.mjs`.
-2. `npm test`, then `cd cli && npm publish` (needs your own npm login;
-   `prepublishOnly` builds the bundle).
-3. Tag the commit `vX.Y.Z` and push the tag, so `uses: Barbudda/septune@vX.Y.Z`
-   resolves. Update the version in the README examples.
+   `plugin/.claude-plugin/plugin.json` and `plugin/scripts/mcp.mjs`.
+2. `npm test`, then `npm run cli:pack`: it builds the bundle and writes
+   `cli/septune.tgz`. Septune is not published on npm.
+3. Commit, tag `vX.Y.Z`, push the tag, then create the GitHub release with the
+   archive: `gh release create vX.Y.Z cli/septune.tgz`. The action and the plugin
+   download it from `releases/download/vX.Y.Z/septune.tgz`; README examples use
+   `releases/latest`.
 
 ## Changing the domain
 1. Vercel → Domains: add the new domain, make it primary, redirect the others.
@@ -58,5 +60,5 @@ Turn it off in Vercel → Analytics if you don't want it.
 ## Note on the agent + localhost
 A hosted agent audits public URLs: it crawls from Vercel and can't reach a
 user's `localhost`. To audit a local dev server, use the CLI's MCP server on
-that machine (`claude mcp add septune -- npx -y septune mcp`) or the Claude
+that machine (`claude mcp add septune -- npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp`) or the Claude
 Code plugin (`/plugin install septune@septune`).

@@ -103,7 +103,7 @@ async function runEngine(url: string, framework: Framework, maxPages: number, ig
 /** `gscFile`: a Search Console export on this machine, so findings carry their clicks. Local server only: the hosted route never reads files. */
 function gscArg(v: unknown): TrafficIndex | null {
   if (typeof v !== "string" || !v) return null;
-  if (process.env.RANKFORGE_ALLOW_LOCAL !== "1") throw new Error("gscFile only works with the local server (npx septune mcp).");
+  if (process.env.RANKFORGE_ALLOW_LOCAL !== "1") throw new Error("gscFile only works with the local server (septune mcp).");
   return loadGscExport(v);
 }
 
@@ -368,7 +368,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: "run_contracts",
     description:
-      "Run the SEO contracts of the project's septune.yml (or .septune.yml) against a site: per URL pattern, assertions on status, indexable, canonical, h1, title, JSON-LD types, min_words and inbound links. Returns passed/failed against the file's fail_on threshold, each failing assertion with the page, the expected value and the value found, and the findings ignored by the file's `ignore:` list with their reasons. Fast; run it after a change to a template. Local server only (it reads septune.yml from the working directory): run `npx septune mcp`.",
+      "Run the SEO contracts of the project's septune.yml (or .septune.yml) against a site: per URL pattern, assertions on status, indexable, canonical, h1, title, JSON-LD types, min_words and inbound links. Returns passed/failed against the file's fail_on threshold, each failing assertion with the page, the expected value and the value found, and the findings ignored by the file's `ignore:` list with their reasons. Fast; run it after a change to a template. Local server only (it reads septune.yml from the working directory): run `septune mcp`.",
     inputSchema: {
       type: "object",
       required: ["url"],
@@ -379,7 +379,7 @@ export const MCP_TOOLS: McpTool[] = [
       },
     },
     async handler(args) {
-      if (process.env.RANKFORGE_ALLOW_LOCAL !== "1") throw new Error("run_contracts only works with the local server (npx septune mcp): it reads septune.yml from your project.");
+      if (process.env.RANKFORGE_ALLOW_LOCAL !== "1") throw new Error("run_contracts only works with the local server (septune mcp): it reads septune.yml from your project.");
       const url = asUrl(args.url);
       let loaded;
       try {
@@ -389,7 +389,7 @@ export const MCP_TOOLS: McpTool[] = [
 ${e.message}`);
         throw e;
       }
-      if (!loaded) throw new Error("No septune.yml found. Create one with `npx septune init`.");
+      if (!loaded) throw new Error("No septune.yml found. Create one with `septune init`.");
       const { config, file } = loaded;
       if (!config.contracts.length) throw new Error(`${file} has no contracts.`);
       const { pages } = await scanSite(url, { maxPages: pagesArg(args.maxPages, 25), hardCap: pageCap(), deadlineMs: 80_000 });

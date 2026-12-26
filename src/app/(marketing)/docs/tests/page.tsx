@@ -65,12 +65,12 @@ export default function TestsDocsPage() {
 
         <ProseBlock heading="Start in a minute">
           <p>
-            Run <Mono>npx septune init</Mono> at the root of your project. It writes a <Mono>septune.yml</Mono> (the
+            Run <Mono>septune init</Mono> at the root of your project. It writes a <Mono>septune.yml</Mono> (the
             name <Mono>.septune.yml</Mono> works too) with commented examples. Then point it at a deployed or local
             site:
           </p>
-          <CodeBlock>{`npx septune test https://preview.your-site.com
-npx septune test http://localhost:3000 --pages 50`}</CodeBlock>
+          <CodeBlock>{`septune test https://preview.your-site.com
+septune test http://localhost:3000 --pages 50`}</CodeBlock>
           <p>
             <Mono>septune test</Mono> crawls, runs only your contracts and exits <Mono>1</Mono> when one fails at the
             level you set. It is faster than a full audit, which makes it fit for every pull request. The CLI, the{" "}

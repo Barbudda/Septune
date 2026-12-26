@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   const url = parsePublicUrl(body.url);
   if (!url) return NextResponse.json({ error: "Enter a valid http(s) URL." }, { status: 400 });
   if (limited(clientIp(req))) {
-    return NextResponse.json({ error: "That's a lot of checks for one hour. Try again a bit later, or run npx septune audit for unlimited ones." }, { status: 429 });
+    return NextResponse.json({ error: "That's a lot of checks for one hour. Try again a bit later, or run the free CLI (github.com/Barbudda/septune) for unlimited ones." }, { status: 429 });
   }
 
   try {

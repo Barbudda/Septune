@@ -6,6 +6,7 @@ import { SectionHead } from "@/components/marketing/section-head";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { config } from "@/lib/config";
+import { REPO_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Noindex checker: can Google index this page?",
@@ -112,7 +113,11 @@ export default function NoindexCheckerPage() {
               <Link href="/audit" className={TEXT_LINK}>
                 free audit
               </Link>
-              , or run <span className="font-mono text-[15px] text-fg">npx septune audit your-site.com</span> on any
+              , or run <span className="font-mono text-[15px] text-fg">septune audit your-site.com</span> with the{" "}
+              <a href={REPO_URL} className={TEXT_LINK}>
+                free CLI
+              </a>{" "}
+              on any
               site, localhost included.
             </p>
           </div>

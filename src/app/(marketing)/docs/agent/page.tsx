@@ -69,10 +69,10 @@ export default function AgentDocsPage() {
             your local or preview version with production before you ship. Or add
             the bare MCP server:
           </p>
-          <CodeBlock>{`claude mcp add septune -- npx -y septune mcp`}</CodeBlock>
+          <CodeBlock>{`claude mcp add septune -- npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp`}</CodeBlock>
           <p>
             On native Windows, use{" "}
-            <span className="code-chip">cmd /c npx -y septune mcp</span>{" "}
+            <span className="code-chip">cmd /c npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp</span>{" "}
             after the <span className="code-chip">--</span>. Then ask:{" "}
             <em>&ldquo;Use septune to audit http://localhost:3000 and fix the
             issues you can.&rdquo;</em>

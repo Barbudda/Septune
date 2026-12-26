@@ -72,7 +72,7 @@ runs:
         RF_MD: ${{ runner.temp }}/septune-report.md
       run: |
         status=0
-        npx --yes "septune@${RF_VERSION}" diff "$RF_BASELINE" "$RF_URL" \
+        npx --yes "https://github.com/Barbudda/septune/releases/download/v${RF_VERSION}/septune.tgz" diff "$RF_BASELINE" "$RF_URL" \
           --fail-on "$RF_FAIL_ON" --pages "$RF_PAGES" --framework "$RF_FRAMEWORK" \
           --markdown "$RF_MD" --no-color || status=$?
         echo "status=$status" >> "$GITHUB_OUTPUT"
@@ -91,7 +91,7 @@ runs:
         set -- audit "$RF_URL" --pages "$RF_PAGES" --framework "$RF_FRAMEWORK" --fail-under "$RF_FAIL_UNDER" --markdown "$RF_MD" --no-color
         if [ -n "$RF_REPORT" ]; then set -- "$@" --html "$RF_REPORT"; fi
         status=0
-        npx --yes "septune@${RF_VERSION}" "$@" || status=$?
+        npx --yes "https://github.com/Barbudda/septune/releases/download/v${RF_VERSION}/septune.tgz" "$@" || status=$?
         echo "status=$status" >> "$GITHUB_OUTPUT"
     - name: AI-search readiness (GEO)
       id: geo
@@ -104,7 +104,7 @@ runs:
         RF_GEO_FAIL_UNDER: ${{ inputs['geo-fail-under'] }}
       run: |
         status=0
-        npx --yes "septune@${RF_VERSION}" geo "$RF_URL" \
+        npx --yes "https://github.com/Barbudda/septune/releases/download/v${RF_VERSION}/septune.tgz" geo "$RF_URL" \
           --pages "$RF_PAGES" --fail-under "$RF_GEO_FAIL_UNDER" --no-color || status=$?
         echo "status=$status" >> "$GITHUB_OUTPUT"
     - name: Summary and pull-request comment

@@ -20,7 +20,8 @@
     "test:render": "node --test tests/render-parity.test.mjs",
     "test:gsc": "node --test tests/gsc.test.mjs",
     "test:content": "node --test tests/content-regressions.test.mjs",
-    "test:contracts": "npm run cli:build && node --test tests/contracts.test.mjs"
+    "test:contracts": "npm run cli:build && node --test tests/contracts.test.mjs",
+    "cli:pack": "node scripts/pack-cli.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.6.1",

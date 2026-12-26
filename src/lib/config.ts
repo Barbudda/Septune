@@ -54,3 +54,10 @@ export const REPO_URL = "https://github.com/Barbudda/septune";
 
 /** La recette de surveillance gratuite, dans le README du dépôt. */
 export const WATCH_URL = `${REPO_URL}#watch-production-for-free`;
+
+/**
+ * La CLI ne passe pas par npm : chaque release GitHub porte l'archive septune.tgz,
+ * que npm et npx installent directement depuis son URL.
+ */
+export const CLI_TGZ = "https://github.com/Barbudda/septune/releases/latest/download/septune.tgz";
+export const CLI_INSTALL = `npm install -g ${CLI_TGZ}`;

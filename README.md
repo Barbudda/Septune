@@ -1,13 +1,14 @@
 # Septune
 
-[![npm](https://img.shields.io/npm/v/septune?label=septune&color=34e0a1)](https://www.npmjs.com/package/septune) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![node](https://img.shields.io/badge/node-%E2%89%A518-green)](https://nodejs.org) [![MCP](https://img.shields.io/badge/MCP-server-708cff)](https://www.septune.dev/docs/agent)
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![node](https://img.shields.io/badge/node-%E2%89%A518-green)](https://nodejs.org) [![MCP](https://img.shields.io/badge/MCP-server-708cff)](https://www.septune.dev/docs/agent)
 
 > **Free and open source, for good.** No account, no paid plan, no telemetry. This repository holds everything: the audit engine, the CLI, the GitHub Action, the MCP server and the website at [www.septune.dev](https://www.septune.dev). The full CLI guide is in [cli/README.md](cli/README.md).
 
-**Deterministic technical-SEO audit for your site, from the terminal, your CI, or your editor, plus hosted monitoring that tells you when a deploy breaks SEO. No AI required, no API keys, no telemetry in the CLI.**
+**Deterministic technical-SEO audit for your site, from the terminal, your CI, or your editor, plus a weekly check of production from a scheduled GitHub Action. No AI required, no API keys, no telemetry in the CLI.**
 
 ```bash
-npx septune audit https://your-site.com
+npm install -g https://github.com/Barbudda/septune/releases/latest/download/septune.tgz
+septune audit https://your-site.com
 ```
 
 Septune crawls a site the way a search engine sees it, **measures** every technical-SEO issue (it doesn't guess), and prints a scored report with the exact affected URLs, plus ready-to-apply patches for the mechanical ones.
@@ -61,14 +62,11 @@ What it measures on every crawl:
 
 ## Install & use
 
-Node 18+. Zero dependencies.
+Node 18+, zero dependencies. Septune isn't on npm: each GitHub release carries the package as `septune.tgz`, which npm installs straight from its URL (run it again to update).
 
 ```bash
-# one-off
-npx septune audit https://your-site.com
-
-# or install globally
-npm i -g septune
+npm install -g https://github.com/Barbudda/septune/releases/latest/download/septune.tgz
+septune audit https://your-site.com
 septune audit http://localhost:3000        # your dev server, before you deploy
 septune audit https://your-site.com --pages 12 --framework astro
 septune audit https://your-site.com --json  # machine-readable
@@ -109,7 +107,7 @@ Septune also ships as an **MCP server**, so Claude Code, Cursor, VS Code or Wind
 /plugin install septune@septune
 
 # or the bare MCP server, in any client
-claude mcp add septune -- npx -y septune mcp
+claude mcp add septune -- npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp
 ```
 
 Then: *"Use septune to audit http://localhost:3000 and fix what you find."*
@@ -119,10 +117,10 @@ Setup for every client → [www.septune.dev/docs/agent](https://www.septune.dev/
 
 Your next deploy can still break production when nobody runs the CLI. A scheduled GitHub Action in your own repository does the watching: it audits production every week, compares it with a baseline you committed, and fails when something critical changes (pages that start failing, a new `noindex`, robots.txt blocking Google, the sitemap gone). GitHub then sends its usual "workflow failed" notification. Nothing runs on Septune's side, and nothing is paid.
 
-1. Save a baseline once, from your machine, and commit it:
+1. Save a baseline once, from your machine (with the CLI installed as above), and commit it:
 
    ```bash
-   npx septune watch https://your-site.com --baseline .septune/baseline.json
+   septune watch https://your-site.com --baseline .septune/baseline.json
    git add .septune/baseline.json && git commit -m "SEO baseline"
    ```
 
@@ -145,7 +143,7 @@ Your next deploy can still break production when nobody runs the CLI. A schedule
          - uses: actions/setup-node@v4
            with:
              node-version: 20
-         - run: npx --yes septune@0.3.0 watch https://your-site.com --baseline .septune/baseline.json --markdown "$GITHUB_STEP_SUMMARY" --no-color
+         - run: npx --yes https://github.com/Barbudda/septune/releases/download/v0.3.0/septune.tgz watch https://your-site.com --baseline .septune/baseline.json --markdown "$GITHUB_STEP_SUMMARY" --no-color
    ```
 
 When a change is intended, refresh the baseline: run the step-1 command again with `--update` and commit the file. `--fail-on new` fails on any new issue above low impact, not only the critical ones. Core Web Vitals of real users are included when the job has a `CRUX_API_KEY` secret (a free Google API key) and runs with `--vitals`.

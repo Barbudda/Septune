@@ -71,5 +71,5 @@ test("the limiter counts per key and stops at the hourly budget", () => {
 
 test("the limit message offers the unlimited local server", () => {
   assert.match(mod.CRAWL_LIMIT_MESSAGE, new RegExp(`${mod.CRAWLS_PER_HOUR} site crawls per hour`));
-  assert.match(mod.CRAWL_LIMIT_MESSAGE, /npx -y septune mcp/);
+  assert.match(mod.CRAWL_LIMIT_MESSAGE, /npx -y https:\/\/github\.com\/Barbudda\/septune\/releases\/latest\/download\/septune\.tgz mcp/);
 });

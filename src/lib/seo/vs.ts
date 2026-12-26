@@ -130,7 +130,7 @@ export const VS_PAGES: VsPage[] = [
       "Teams who want Google Analytics, Search Console and PageSpeed Insights data joined to every crawled URL, and crawls scheduled with exports to a folder or Google Sheets.",
     ],
     forSeptune: [
-      "Developers who want a check that lives in the repository: `npx septune audit`, a GitHub Action and an MCP server, all free.",
+      "Developers who want a check that lives in the repository: `septune audit`, a GitHub Action and an MCP server, all free.",
       "Teams who want a failing pull request when the preview breaks SEO, rather than a crawl somebody remembers to run.",
       "Sites small enough that a 500-page audit covers them, and people who do not want to install a desktop application.",
     ],

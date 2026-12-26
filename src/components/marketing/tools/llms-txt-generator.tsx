@@ -154,7 +154,7 @@ export function LlmsTxtGenerator() {
               <span className="font-mono text-[14px] text-fg">static/</span> in SvelteKit. For the whole site and to keep
               it current, run{" "}
               <span className="break-all font-mono text-[14px] text-fg">
-                npx septune llms {result.url} --out public/llms.txt
+                septune llms {result.url} --out public/llms.txt
               </span>
               , or check your AI-search readiness with the{" "}
               <Link

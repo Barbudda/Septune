@@ -924,7 +924,8 @@ ${c.bold("Examples")}
   septune geo https://example.com
   septune llms https://example.com --out public/llms.txt
   septune fix framework-robots-missing --framework nextjs
-  claude mcp add septune -- npx -y septune mcp           ${c.dim("# the agent, in your editor")}
+  claude mcp add septune -- npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp
+                                                          ${c.dim("# the agent, in your editor")}
 
 ${c.bold("Flags")}
   --pages N        pages to crawl: linked pages first, then sitemap-only ones (default 25, max 500)

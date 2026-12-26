@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { config } from "@/lib/config";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
+import { CLI_INSTALL } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Free technical SEO audit: measured, no signup",
@@ -127,7 +128,8 @@ export default function FreeAuditPage() {
               The free audit crawls <strong className="font-semibold text-fg">3 pages</strong> so it stays instant and
               free for everyone. Unlimited audits, including{" "}
               <span className="font-mono text-[14px]">localhost</span>, are one command away with the free,
-              open-source CLI: <span className="font-mono text-[14px] text-fg">npx septune audit &lt;url&gt;</span>.
+              open-source CLI. Install it once with <span className="font-mono text-[14px] text-fg break-all">{CLI_INSTALL}</span>, then run{" "}
+              <span className="font-mono text-[14px] text-fg">septune audit &lt;url&gt;</span>.
             </p>
             <p>
               It audits the technical layer your code controls. It can&apos;t see your backlinks, your search volumes or

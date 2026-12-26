@@ -6,6 +6,7 @@ import { formatDay } from "@/lib/utils";
 import { breadcrumbSchema, techArticleSchema } from "@/lib/seo/schema";
 import { RULE_PAGES, firstSentence, type RulePage } from "@/lib/audit/rule-docs";
 import { FIXABLE_RULE_IDS } from "@/lib/audit/deterministic-fix";
+import { CLI_INSTALL } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Docs: every check Septune runs on your pages",
@@ -64,7 +65,8 @@ export default function DocsPage() {
       >
         <ProseBlock heading="Getting started">
           <p>
-            Run <span className="code-chip">npx septune audit &lt;url&gt;</span> or the{" "}
+            Install the CLI with <span className="code-chip break-all">{CLI_INSTALL}</span>, then run{" "}
+            <span className="code-chip">septune audit &lt;url&gt;</span>, or use the{" "}
             <Link href="/audit" className={LINK}>
               free audit
             </Link>

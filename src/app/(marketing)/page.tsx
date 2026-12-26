@@ -12,6 +12,7 @@ import { faqPageSchema } from "@/lib/seo/schema";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
 import { CHECKPOINT_LABELS, REGRESSIONS } from "@/lib/seo/regressions";
 import { SectionHead } from "@/components/marketing/section-head";
+import { REPO_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -265,8 +266,11 @@ export default function LandingPage() {
                   </button>
                 </div>
                 <p className="mt-4 text-[15px] text-on-blue">
-                  No signup. For whole sites and localhost:{" "}
-                  <code className="font-mono">npx septune audit</code>.
+                  No signup. For whole sites and localhost, the{" "}
+                  <a href={REPO_URL} className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                    free CLI
+                  </a>
+                  .
                 </p>
               </form>
             </div>

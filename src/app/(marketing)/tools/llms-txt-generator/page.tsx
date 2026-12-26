@@ -105,7 +105,7 @@ export default function LlmsTxtGeneratorPage() {
                 Pages change; a stale llms.txt points at pages that moved. The open-source CLI regenerates it from the
                 whole site in your build or CI:{" "}
                 <span className="break-words font-mono text-[14px] text-fg">
-                  npx septune llms https://your-site.com --out public/llms.txt
+                  septune llms https://your-site.com --out public/llms.txt
                 </span>
                 . To see everything AI search engines need from your site, run the{" "}
                 <Link href="/audit" className={TEXT_LINK}>

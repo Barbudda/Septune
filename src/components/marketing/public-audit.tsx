@@ -140,7 +140,7 @@ export function PublicAudit() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once on arrival
   }, []);
 
-  const cliCmd = `npx septune audit ${report?.url ?? (url.trim() || "https://your-site.com")}`;
+  const cliCmd = `npx https://github.com/Barbudda/septune/releases/latest/download/septune.tgz audit ${report?.url ?? (url.trim() || "https://your-site.com")}`;
 
   return (
     <div>

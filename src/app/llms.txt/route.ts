@@ -50,7 +50,7 @@ export function GET() {
     "## Open source",
     "",
     "- [septune on GitHub](https://github.com/Barbudda/septune): the CLI, the GitHub Action, the MCP server and the Claude Code plugin, MIT-licensed.",
-    "- [septune on npm](https://www.npmjs.com/package/septune): `npx septune audit <url>`.",
+    "- [Install the CLI](https://github.com/Barbudda/septune/releases/latest/download/septune.tgz): `npm install -g https://github.com/Barbudda/septune/releases/latest/download/septune.tgz`, then `septune audit <url>`.",
     "",
   ];
   return new Response(lines.join("\n"), {

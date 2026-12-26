@@ -144,7 +144,7 @@ export const FAQS = [
   },
   {
     q: "Does it work with GitLab or Bitbucket?",
-    a: "The CLI works in any CI: npx septune diff <production> <preview> exits 1 on a critical regression and can write a Markdown summary. The pull-request comment is built for GitHub today.",
+    a: "The CLI works in any CI: septune diff <production> <preview> exits 1 on a critical regression and can write a Markdown summary. The pull-request comment is built for GitHub today.",
   },
   {
     q: "Will this improve my Google rankings?",
@@ -152,7 +152,7 @@ export const FAQS = [
   },
   {
     q: "Can I try Septune without an account?",
-    a: "Yes. The free audit at /audit crawls 3 pages of any public URL and shows every measured issue with evidence, no signup. For unlimited audits (including localhost) use the open-source CLI: npx septune audit <url>.",
+    a: "Yes. The free audit at /audit crawls 3 pages of any public URL and shows every measured issue with evidence, no signup. For unlimited audits (including localhost) use the open-source CLI: septune audit <url>.",
   },
   {
     q: "How does the pull-request check work?",

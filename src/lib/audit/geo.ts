@@ -288,7 +288,7 @@ export function runGeoAudit(
       : llmsIssues.length
         ? `/llms.txt is present, but ${llmsIssues.join(" and ")}.`
         : "/llms.txt is present and well formed (H1 title and page links).",
-    fix: !site.hasLlmsTxt || llmsIssues.length ? "Generate one: npx septune llms <url> --out public/llms.txt" : undefined,
+    fix: !site.hasLlmsTxt || llmsIssues.length ? "Generate one: septune llms <url> --out public/llms.txt" : undefined,
   });
 
   // AI crawlers mostly don't run JavaScript: a big HTML shell with almost no

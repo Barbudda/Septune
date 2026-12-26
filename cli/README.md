@@ -1,6 +1,6 @@
 # septune
 
-[![npm](https://img.shields.io/npm/v/septune?color=34e0a1)](https://www.npmjs.com/package/septune) [![CI](https://github.com/Barbudda/septune/actions/workflows/ci.yml/badge.svg)](https://github.com/Barbudda/septune/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![MCP](https://img.shields.io/badge/MCP-stdio%20server-708cff)](#2-in-your-ai-editor-the-agent)
+[![CI](https://github.com/Barbudda/septune/actions/workflows/ci.yml/badge.svg)](https://github.com/Barbudda/septune/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![MCP](https://img.shields.io/badge/MCP-stdio%20server-708cff)](#2-in-your-ai-editor-the-agent)
 
 > Formerly `rankforge-cli`: same tool, new name.
 
@@ -8,7 +8,8 @@
 Septune checks your site where SEO breaks: in your editor before you push (your `localhost` included), on every pull request (preview against production, with a comment and a failing check), and in production. No AI in the measurements, no API key, no account, nothing phones home.
 
 ```bash
-npx septune audit https://your-site.com
+npm install -g https://github.com/Barbudda/septune/releases/latest/download/septune.tgz
+septune audit https://your-site.com
 ```
 
 ```
@@ -48,17 +49,17 @@ Requires **Node.js 18+** (check with `node -v`). Works on macOS, Linux and Windo
 ## 1. In your terminal
 
 ```bash
-npx septune audit https://your-site.com        # full audit
-npx septune audit http://localhost:3000        # your dev server, before you deploy
-npx septune diff https://your-site.com http://localhost:3000   # what your change breaks
-npx septune geo https://your-site.com          # can ChatGPT / Claude / Perplexity cite you?
-npx septune llms https://your-site.com --out public/llms.txt   # generate llms.txt
+septune audit https://your-site.com        # full audit
+septune audit http://localhost:3000        # your dev server, before you deploy
+septune diff https://your-site.com http://localhost:3000   # what your change breaks
+septune geo https://your-site.com          # can ChatGPT / Claude / Perplexity cite you?
+septune llms https://your-site.com --out public/llms.txt   # generate llms.txt
 ```
 
-`npx` downloads and runs the latest version each time. Using it a lot? Install it once and drop the `npx`:
+Septune isn't published on npm. Install it once from the latest GitHub release (run the same command again to update):
 
 ```bash
-npm install -g septune
+npm install -g https://github.com/Barbudda/septune/releases/latest/download/septune.tgz
 septune audit https://your-site.com
 ```
 
@@ -134,10 +135,10 @@ You get the MCP tools and two skills: `/septune:seo` audits the site in this rep
 Prefer the bare MCP server?
 
 ```bash
-claude mcp add septune -- npx -y septune mcp
+claude mcp add septune -- npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp
 ```
 
-> **Windows (native, not WSL):** `claude mcp add septune -- cmd /c npx -y septune mcp`
+> **Windows (native, not WSL):** `claude mcp add septune -- cmd /c npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp`
 
 Check it: `claude mcp list` should show `septune … ✓ Connected`.
 
@@ -148,7 +149,7 @@ Check it: `claude mcp list` should show `septune … ✓ Connected`.
 ```json
 {
   "mcpServers": {
-    "septune": { "command": "npx", "args": ["-y", "septune", "mcp"] }
+    "septune": { "command": "npx", "args": ["-y", "https://github.com/Barbudda/septune/releases/latest/download/septune.tgz", "mcp"] }
   }
 }
 ```
@@ -160,7 +161,7 @@ Check it: `claude mcp list` should show `septune … ✓ Connected`.
 ```json
 {
   "servers": {
-    "septune": { "type": "stdio", "command": "npx", "args": ["-y", "septune", "mcp"] }
+    "septune": { "type": "stdio", "command": "npx", "args": ["-y", "https://github.com/Barbudda/septune/releases/latest/download/septune.tgz", "mcp"] }
   }
 }
 ```
@@ -172,7 +173,7 @@ Check it: `claude mcp list` should show `septune … ✓ Connected`.
 ```json
 {
   "mcpServers": {
-    "septune": { "command": "npx", "args": ["-y", "septune", "mcp"] }
+    "septune": { "command": "npx", "args": ["-y", "https://github.com/Barbudda/septune/releases/latest/download/septune.tgz", "mcp"] }
   }
 }
 ```
@@ -184,12 +185,12 @@ Settings → Developer → Edit Config (`claude_desktop_config.json`):
 ```json
 {
   "mcpServers": {
-    "septune": { "command": "npx", "args": ["-y", "septune", "mcp"] }
+    "septune": { "command": "npx", "args": ["-y", "https://github.com/Barbudda/septune/releases/latest/download/septune.tgz", "mcp"] }
   }
 }
 ```
 
-> **Windows:** use `"command": "cmd", "args": ["/c", "npx", "-y", "septune", "mcp"]`, then restart the app.
+> **Windows:** use `"command": "cmd", "args": ["/c", "npx", "-y", "https://github.com/Barbudda/septune/releases/latest/download/septune.tgz", "mcp"]`, then restart the app.
 
 ### Then just ask
 
@@ -248,7 +249,7 @@ Septune posts one comment on the pull request and updates it on every push: what
 
 Without `baseline-url`, the Action audits the URL alone: add `fail-under: 80` (technical SEO) and `geo-fail-under: 60` (AI-search readiness) to gate on scores.
 
-Without the Action, in any CI: `npx septune diff "$PROD_URL" "$PREVIEW_URL"` exits `1` on a critical regression, and `--markdown summary.md` writes the summary as Markdown.
+Without the Action, in any CI: `npx --yes https://github.com/Barbudda/septune/releases/latest/download/septune.tgz diff "$PROD_URL" "$PREVIEW_URL"` exits `1` on a critical regression, and `--markdown summary.md` writes the summary as Markdown.
 
 ---
 
@@ -256,10 +257,10 @@ Without the Action, in any CI: `npx septune diff "$PROD_URL" "$PREVIEW_URL"` exi
 
 Your next deploy can still break production when nobody runs the CLI. A scheduled GitHub Action in your own repository does the watching: it audits production every week, compares it with a baseline you committed, and fails when something critical changes (pages that start failing, a new `noindex`, robots.txt blocking Google, the sitemap gone). GitHub then sends its usual "workflow failed" notification. Nothing runs on Septune's side, and nothing is paid.
 
-1. Save a baseline once, from your machine, and commit it:
+1. Save a baseline once, from your machine (with the CLI installed), and commit it:
 
    ```bash
-   npx septune watch https://your-site.com --baseline .septune/baseline.json
+   septune watch https://your-site.com --baseline .septune/baseline.json
    git add .septune/baseline.json && git commit -m "SEO baseline"
    ```
 
@@ -282,7 +283,7 @@ Your next deploy can still break production when nobody runs the CLI. A schedule
          - uses: actions/setup-node@v4
            with:
              node-version: 20
-         - run: npx --yes septune@0.3.0 watch https://your-site.com --baseline .septune/baseline.json --markdown "$GITHUB_STEP_SUMMARY" --no-color
+         - run: npx --yes https://github.com/Barbudda/septune/releases/download/v0.3.0/septune.tgz watch https://your-site.com --baseline .septune/baseline.json --markdown "$GITHUB_STEP_SUMMARY" --no-color
    ```
 
 When a change is intended, refresh the baseline: run the step-1 command again with `--update` and commit the file. `--fail-on new` fails on any new issue above low impact, not only the critical ones. Core Web Vitals of real users are included when the job has a `CRUX_API_KEY` secret (a free Google API key) and runs with `--vitals`.

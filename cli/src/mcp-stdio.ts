@@ -4,7 +4,7 @@ import { handleMessage } from "@/lib/mcp/server";
 /**
  * `septune mcp` — the Septune agent as a LOCAL MCP server over stdio.
  *
- *   claude mcp add septune -- npx -y septune mcp
+ *   claude mcp add septune -- npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp
  *
  * Newline-delimited JSON-RPC on stdin/stdout (MCP stdio transport). It runs on
  * the developer's machine, so it can audit http://localhost — no hosted

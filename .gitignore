@@ -41,3 +41,6 @@ cli/dist/
 
 # Vidéos de référence d'Hugo pour la direction artistique (5 Mo, contenu tiers) : locales seulement
 /design_videos/
+
+# Archive de release de la CLI (jointe à la release GitHub, pas commitée)
+cli/*.tgz

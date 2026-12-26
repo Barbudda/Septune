@@ -2,7 +2,7 @@
  * Metering for the HOSTED MCP endpoint. Tools that crawl a site run on our
  * servers, so each address gets a budget of them per hour; the other tools
  * (docs, rules, fix templates) cost nothing and stay unmetered. The local
- * server (`npx -y septune mcp`) runs on the caller's machine and has no limit.
+ * server (`npx -y <release archive> mcp`) runs on the caller's machine and has no limit.
  */
 
 export const CRAWLS_PER_HOUR = 20;
@@ -25,4 +25,4 @@ export function isCrawlCall(msg: unknown): boolean {
 
 export const CRAWL_LIMIT_MESSAGE =
   `The hosted Septune server runs ${CRAWLS_PER_HOUR} site crawls per hour for each address. ` +
-  "Run the same audits with no limit on your own machine: claude mcp add septune -- npx -y septune mcp";
+  "Run the same audits with no limit on your own machine: claude mcp add septune -- npx -y https://github.com/Barbudda/septune/releases/latest/download/septune.tgz mcp";
