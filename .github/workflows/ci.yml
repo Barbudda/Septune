@@ -2,6 +2,8 @@ name: CI
 
 # Gratuit sur un dépôt public. La suite complète tourne sur Node 20 et 22
 # (le site Next.js en a besoin) ; la CLI, qui promet Node 18+, a son propre job.
+# npm install plutôt que npm ci : le verrou écrit sous Windows omet des
+# dépendances optionnelles propres à Linux (@emnapi/*), et npm ci refuse alors.
 on:
   push:
     branches: [main]
@@ -24,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-audit --no-fund
       - run: npm run typecheck
       - run: npm test
 
@@ -36,5 +38,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 18
-      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-audit --no-fund
       - run: npm run cli:test
