@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { config } from "@/lib/config";
-import { DevButton } from "@/components/dev/dev-button";
-import { SupportChat } from "@/components/support/support-chat";
 import { SiteAnalytics } from "@/components/site-analytics";
 
 const grotesk = Schibsted_Grotesk({
@@ -79,9 +77,6 @@ export default function RootLayout({
     <html lang="en" className={`${grotesk.variable} ${fraunces.variable} ${mono.variable}`}>
       <body className="min-h-screen bg-bg text-fg antialiased">
         {children}
-        {/* Dev tooling never ships to production bundles (statically eliminated). */}
-        {process.env.NODE_ENV === "development" && <DevButton />}
-        <SupportChat />
         <SiteAnalytics />
       </body>
     </html>
