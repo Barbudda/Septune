@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { RULE_CATALOG } from "@/lib/audit/catalog";
 
 /**
- * The 23-second overview video, on demand. The trigger is plain CSS and the
+ * The 32-second overview video, on demand. The trigger is plain CSS and the
  * <video> element only mounts inside the open dialog, so the page fetches
  * nothing for it until someone asks (the file is 4.7 MB).
  * Sources and the regenerate steps live outside the repo (Desktop/Septune-video).
@@ -67,7 +67,7 @@ export function TourVideo({ className }: { className?: string }) {
           </span>
         </span>
         <span>watch the overview</span>
-        <span className="text-fg-subtle">0:23</span>
+        <span className="text-fg-subtle">0:32</span>
       </button>
 
       <dialog
@@ -88,7 +88,7 @@ export function TourVideo({ className }: { className?: string }) {
             <div className="flex items-center gap-3 py-2 pr-2 pl-5">
               {/* Not an h2: the site's h2 style (Fraunces, tight tracking) is unreadable at this size. */}
               <p id="tour-video-title" className="text-sm font-medium text-fg">
-                Septune in 23 seconds
+                Septune in 32 seconds
               </p>
               <span className="hidden font-mono text-xs text-fg-subtle sm:inline">
                 music, no narration
@@ -113,17 +113,19 @@ export function TourVideo({ className }: { className?: string }) {
               className="block aspect-video w-full bg-bg"
             />
             <p id="tour-video-desc" className="sr-only">
-              No narration. On screen: a robots noindex tag is typed into the head of
-              /pricing. Septune reads septune.dev the way Googlebot finds it, and /pricing
-              drops out: 93 pages read in 8 seconds. It checks where SEO breaks, in your
-              editor, in every pull request and in production. The pull request check
-              fails: /pricing became noindex, /docs canonical changed, score 91 to 84. The
-              fix goes to your AI editor and /pricing can be indexed again. Three
-              checkpoints (before you push, in the pull request, after the merge), {RULE_CATALOG.length}
-              checks from indexing to structured data, one site watched for free, a ready
-              patch for Next.js, Nuxt, Astro, SvelteKit and Vite + React. Ship fast. Stay
-              indexed. See what Septune finds on your site: no signup, 3 pages free, {RULE_CATALOG.length}
-              checks.
+              No narration. On screen: an example bakery page, built in the browser with
+              JavaScript, under the words What you see. A line sweeps across and the page is
+              empty except for a div and a script tag: this is what GPTBot, ClaudeBot and
+              PerplexityBot get, because they don&apos;t run JavaScript (measured by Vercel and
+              MERJ, December 2024). Septune shows you both versions. Once the server sends the
+              text, they can read it. A deploy can break your SEO: on a pull request, the Septune
+              SEO check fails before the merge, with /pricing became noindex and a score going
+              from 91 to 84. Your coding assistant can fix it: Claude Code, Cursor and VS Code can
+              run Septune over MCP, one line is removed and the check passes. Then septune watch,
+              in a scheduled GitHub Action, checks production every week for free: four Mondays
+              pass, the fifth run fails. {RULE_CATALOG.length} rules, each finding shows its
+              evidence, no AI in the engine. Septune is free and open source: MIT license, no
+              account, no paid plan. septune.dev and github.com/Barbudda/septune.
             </p>
           </>
         )}
