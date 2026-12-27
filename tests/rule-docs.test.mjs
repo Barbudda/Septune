@@ -212,7 +212,7 @@ test("every topic page fits Septune's own metadata checks and cites dated source
 test("internal links in guides, topics and framework sections point at real pages", () => {
   const pages = new Set([
     "/", "/audit", "/pricing", "/docs", "/docs/agent", "/changelog",
-    "/tools/noindex-checker", "/tools/llms-txt-generator",
+    "/tools/ai-view", "/tools/noindex-checker", "/tools/llms-txt-generator",
     ...m.FRAMEWORK_PAGES.map((f) => `/frameworks/${f.slug}`),
     ...m.GUIDES.map((g) => `/frameworks/${g.framework}/${g.slug}`),
     ...m.RULE_CATALOG.map((r) => `/docs/issues/${r.id}`),

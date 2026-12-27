@@ -208,7 +208,7 @@ export const AI_CRAWLERS: TopicPage[] = [
         blocks: [
           {
             kind: "p",
-            text: "In the measurement Vercel and MERJ published in December 2024, none of OpenAI's crawlers executed JavaScript: they downloaded script files without running them. OpenAI's own page says nothing about rendering. A page whose text appears only after scripts run reaches OAI-SearchBot as an empty shell, the case described in [content that needs JavaScript](/docs/issues/framework-js-only-content). Prerendering the public routes is the fix, shown for [Vite + React](/frameworks/vite-react).",
+            text: "In the measurement Vercel and MERJ published in December 2024, none of OpenAI's crawlers executed JavaScript: they downloaded script files without running them. OpenAI's own page says nothing about rendering. A page whose text appears only after scripts run reaches OAI-SearchBot as an empty shell, the case described in [content that needs JavaScript](/docs/issues/framework-js-only-content). The [AI view](/tools/ai-view) shows the text one of your pages sends without its scripts. Prerendering the public routes is the fix, shown for [Vite + React](/frameworks/vite-react).",
           },
           {
             kind: "p",

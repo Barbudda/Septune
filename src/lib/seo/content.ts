@@ -173,6 +173,14 @@ export type ChangelogEntry = { date: string; title: string; notes: string[] };
 /** Newest first. Dates also drive sitemap lastModified for content routes. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-27",
+    title: "See your page the way AI crawlers get it",
+    notes: [
+      "A new free tool, AI view: paste a URL and read the text your server sends before any JavaScript runs.",
+      "It also lists which crawlers from OpenAI, Anthropic, Perplexity, Google and Microsoft your robots.txt lets in.",
+    ],
+  },
+  {
     date: "2026-12-26",
     title: "Septune is now free and open source",
     notes: [

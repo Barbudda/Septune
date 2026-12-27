@@ -38,7 +38,7 @@ function safeChar(code: number): string {
   }
 }
 
-function stripTags(s: string): string {
+export function stripTags(s: string): string {
   return decode(s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
 }
 
@@ -74,6 +74,7 @@ function parse(
   html: string,
   renderMs: number,
   responseTimeMs: number,
+  htmlCap = MAX_HTML,
 ): CrawledPage {
   const origin = (() => {
     try {
@@ -204,7 +205,7 @@ function parse(
   return {
     url,
     statusCode,
-    html: html.slice(0, MAX_HTML),
+    html: html.slice(0, htmlCap),
     title,
     metaDescription: metaContent(html, "name", "description"),
     canonical,
@@ -258,7 +259,12 @@ function stripHash(u: string): string {
   return i === -1 ? u : u.slice(0, i);
 }
 
-async function fetchPage(url: string): Promise<CrawledPage> {
+/** One page with all the HTML that was read, where the crawl keeps only the first MAX_HTML. */
+export function fetchRawPage(url: string): Promise<CrawledPage> {
+  return fetchPage(url, MAX_FETCH_BYTES);
+}
+
+async function fetchPage(url: string, htmlCap = MAX_HTML): Promise<CrawledPage> {
   const started = Date.now();
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
@@ -291,7 +297,7 @@ async function fetchPage(url: string): Promise<CrawledPage> {
       return tag(parse(finalUrl, res.status, note, Date.now() - started, ttfb));
     }
     const html = await readCapped(res);
-    return tag(parse(finalUrl, res.status, html, Date.now() - started, ttfb));
+    return tag(parse(finalUrl, res.status, html, Date.now() - started, ttfb, htmlCap));
   } finally {
     clearTimeout(timer);
   }

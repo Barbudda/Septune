@@ -22,6 +22,7 @@ export function GET() {
     "",
     `- [Home](${u("/")}): what Septune checks, at which checkpoint, and how fixes reach your code.`,
     `- [Free SEO audit](${u("/audit")}): audit a few pages of any public site, no signup.`,
+    `- [AI view](${u("/tools/ai-view")}): the text of a page as a crawler that doesn't run JavaScript gets it, and which AI crawlers robots.txt allows.`,
     `- [Noindex checker](${u("/tools/noindex-checker")}): whether Google can index one URL, and what blocks it.`,
     `- [llms.txt generator](${u("/tools/llms-txt-generator")}): an llms.txt built from a site's real pages, and a check of the current one.`,
     "",

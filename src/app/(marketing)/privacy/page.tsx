@@ -42,12 +42,12 @@ export default function PrivacyPage() {
             has no telemetry. The source is public, so this can be checked.
           </p>
         </ProseBlock>
-        <ProseBlock heading="The public audit and the hosted MCP server">
+        <ProseBlock heading="The public audit, the free tools and the hosted MCP server">
           <p>
-            When you run the audit on septune.dev, or use the hosted MCP
+            When you run the audit or a free tool on septune.dev, or use the hosted MCP
             server, our servers on Vercel fetch the public pages you point them
             at and return the report to you. The report is not stored. Your IP
-            address is held in memory for an hour, only to limit how many audits
+            address is held in memory for an hour, only to limit how many checks
             one address can run, and is then forgotten.
           </p>
         </ProseBlock>

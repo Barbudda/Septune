@@ -12,7 +12,7 @@
     "cli:build": "tsup --config cli/tsup.config.ts",
     "cli:test": "npm run cli:build && node --test cli/test/cli.test.mjs cli/test/v3.test.mjs",
     "test": "npm run cli:test && npm run test:tools && npm run test:limits && npm run test:parity && npm run test:rule-docs && npm run test:ai-access && npm run test:render && npm run test:gsc && npm run test:content && npm run test:contracts",
-    "test:tools": "node --test tests/tools.test.mjs",
+    "test:tools": "node --test tests/tools.test.mjs tests/ai-view.test.mjs",
     "test:limits": "node --test tests/limits.test.mjs",
     "test:parity": "node --test tests/parity-checks.test.mjs tests/render-blocking.test.mjs",
     "test:rule-docs": "node --test tests/rule-docs.test.mjs",

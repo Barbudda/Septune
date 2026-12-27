@@ -148,6 +148,8 @@ Your next deploy can still break production when nobody runs the CLI. A schedule
 
 When a change is intended, refresh the baseline: run the step-1 command again with `--update` and commit the file. `--fail-on new` fails on any new issue above low impact, not only the critical ones. Core Web Vitals of real users are included when the job has a `CRUX_API_KEY` secret (a free Google API key) and runs with `--vitals`.
 
+Wondering what ChatGPT's crawlers get from your page? [www.septune.dev/tools/ai-view](https://www.septune.dev/tools/ai-view) shows the text that arrives without JavaScript.
+
 No install at all? [www.septune.dev/audit](https://www.septune.dev/audit) runs the engine on a few pages of any public URL, with no signup.
 
 ## Run it yourself
